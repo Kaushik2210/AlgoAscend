@@ -82,6 +82,9 @@ import { modularCongruences } from "./modularCongruences.ts";
 import { knapsackVariants } from "./knapsackVariants.ts";
 import { inclusionExclusion } from "./inclusionExclusion.ts";
 import { pigeonholeRanges } from "./pigeonholeRanges.ts";
+import { divideConquerDp } from "./divideConquerDp.ts";
+import { convexHullDp } from "./convexHullDp.ts";
+import { knuthIntervals } from "./knuthIntervals.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -116,4 +119,5 @@ export const publishedTopics = [
   ...treeIndependentSets, ...probabilityStates,
   ...dagStrategies, ...intervalSplits, ...modularCongruences,
   ...knapsackVariants, ...inclusionExclusion, ...pigeonholeRanges,
+  ...divideConquerDp, ...convexHullDp, ...knuthIntervals,
 ];
