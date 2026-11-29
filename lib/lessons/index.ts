@@ -89,6 +89,9 @@ import { matrixPowers } from "./matrixPowers.ts";
 import { exactCombinatorialProbability } from "./exactCombinatorialProbability.ts";
 import { nimGames } from "./nimGames.ts";
 import { grundyGames } from "./grundyGames.ts";
+import { mergeSortInversions } from "./mergeSortInversions.ts";
+import { meetInMiddle } from "./meetInMiddle.ts";
+import { sortedIntersections } from "./sortedIntersections.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -126,4 +129,5 @@ export const publishedTopics = [
   ...divideConquerDp, ...convexHullDp, ...knuthIntervals,
   ...matrixPowers, ...exactCombinatorialProbability,
   ...nimGames, ...grundyGames,
+  ...mergeSortInversions, ...meetInMiddle, ...sortedIntersections,
 ];

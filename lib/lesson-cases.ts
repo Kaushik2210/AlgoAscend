@@ -1949,5 +1949,63 @@ export const lessonCases: Record<string, {stdin: string; expected: string}[]> = 
       "stdin": "2 1\n1\n400 1\n",
       "expected": "FIRST\n"
     }
+  ],
+  "merge-sort-inversions-practice": [
+    {
+      "stdin": "0\n",
+      "expected": "0\n"
+    },
+    {
+      "stdin": "4\n4 3 2 1\n",
+      "expected": "6\n"
+    },
+    {
+      "stdin": "4\n3 3 3 3\n",
+      "expected": "0\n"
+    },
+    {
+      "stdin": "5\n-1 -4 0 -2 3\n",
+      "expected": "3\n"
+    }
+  ],
+  "meet-in-the-middle-practice": [
+    {
+      "stdin": "0 0\n",
+      "expected": "1\n"
+    },
+    {
+      "stdin": "0 3\n",
+      "expected": "0\n"
+    },
+    {
+      "stdin": "3 0\n-2 2 0\n",
+      "expected": "4\n"
+    },
+    {
+      "stdin": "4 7\n-8 1 2 3\n",
+      "expected": "0\n"
+    },
+    {
+      "stdin": "30 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n",
+      "expected": "1073741824\n"
+    }
+  ],
+  "two-pointer-intersection-practice": [
+    {
+      "stdin": "0 0\n",
+      "expected": "\n"
+    },
+    {
+      "stdin": "0 2\n1 2\n",
+      "expected": "\n"
+    },
+    {
+      "stdin": "3 2\n-4 -4 9\n-4 9\n",
+      "expected": "-4 9\n"
+    },
+    {
+      "stdin": "2 2\n1 2\n3 4\n",
+      "expected": "\n"
+    }
   ]
 };
