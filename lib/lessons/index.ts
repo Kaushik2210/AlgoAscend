@@ -85,6 +85,8 @@ import { pigeonholeRanges } from "./pigeonholeRanges.ts";
 import { divideConquerDp } from "./divideConquerDp.ts";
 import { convexHullDp } from "./convexHullDp.ts";
 import { knuthIntervals } from "./knuthIntervals.ts";
+import { matrixPowers } from "./matrixPowers.ts";
+import { exactCombinatorialProbability } from "./exactCombinatorialProbability.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -120,4 +122,5 @@ export const publishedTopics = [
   ...dagStrategies, ...intervalSplits, ...modularCongruences,
   ...knapsackVariants, ...inclusionExclusion, ...pigeonholeRanges,
   ...divideConquerDp, ...convexHullDp, ...knuthIntervals,
+  ...matrixPowers, ...exactCombinatorialProbability,
 ];

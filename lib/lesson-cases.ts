@@ -1873,5 +1873,45 @@ export const lessonCases: Record<string, {stdin: string; expected: string}[]> = 
       "stdin": "6\n0 0 0 0 0 0\n",
       "expected": "0\n"
     }
+  ],
+  "matrix-exponentiation-practice": [
+    {
+      "stdin": "2 0 0 0 0\n",
+      "expected": "1\n"
+    },
+    {
+      "stdin": "2 0 0 0 1\n",
+      "expected": "0\n"
+    },
+    {
+      "stdin": "3 4 2 0 2\n0 1\n0 1\n1 2\n0 2\n",
+      "expected": "2\n"
+    },
+    {
+      "stdin": "1 2 1000000000000 0 0\n0 0\n0 0\n",
+      "expected": "959366170\n"
+    }
+  ],
+  "probability-without-replacement-practice": [
+    {
+      "stdin": "0 0 0 0\n",
+      "expected": "1/1\n"
+    },
+    {
+      "stdin": "8 3 4 4\n",
+      "expected": "0/1\n"
+    },
+    {
+      "stdin": "50 50 25 25\n",
+      "expected": "1/1\n"
+    },
+    {
+      "stdin": "6 3 2 0\n",
+      "expected": "1/5\n"
+    },
+    {
+      "stdin": "6 3 2 1\n",
+      "expected": "3/5\n"
+    }
   ]
 };
