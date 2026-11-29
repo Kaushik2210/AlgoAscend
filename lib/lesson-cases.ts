@@ -1913,5 +1913,41 @@ export const lessonCases: Record<string, {stdin: string; expected: string}[]> = 
       "stdin": "6 3 2 1\n",
       "expected": "3/5\n"
     }
+  ],
+  "nim-game-practice": [
+    {
+      "stdin": "2\n7 7\n",
+      "expected": "SECOND\n"
+    },
+    {
+      "stdin": "3\n0 0 0\n",
+      "expected": "SECOND\n"
+    },
+    {
+      "stdin": "1\n1000000000\n",
+      "expected": "FIRST 0 0\n"
+    },
+    {
+      "stdin": "3\n0 1 3\n",
+      "expected": "FIRST 2 1\n"
+    }
+  ],
+  "sprague-grundy-practice": [
+    {
+      "stdin": "1 1\n2\n1\n",
+      "expected": "SECOND\n"
+    },
+    {
+      "stdin": "1 1\n2\n2\n",
+      "expected": "FIRST\n"
+    },
+    {
+      "stdin": "3 3\n1 1 2\n3 4 4\n",
+      "expected": "SECOND\n"
+    },
+    {
+      "stdin": "2 1\n1\n400 1\n",
+      "expected": "FIRST\n"
+    }
   ]
 };

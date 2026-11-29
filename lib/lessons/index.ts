@@ -87,6 +87,8 @@ import { convexHullDp } from "./convexHullDp.ts";
 import { knuthIntervals } from "./knuthIntervals.ts";
 import { matrixPowers } from "./matrixPowers.ts";
 import { exactCombinatorialProbability } from "./exactCombinatorialProbability.ts";
+import { nimGames } from "./nimGames.ts";
+import { grundyGames } from "./grundyGames.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -123,4 +125,5 @@ export const publishedTopics = [
   ...knapsackVariants, ...inclusionExclusion, ...pigeonholeRanges,
   ...divideConquerDp, ...convexHullDp, ...knuthIntervals,
   ...matrixPowers, ...exactCombinatorialProbability,
+  ...nimGames, ...grundyGames,
 ];
