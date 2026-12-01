@@ -105,6 +105,9 @@ import { boundedSearch } from "./boundedSearch.ts";
 import { avlTrees } from "./avlTrees.ts";
 import { pageTrees } from "./pageTrees.ts";
 import { redBlackInvariants } from "./redBlackInvariants.ts";
+import { contestConstruction } from "./contestConstruction.ts";
+import { interactiveQueries } from "./interactiveQueries.ts";
+import { contestStressTesting } from "./contestStressTesting.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -150,4 +153,5 @@ export const publishedTopics = [
   ...mazeBacktracking, ...sudokuConstraints,
   ...boundedSearch, ...avlTrees,
   ...pageTrees, ...redBlackInvariants,
+  ...contestConstruction, ...interactiveQueries, ...contestStressTesting,
 ];

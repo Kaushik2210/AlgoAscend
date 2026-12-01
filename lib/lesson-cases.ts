@@ -2249,5 +2249,59 @@ export const lessonCases: Record<string, {stdin: string; expected: string}[]> = 
       "stdin": "3\n2 B 1 2\n1 B -1 -1\n3 B -1 -1\n",
       "expected": "YES\n"
     }
+  ],
+  "constructive-adjacent-permutation-practice": [
+    {
+      "stdin": "1\n",
+      "expected": "1\n"
+    },
+    {
+      "stdin": "2\n",
+      "expected": "NONE\n"
+    },
+    {
+      "stdin": "3\n",
+      "expected": "NONE\n"
+    },
+    {
+      "stdin": "4\n",
+      "expected": "2 4 1 3\n"
+    }
+  ],
+  "interactive-search-protocol-practice": [
+    {
+      "stdin": "1 1\n",
+      "expected": "1\n"
+    },
+    {
+      "stdin": "7 6\n",
+      "expected": "4 6\n"
+    },
+    {
+      "stdin": "8 1\n",
+      "expected": "4 2 1\n"
+    },
+    {
+      "stdin": "1000000 1000000\n",
+      "expected": "500000 750000 875000 937500 968750 984375 992188 996094 998047 999024 999512 999756 999878 999939 999970 999985 999993 999997 999999 1000000\n"
+    }
+  ],
+  "contest-stress-testing-practice": [
+    {
+      "stdin": "1 1\n",
+      "expected": "PASS\n"
+    },
+    {
+      "stdin": "25 3\n",
+      "expected": "6 -18 -3 -10 -3 0\n"
+    },
+    {
+      "stdin": "5 49\n",
+      "expected": "1 -25 -14 -24 -14 0\n"
+    },
+    {
+      "stdin": "0 799\n",
+      "expected": "PASS\n"
+    }
   ]
 };
