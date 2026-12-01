@@ -95,6 +95,8 @@ import { sortedIntersections } from "./sortedIntersections.ts";
 import { greedyScheduling } from "./greedyScheduling.ts";
 import { geometryHull } from "./geometryHull.ts";
 import { sweepLine } from "./sweepLine.ts";
+import { logicAndPatterns } from "./logicAndPatterns.ts";
+import { recursiveProofs } from "./recursiveProofs.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -135,4 +137,5 @@ export const publishedTopics = [
   ...mergeSortInversions, ...meetInMiddle, ...sortedIntersections,
   ...greedyScheduling,
   ...geometryHull, ...sweepLine,
+  ...logicAndPatterns, ...recursiveProofs,
 ];

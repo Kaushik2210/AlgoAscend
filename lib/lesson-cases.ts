@@ -2071,5 +2071,47 @@ export const lessonCases: Record<string, {stdin: string; expected: string}[]> = 
       "stdin": "4\n-5 2\n-3 2\n-3 1\n2 3\n",
       "expected": "3\n"
     }
+  ],
+  "boolean-rules-practice": [
+    {
+      "stdin": "0\n",
+      "expected": ""
+    },
+    {
+      "stdin": "4\n0 0 1\n1 1 0\n0 1 0\n1 1 1\n",
+      "expected": "NO\nYES\nNO\nYES\n"
+    },
+    {
+      "stdin": "1\n1 0 0\n",
+      "expected": "NO\n"
+    }
+  ],
+  "pattern-printing-practice": [
+    {
+      "stdin": "1 4\n",
+      "expected": "####\n"
+    },
+    {
+      "stdin": "3 1\n",
+      "expected": "#\n#\n#\n"
+    },
+    {
+      "stdin": "4 3\n",
+      "expected": "###\n#.#\n#.#\n###\n"
+    }
+  ],
+  "recurrence-space-proof-practice": [
+    {
+      "stdin": "1\n-7\n",
+      "expected": "-7 1 1\n"
+    },
+    {
+      "stdin": "3\n-2 0 6\n",
+      "expected": "4 5 3\n"
+    },
+    {
+      "stdin": "5\n1 1 1 1 1\n",
+      "expected": "5 9 4\n"
+    }
   ]
 };
