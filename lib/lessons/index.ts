@@ -113,6 +113,8 @@ import { fastFourier } from "./fastFourier.ts";
 import { dagBitsets } from "./dagBitsets.ts";
 import { taggedData } from "./taggedData.ts";
 import { streamProcessing } from "./streamProcessing.ts";
+import { numericPrecision } from "./numericPrecision.ts";
+import { typedCollections } from "./typedCollections.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -162,4 +164,5 @@ export const publishedTopics = [
   ...numberTheoreticTransform, ...fastFourier,
   ...dagBitsets,
   ...taggedData, ...streamProcessing,
+  ...numericPrecision, ...typedCollections,
 ];

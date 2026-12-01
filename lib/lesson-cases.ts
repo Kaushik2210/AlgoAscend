@@ -2385,5 +2385,33 @@ export const lessonCases: Record<string, {stdin: string; expected: string}[]> = 
       "stdin": "3\n-1\n-3\n7\n",
       "expected": "0\n"
     }
+  ],
+  "fixed-point-rounding-practice": [
+    {
+      "stdin": "0\n",
+      "expected": ""
+    },
+    {
+      "stdin": "4\n1 4999\n1 5000\n-1 4999\n-1 5000\n",
+      "expected": "0\n1\n0\n-1\n"
+    },
+    {
+      "stdin": "3\n1000000000 20000\n-1000000000 20000\n-123 0\n",
+      "expected": "2000000000\n-2000000000\n0\n"
+    }
+  ],
+  "typed-collections-and-parse-errors-practice": [
+    {
+      "stdin": "0\n",
+      "expected": "0\n\n"
+    },
+    {
+      "stdin": "6\n+\n-0\n000\n++1\n-1000\n+1000\n",
+      "expected": "3\n-1000 0 1000\n"
+    },
+    {
+      "stdin": "3\n999999999\n-1001\n0a\n",
+      "expected": "0\n\n"
+    }
   ]
 };
