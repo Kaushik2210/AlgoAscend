@@ -2213,5 +2213,41 @@ export const lessonCases: Record<string, {stdin: string; expected: string}[]> = 
       "stdin": "4\n-9 -9 -9 -9\n",
       "expected": "1 -9\n"
     }
+  ],
+  "b-tree-page-indexes-practice": [
+    {
+      "stdin": "1 3 5\n-2\n-3 -2 -1\n",
+      "expected": "-1\n0\n-1\n"
+    },
+    {
+      "stdin": "4 4 1\n-3 0 7 20\n-3 7 20 21\n",
+      "expected": "0\n2\n3\n-1\n"
+    },
+    {
+      "stdin": "3 0 2\n1 2 3\n",
+      "expected": ""
+    }
+  ],
+  "red-black-tree-invariants-practice": [
+    {
+      "stdin": "0\n",
+      "expected": "YES\n"
+    },
+    {
+      "stdin": "1\n5 R -1 -1\n",
+      "expected": "NO\n"
+    },
+    {
+      "stdin": "2\n2 B 1 -1\n1 B -1 -1\n",
+      "expected": "NO\n"
+    },
+    {
+      "stdin": "3\n8 B 1 -1\n4 R -1 2\n9 R -1 -1\n",
+      "expected": "NO\n"
+    },
+    {
+      "stdin": "3\n2 B 1 2\n1 B -1 -1\n3 B -1 -1\n",
+      "expected": "YES\n"
+    }
   ]
 };
