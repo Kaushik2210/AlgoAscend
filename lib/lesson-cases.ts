@@ -2113,5 +2113,33 @@ export const lessonCases: Record<string, {stdin: string; expected: string}[]> = 
       "stdin": "5\n1 1 1 1 1\n",
       "expected": "5 9 4\n"
     }
+  ],
+  "circular-doubly-linked-list-practice": [
+    {
+      "stdin": "0\n",
+      "expected": ""
+    },
+    {
+      "stdin": "5\nR\nB -8\nL\nF 0\nR\n",
+      "expected": "EMPTY\n-8\n0\n"
+    },
+    {
+      "stdin": "7\nF 1\nF 2\nB 3\nL\nR\nR\nR\n",
+      "expected": "2\n3\n1\nEMPTY\n"
+    }
+  ],
+  "chained-string-sets-practice": [
+    {
+      "stdin": "0\n",
+      "expected": ""
+    },
+    {
+      "stdin": "4\na\nab\nabc\na\n",
+      "expected": "1\n2\n3\n3\n"
+    },
+    {
+      "stdin": "3\nz\nz\nz\n",
+      "expected": "1\n1\n1\n"
+    }
   ]
 };

@@ -97,6 +97,8 @@ import { geometryHull } from "./geometryHull.ts";
 import { sweepLine } from "./sweepLine.ts";
 import { logicAndPatterns } from "./logicAndPatterns.ts";
 import { recursiveProofs } from "./recursiveProofs.ts";
+import { circularLists } from "./circularLists.ts";
+import { stringsAndSets } from "./stringsAndSets.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -138,4 +140,5 @@ export const publishedTopics = [
   ...greedyScheduling,
   ...geometryHull, ...sweepLine,
   ...logicAndPatterns, ...recursiveProofs,
+  ...circularLists, ...stringsAndSets,
 ];
