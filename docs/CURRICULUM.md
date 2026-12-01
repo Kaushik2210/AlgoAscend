@@ -17,7 +17,7 @@ The [live roadmap](https://algoascend.vercel.app/learn) has published lessons in
 | 10 · Competitive programming mathematics | Euclidean algorithm, modular exponentiation, sieve of Eratosthenes, combinations, prime factorization, GCD and LCM, modular inverses, Fermat and Chinese remainder theorem, inclusion-exclusion, pigeonhole principle, exact probability without replacement, matrix exponentiation, Nim and Sprague–Grundy theory | Covered |
 | 11 · Advanced data structures | Fenwick trees, segment trees for range minima, sparse tables, lazy and persistent segment trees, square-root decomposition, treaps and ordered sets, Mo’s algorithm, heavy-light and centroid decomposition, offline threshold queries | Covered |
 | 12 · Advanced string algorithms | KMP string matching, Z algorithm, rolling hashes and Rabin–Karp, Manacher, Aho–Corasick, suffix arrays, LCP arrays and suffix automata | Covered |
-| 13 · Advanced competitive programming | XOR and bitmasks | Interactive problems, geometry, convex hull, sweep line, FFT and NTT, advanced graphs, constructive and randomized methods, optimization, contest strategy, stress testing and upsolving |
+| 13 · Advanced competitive programming | XOR and bitmasks, orientation and convex hulls, sweep-line event ordering | Interactive problems, FFT and NTT, advanced graphs, constructive and randomized methods, optimization, contest strategy, stress testing and upsolving |
 | 14 · Interview and placement preparation | Interview two pointers, Coding communication and complexity drills, 30-minute mocks for distinct substrings, prefix maps, fast and slow pointers, grid BFS, and LRU caches, a 45-minute company-style technical round, and behavioral STAR prompts | Covered |
 
 ## References

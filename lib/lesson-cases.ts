@@ -2039,5 +2039,37 @@ export const lessonCases: Record<string, {stdin: string; expected: string}[]> = 
       "stdin": "4\n1 2 5 10\n",
       "expected": "29\n"
     }
+  ],
+  "convex-hull-geometry-practice": [
+    {
+      "stdin": "0\n",
+      "expected": "0\n"
+    },
+    {
+      "stdin": "3\n1 2\n1 2\n1 2\n",
+      "expected": "1\n"
+    },
+    {
+      "stdin": "5\n1 -3\n1 0\n1 0\n1 3\n1 5\n",
+      "expected": "2\n"
+    },
+    {
+      "stdin": "4\n-1000000 -1000000\n1000000 -1000000\n0 1000000\n0 0\n",
+      "expected": "3\n"
+    }
+  ],
+  "sweep-line-overlap-practice": [
+    {
+      "stdin": "0\n",
+      "expected": "0\n"
+    },
+    {
+      "stdin": "2\n0 1\n1 2\n",
+      "expected": "1\n"
+    },
+    {
+      "stdin": "4\n-5 2\n-3 2\n-3 1\n2 3\n",
+      "expected": "3\n"
+    }
   ]
 };
