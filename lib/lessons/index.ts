@@ -101,6 +101,8 @@ import { circularLists } from "./circularLists.ts";
 import { stringsAndSets } from "./stringsAndSets.ts";
 import { mazeBacktracking } from "./mazeBacktracking.ts";
 import { sudokuConstraints } from "./sudokuConstraints.ts";
+import { boundedSearch } from "./boundedSearch.ts";
+import { avlTrees } from "./avlTrees.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -144,4 +146,5 @@ export const publishedTopics = [
   ...logicAndPatterns, ...recursiveProofs,
   ...circularLists, ...stringsAndSets,
   ...mazeBacktracking, ...sudokuConstraints,
+  ...boundedSearch, ...avlTrees,
 ];

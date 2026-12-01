@@ -2177,5 +2177,41 @@ export const lessonCases: Record<string, {stdin: string; expected: string}[]> = 
       "stdin": "1234\n3412\n2143\n4321\n",
       "expected": "1234\n3412\n2143\n4321\n"
     }
+  ],
+  "subsequence-branch-and-bound-practice": [
+    {
+      "stdin": "0 0 0\n",
+      "expected": "0\n"
+    },
+    {
+      "stdin": "3 2 2\n2 2 2\n",
+      "expected": "-1\n"
+    },
+    {
+      "stdin": "5 3 12\n9 5 4 3 2\n",
+      "expected": "12\n"
+    },
+    {
+      "stdin": "3 2 0\n0 2 0\n",
+      "expected": "0\n"
+    }
+  ],
+  "avl-insertion-practice": [
+    {
+      "stdin": "0\n",
+      "expected": "0 EMPTY\n"
+    },
+    {
+      "stdin": "3\n10 30 20\n",
+      "expected": "2 20\n"
+    },
+    {
+      "stdin": "7\n1 2 3 4 5 6 7\n",
+      "expected": "3 4\n"
+    },
+    {
+      "stdin": "4\n-9 -9 -9 -9\n",
+      "expected": "1 -9\n"
+    }
   ]
 };
