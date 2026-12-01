@@ -92,6 +92,7 @@ import { grundyGames } from "./grundyGames.ts";
 import { mergeSortInversions } from "./mergeSortInversions.ts";
 import { meetInMiddle } from "./meetInMiddle.ts";
 import { sortedIntersections } from "./sortedIntersections.ts";
+import { greedyScheduling } from "./greedyScheduling.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -130,4 +131,5 @@ export const publishedTopics = [
   ...matrixPowers, ...exactCombinatorialProbability,
   ...nimGames, ...grundyGames,
   ...mergeSortInversions, ...meetInMiddle, ...sortedIntersections,
+  ...greedyScheduling,
 ];

@@ -2007,5 +2007,37 @@ export const lessonCases: Record<string, {stdin: string; expected: string}[]> = 
       "stdin": "2 2\n1 2\n3 4\n",
       "expected": "\n"
     }
+  ],
+  "deadline-job-sequencing-practice": [
+    {
+      "stdin": "0\n",
+      "expected": "0\n"
+    },
+    {
+      "stdin": "3\n1 10\n1 20\n1 1\n",
+      "expected": "20\n"
+    },
+    {
+      "stdin": "4\n900 3\n900 7\n1 8\n2 3\n",
+      "expected": "21\n"
+    }
+  ],
+  "huffman-coding-practice": [
+    {
+      "stdin": "1\n99\n",
+      "expected": "0\n"
+    },
+    {
+      "stdin": "4\n1 1 1 1\n",
+      "expected": "8\n"
+    },
+    {
+      "stdin": "3\n1000000 1000000 1000000\n",
+      "expected": "5000000\n"
+    },
+    {
+      "stdin": "4\n1 2 5 10\n",
+      "expected": "29\n"
+    }
   ]
 };
