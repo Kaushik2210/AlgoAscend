@@ -108,6 +108,8 @@ import { redBlackInvariants } from "./redBlackInvariants.ts";
 import { contestConstruction } from "./contestConstruction.ts";
 import { interactiveQueries } from "./interactiveQueries.ts";
 import { contestStressTesting } from "./contestStressTesting.ts";
+import { numberTheoreticTransform } from "./numberTheoreticTransform.ts";
+import { fastFourier } from "./fastFourier.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -154,4 +156,5 @@ export const publishedTopics = [
   ...boundedSearch, ...avlTrees,
   ...pageTrees, ...redBlackInvariants,
   ...contestConstruction, ...interactiveQueries, ...contestStressTesting,
+  ...numberTheoreticTransform, ...fastFourier,
 ];
