@@ -111,6 +111,8 @@ import { contestStressTesting } from "./contestStressTesting.ts";
 import { numberTheoreticTransform } from "./numberTheoreticTransform.ts";
 import { fastFourier } from "./fastFourier.ts";
 import { dagBitsets } from "./dagBitsets.ts";
+import { taggedData } from "./taggedData.ts";
+import { streamProcessing } from "./streamProcessing.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -159,4 +161,5 @@ export const publishedTopics = [
   ...contestConstruction, ...interactiveQueries, ...contestStressTesting,
   ...numberTheoreticTransform, ...fastFourier,
   ...dagBitsets,
+  ...taggedData, ...streamProcessing,
 ];

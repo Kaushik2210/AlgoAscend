@@ -2357,5 +2357,33 @@ export const lessonCases: Record<string, {stdin: string; expected: string}[]> = 
       "stdin": "3 2 0\n0 1\n1 2\n",
       "expected": ""
     }
+  ],
+  "tagged-records-practice": [
+    {
+      "stdin": "0\n",
+      "expected": "0\n"
+    },
+    {
+      "stdin": "2\nN -1000000\nW a\n",
+      "expected": "-999999\n"
+    },
+    {
+      "stdin": "3\nW n\nW abc\nN 0\n",
+      "expected": "4\n"
+    }
+  ],
+  "streaming-language-tools-practice": [
+    {
+      "stdin": "0\n",
+      "expected": "0\n"
+    },
+    {
+      "stdin": "3\n1000000\n-1000000\n999999\n",
+      "expected": "2000000000000\n"
+    },
+    {
+      "stdin": "3\n-1\n-3\n7\n",
+      "expected": "0\n"
+    }
   ]
 };
