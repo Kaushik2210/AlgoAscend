@@ -99,6 +99,8 @@ import { logicAndPatterns } from "./logicAndPatterns.ts";
 import { recursiveProofs } from "./recursiveProofs.ts";
 import { circularLists } from "./circularLists.ts";
 import { stringsAndSets } from "./stringsAndSets.ts";
+import { mazeBacktracking } from "./mazeBacktracking.ts";
+import { sudokuConstraints } from "./sudokuConstraints.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -141,4 +143,5 @@ export const publishedTopics = [
   ...geometryHull, ...sweepLine,
   ...logicAndPatterns, ...recursiveProofs,
   ...circularLists, ...stringsAndSets,
+  ...mazeBacktracking, ...sudokuConstraints,
 ];

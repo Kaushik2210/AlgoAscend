@@ -2141,5 +2141,41 @@ export const lessonCases: Record<string, {stdin: string; expected: string}[]> = 
       "stdin": "3\nz\nz\nz\n",
       "expected": "1\n1\n1\n"
     }
+  ],
+  "maze-simple-paths-practice": [
+    {
+      "stdin": "1 1\n.\n",
+      "expected": "1\n"
+    },
+    {
+      "stdin": "1 2\n.#\n",
+      "expected": "0\n"
+    },
+    {
+      "stdin": "3 3\n...\n.#.\n...\n",
+      "expected": "2\n"
+    },
+    {
+      "stdin": "3 3\n...\n...\n...\n",
+      "expected": "12\n"
+    }
+  ],
+  "sudoku-constraint-search-practice": [
+    {
+      "stdin": "0000\n0000\n0000\n0000\n",
+      "expected": "1234\n3412\n2143\n4321\n"
+    },
+    {
+      "stdin": "1100\n0000\n0000\n0000\n",
+      "expected": "NONE\n"
+    },
+    {
+      "stdin": "1230\n0004\n0000\n0000\n",
+      "expected": "NONE\n"
+    },
+    {
+      "stdin": "1234\n3412\n2143\n4321\n",
+      "expected": "1234\n3412\n2143\n4321\n"
+    }
   ]
 };
