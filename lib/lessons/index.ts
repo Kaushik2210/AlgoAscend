@@ -110,6 +110,7 @@ import { interactiveQueries } from "./interactiveQueries.ts";
 import { contestStressTesting } from "./contestStressTesting.ts";
 import { numberTheoreticTransform } from "./numberTheoreticTransform.ts";
 import { fastFourier } from "./fastFourier.ts";
+import { dagBitsets } from "./dagBitsets.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -157,4 +158,5 @@ export const publishedTopics = [
   ...pageTrees, ...redBlackInvariants,
   ...contestConstruction, ...interactiveQueries, ...contestStressTesting,
   ...numberTheoreticTransform, ...fastFourier,
+  ...dagBitsets,
 ];
