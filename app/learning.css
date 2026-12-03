@@ -167,3 +167,6 @@ pre {margin:12px 0;background:var(--bg);border:1px solid var(--line);border-radi
   .practice-filters {grid-template-columns:minmax(0,1fr)}
   .practice-filters button {justify-self:start}
 }
+.backup-actions,.backup-file,.backup-status:not(:empty) {margin-top:12px}
+.backup-file {min-width:0}
+.backup-file input {width:100%}

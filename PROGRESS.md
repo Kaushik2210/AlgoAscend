@@ -7,6 +7,7 @@
 - Public GitHub repository, platform research, phased architecture plan, and proposed account schema.
 - Responsive landing page, light and dark themes, guest onboarding, and personalized roadmap with all 15 stages listed.
 - 151 published lessons and 151 matching original challenges across all 15 stages, plus three Pattern Detective cases. The [coverage table](docs/CURRICULUM.md) lists the published topics by stage. Progress, source drafts, personal notes, and manual external completion persist in the browser.
+- Guest progress export and restore transfers preferences, completions, review schedules, and mistake notes between browsers.
 - Signal Sprint, a 25-minute scored practice round with three judged challenges and post-round upsolving.
 - A two-minute behavioral rehearsal and 30- and 45-minute coding rehearsal formats.
 - Three visual traces with editable input, pseudocode, playback, and state. Algorithm Battle measures binary and linear search on the same input.

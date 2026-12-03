@@ -22,8 +22,10 @@ export type Guest = {
 const key = "algoascend-guest-v1";
 const defaults: Guest = { language: "python", goal: "fundamentals", experience: "new", minutes: 15, completed: [], solved: [], reviews: {}, mistakes: {}, externalCompleted: [], patternsSolved: [], contestRound: null };
 let memory: string | null = null;
+let storageWriteFailed = false;
 
 function read(): string | null {
+  if (storageWriteFailed) return memory;
   try { return localStorage.getItem(key) ?? memory; } catch { return memory; }
 }
 
@@ -46,6 +48,12 @@ export function useGuest() {
 
 export function updateGuest(update: (profile: Guest) => Guest) {
   memory = JSON.stringify(update(decode(read())));
-  try { localStorage.setItem(key, memory); } catch { /* The session can continue in memory. */ }
+  try {
+    localStorage.setItem(key, memory);
+    storageWriteFailed = false;
+  } catch {
+    storageWriteFailed = true;
+  }
   window.dispatchEvent(new Event(key));
+  return !storageWriteFailed;
 }
