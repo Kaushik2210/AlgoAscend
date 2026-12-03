@@ -29,7 +29,7 @@ export function ReviewCenter() {
     const data = new FormData(event.currentTarget);
     const category = String(data.get("category")) as MistakeCategory;
     if (!mistakeCategories.includes(category)) return;
-    updateGuest(profile => ({...profile,mistakes:{...profile.mistakes,[id]:{...profile.mistakes[id],category,note:String(data.get("note") ?? "").trim().slice(0,500)}}}));
+    updateGuest(profile => ({...profile,mistakes:{...profile.mistakes,[id]:{...profile.mistakes[id],category,note:String(data.get("note") ?? "").trim().slice(0,500),updatedAt:Date.now()}}}));
     setSaved(id);
   }
 

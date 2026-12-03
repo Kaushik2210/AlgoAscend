@@ -1,35 +1,30 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import type { Experience, Goal, Language } from "./curriculum";
-import type { Mistake, Review } from "./revision";
 import type { ContestRound } from "./contest";
+import { mergeGuestBackup, progressOf } from "./guest-backup";
+import type { GuestProgress } from "./guest-backup";
+import { applyProgressEdits, emptyProgress, progressChanged } from "./progress-sync";
 
-export type Guest = {
-  language: Language;
-  goal: Goal;
-  experience: Experience;
-  minutes: number;
-  completed: string[];
-  solved: string[];
-  reviews: Record<string,Review>;
-  mistakes: Record<string,Mistake>;
-  externalCompleted: string[];
-  patternsSolved: string[];
-  contestRound: ContestRound | null;
-};
+export type Guest = GuestProgress & { contestRound: ContestRound | null };
+type Snapshot = Guest & { syncBase?: GuestProgress };
 
 const key = "algoascend-guest-v1";
-const defaults: Guest = { language: "python", goal: "fundamentals", experience: "new", minutes: 15, completed: [], solved: [], reviews: {}, mistakes: {}, externalCompleted: [], patternsSolved: [], contestRound: null };
-let memory: string | null = null;
-let storageWriteFailed = false;
+const defaults: Snapshot = { ...emptyProgress, contestRound: null };
+const memory = new Map<string, string>();
+const storageWriteFailures = new Set<string>();
+let currentKey = key;
 
-function read(): string | null {
-  if (storageWriteFailed) return memory;
-  try { return localStorage.getItem(key) ?? memory; } catch { return memory; }
+function accountKey(userId: string) {
+  return `algoascend-account/${userId}`;
 }
 
-function subscribe(listener: () => void) {
+function read(storageKey = currentKey): string | null {
+  if (storageWriteFailures.has(storageKey)) return memory.get(storageKey) ?? null;
+  try { return localStorage.getItem(storageKey) ?? null; } catch { return memory.get(storageKey) ?? null; }
+}
+
+export function subscribeProgress(listener: () => void) {
   window.addEventListener("storage", listener);
   window.addEventListener(key, listener);
   return () => {
@@ -38,22 +33,55 @@ function subscribe(listener: () => void) {
   };
 }
 
-function decode(snapshot: string | null): Guest {
+function decode(snapshot: string | null): Snapshot {
   try { return snapshot ? { ...defaults, ...JSON.parse(snapshot) } : defaults; } catch { return defaults; }
 }
 
+function write(storageKey: string, data: Snapshot) {
+  const serialized = JSON.stringify(data);
+  if (read(storageKey) === serialized) return !storageWriteFailures.has(storageKey);
+  memory.set(storageKey, serialized);
+  try {
+    localStorage.setItem(storageKey, serialized);
+    storageWriteFailures.delete(storageKey);
+  } catch {
+    storageWriteFailures.add(storageKey);
+  }
+  window.dispatchEvent(new Event(key));
+  return !storageWriteFailures.has(storageKey);
+}
+
 export function useGuest() {
-  return decode(useSyncExternalStore(subscribe, read, () => null));
+  return decode(useSyncExternalStore(subscribeProgress, read, () => null));
 }
 
 export function updateGuest(update: (profile: Guest) => Guest) {
-  memory = JSON.stringify(update(decode(read())));
-  try {
-    localStorage.setItem(key, memory);
-    storageWriteFailed = false;
-  } catch {
-    storageWriteFailed = true;
-  }
+  const snapshot = decode(read());
+  return write(currentKey, { ...update(snapshot), syncBase: snapshot.syncBase });
+}
+
+export function bindProgressAccount(userId: string | null) {
+  const next = userId ? accountKey(userId) : key;
+  if (currentKey === next) return;
+  currentKey = next;
   window.dispatchEvent(new Event(key));
-  return !storageWriteFailed;
+}
+
+export function readAccountProgress(userId: string) {
+  const state = decode(read(accountKey(userId)));
+  return { base: state.syncBase ?? emptyProgress, progress: progressOf(state) };
+}
+
+export function applyAccountProgress(userId: string, sent: GuestProgress, remote: GuestProgress) {
+  const storageKey = accountKey(userId);
+  const state = decode(read(storageKey));
+  const local = progressOf(state);
+  const progress = applyProgressEdits(remote, sent, local);
+  if (state.syncBase && !progressChanged(state.syncBase, remote) && !progressChanged(local, progress)) return;
+  write(storageKey, { ...progress, syncBase: remote, contestRound: state.contestRound });
+}
+
+export function importBrowserGuest(userId: string) {
+  if (currentKey !== accountKey(userId)) return false;
+  return updateGuest(profile => mergeGuestBackup(profile, progressOf(decode(read(key)))));
 }

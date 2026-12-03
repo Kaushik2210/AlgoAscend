@@ -70,4 +70,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), the [code of conduct](CODE_OF_CONDUCT.md
 
 Set `DATABASE_URL` to a PostgreSQL connection string, `BETTER_AUTH_URL` to the public application origin, and `BETTER_AUTH_SECRET` to a fresh secret of at least 32 characters. Run `npm run db:migrate` before starting the app. Visit `/account` to register or sign in with an email and password. Use an environment-specific database and secret for testing.
 
+Signed-in learning progress syncs automatically. Use the account page to import an existing guest profile from this browser. Code drafts, editor notes, and solo contest rounds stay in the browser.
+
 The initial account flow supports password sign-in. Email delivery is required to add address verification and password recovery.

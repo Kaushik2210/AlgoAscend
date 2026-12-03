@@ -4,8 +4,11 @@ import Link from "next/link";
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { authClient } from "@/lib/auth-client";
+import { importBrowserGuest } from "@/lib/guest";
+import { useProgressStatus } from "./progress-sync";
 
 export function AccountForm() {
+  const syncStatus = useProgressStatus();
   const { data, isPending, error: sessionError } = authClient.useSession();
   const [registering, setRegistering] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -51,9 +54,14 @@ export function AccountForm() {
     {data?.user ? <>
       <h2 id="account-heading">{data.user.name}</h2>
       <p>Signed in as {data.user.email}.</p>
+      <p role="status">{syncStatus}</p>
       <div className="rehearsal-actions account-actions">
         <Link className="button primary" href="/learn">Open the roadmap</Link>
         <button className="button secondary" type="button" disabled={busy} onClick={signOut}>Sign out</button>
+        <button className="button secondary" type="button" onClick={() => {
+          if (importBrowserGuest(data.user.id)) setMessage("Guest progress merged into your account.");
+          else setMessage("Guest progress was not saved to browser storage.");
+        }}>Import progress from this browser</button>
       </div>
     </> : <>
       <h2 id="account-heading">{registering ? "Create your account" : "Sign in"}</h2>

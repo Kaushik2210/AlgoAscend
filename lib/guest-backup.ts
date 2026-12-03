@@ -3,10 +3,23 @@ import type { Guest } from "./guest.ts";
 import { mistakeCategories } from "./revision.ts";
 import type { Mistake, Review } from "./revision.ts";
 
-export type GuestProgress = Omit<Guest, "contestRound">;
+import type { Experience, Goal, Language } from "./curriculum.ts";
+
+export type GuestProgress = {
+  language: Language;
+  goal: Goal;
+  experience: Experience;
+  minutes: number;
+  completed: string[];
+  solved: string[];
+  reviews: Record<string, Review>;
+  mistakes: Record<string, Mistake>;
+  externalCompleted: string[];
+  patternsSolved: string[];
+};
 export const guestBackupLimit = 1024 * 1024;
 
-function progressOf(profile: GuestProgress): GuestProgress {
+export function progressOf(profile: GuestProgress): GuestProgress {
   const { language, goal, experience, minutes, completed, solved, reviews, mistakes, externalCompleted, patternsSolved } = profile;
   return { language, goal, experience, minutes, completed, solved, reviews, mistakes, externalCompleted, patternsSolved };
 }
@@ -36,7 +49,7 @@ function validMistake(value: unknown): value is Mistake {
     && mistakeCategories.some(category => category === value.category) && natural(value.updatedAt);
 }
 
-function validProgress(value: unknown): value is GuestProgress {
+export function validProgress(value: unknown): value is GuestProgress {
   return record(value)
     && typeof value.language === "string" && Object.hasOwn(languageNames, value.language)
     && typeof value.goal === "string" && Object.hasOwn(goals, value.goal)

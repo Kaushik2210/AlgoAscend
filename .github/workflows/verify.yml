@@ -45,7 +45,8 @@ jobs:
           BETTER_AUTH_SECRET: ci-only-algoascend-auth-secret-in-ephemeral-postgres
         run: |
           npm run db:migrate
-          npm run test:e2e -- tests/browser/account.spec.ts
+          npm run build
+          npm run test:e2e -- tests/browser/account.spec.ts tests/browser/progress-sync.spec.ts
       - name: Verify live Docker execution
         env:
           ALGO_LIVE_EXECUTION: '1'
