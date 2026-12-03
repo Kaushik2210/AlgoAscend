@@ -155,3 +155,6 @@ pre {margin:12px 0;background:var(--bg);border:1px solid var(--line);border-radi
 .rehearsal-steps li+li {margin-top:8px}
 .rehearsal-links {list-style:none;padding:0;margin:8px 0 0}
 .rehearsal-question {margin-block:16px}
+.contest-challenges {list-style:none;margin:8px 0 0;padding:0}
+.contest-challenges li {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;padding:12px 0;border-top:1px solid var(--line)}
+.contest-challenges li p {margin:4px 0 0}

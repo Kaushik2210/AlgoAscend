@@ -7,6 +7,7 @@
 - Public GitHub repository, platform research, phased architecture plan, and proposed account schema.
 - Responsive landing page, light and dark themes, guest onboarding, and personalized roadmap with all 15 stages listed.
 - 151 published lessons and 151 matching original challenges across all 15 stages, plus three Pattern Detective cases. The [coverage table](docs/CURRICULUM.md) lists the published topics by stage. Progress, source drafts, personal notes, and manual external completion persist in the browser.
+- Signal Sprint, a 25-minute scored practice round with three judged challenges and post-round upsolving.
 - A two-minute behavioral rehearsal and 30- and 45-minute coding rehearsal formats.
 - Three visual traces with editable input, pseudocode, playback, and state. Algorithm Battle measures binary and linear search on the same input.
 - Monaco workspace with authored hints, an operation-budget estimator, live local Docker execution for C, Python, and Java, and optional Judge0 and AlgoMentor adapters.
@@ -24,4 +25,4 @@ Screenshots reflect the local application at 375, 768, and 1440 pixels. They are
 1. Monitor hosted execution usage and expand quotas as demand grows. Smoke-test the chosen AlgoMentor model when configured.
 2. Add account registration, sign-in, PostgreSQL migrations, and cross-device progress.
 3. Expand visualization families and the challenge bank. Add editorial and reference harnesses with each published challenge.
-4. Add scored timed contests, upsolving, richer analytics, and authorized account integrations. External completion is currently manual.
+4. Add shared contests, richer analytics, and authorized account integrations. External completion is currently manual.

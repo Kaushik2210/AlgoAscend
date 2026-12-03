@@ -13,6 +13,7 @@ import type { Problem } from "@/lib/problems";
 import type { JudgeResult } from "@/lib/judge";
 import { categoryForVerdict, recordMistake } from "@/lib/revision";
 import { updateGuest, useGuest } from "@/lib/guest";
+import { recordContestAcceptance } from "@/lib/contest";
 
 const CodeEditor = dynamic(() => import("./code-editor"), {ssr:false, loading:() => <p role="status">Loading editor…</p>});
 const storageEvent = "algoascend-workspace";
@@ -40,8 +41,9 @@ function subscribe(listener: () => void) {
   };
 }
 
-export function Workspace({problem, judgeAvailable, mentorAvailable}: {problem: Problem; judgeAvailable: boolean; mentorAvailable: boolean}) {
+export function Workspace({problem, judgeAvailable, mentorAvailable, contestRoundId}: {problem: Problem; judgeAvailable: boolean; mentorAvailable: boolean; contestRoundId?: string}) {
   const guest = useGuest();
+  const contestMode = Boolean(contestRoundId);
   const [language, setLanguage] = useState<Language | null>(null);
   const current = language ?? guest.language;
   const draftKey = `algoascend-draft/${problem.id}/${current}`;
@@ -79,7 +81,16 @@ export function Workspace({problem, judgeAvailable, mentorAvailable}: {problem: 
       setResult(payload);
       if (mode === "submit") {
         save(historyKey,[`${new Date().toLocaleString()} · ${languageNames[current]} · ${payload.verdict}`,...(stored(historyKey) ?? "").split("\n").filter(Boolean)].slice(0,10).join("\n"));
-        if (payload.verdict === "Accepted") updateGuest(profile => ({...profile,solved:[...new Set([...profile.solved,problem.id])]}));
+        if (payload.verdict === "Accepted") {
+          const judgedAt = Date.now();
+          updateGuest(profile => ({
+            ...profile,
+            solved: [...new Set([...profile.solved, problem.id])],
+            contestRound: contestRoundId
+              ? recordContestAcceptance(profile.contestRound, contestRoundId, problem.id, judgedAt)
+              : profile.contestRound,
+          }));
+        }
         const category = categoryForVerdict(payload.verdict);
         if (category) updateGuest(profile => ({...profile,mistakes:{...profile.mistakes,[problem.id]:recordMistake(profile.mistakes[problem.id],payload.verdict,Date.now(),category)}}));
       }
@@ -91,14 +102,14 @@ export function Workspace({problem, judgeAvailable, mentorAvailable}: {problem: 
   }
 
   return <>
-    <div className="workspace-top"><Link className="text-link" href="/practice"><ArrowLeft size={16}/> Challenge library</Link><button className="button secondary" type="button" onClick={() => setFocus(!focus)}>{focus ? <Minimize2 size={16}/> : <Maximize2 size={16}/>} {focus ? "Exit focus mode" : "Focus mode"}</button></div>
+    <div className="workspace-top"><Link className="text-link" href={contestMode ? "/practice/contests" : "/practice"}><ArrowLeft size={16} aria-hidden="true"/> {contestMode ? "Back to contest" : "Challenge library"}</Link><button className="button secondary" type="button" onClick={() => setFocus(!focus)}>{focus ? <Minimize2 size={16}/> : <Maximize2 size={16}/>} {focus ? "Exit focus mode" : "Focus mode"}</button></div>
     {!focus && <label className="split-control">Panel width<input type="range" min="34" max="58" value={split} onChange={event => setSplit(Number(event.target.value))}/></label>}
     <div className={`workspace-grid ${focus ? "focused" : ""}`} style={{"--split":`${split}fr`,"--remaining":`${100-split}fr`} as React.CSSProperties}>
       {!focus && <div className="lesson-stack">
         <section className="surface"><h2>Problem statement</h2><p>{problem.description}</p><p>{problem.format}</p><p><strong>Constraints.</strong> {problem.constraints}</p><div className="samples"><div><h3>Sample input</h3><pre>{problem.sample.stdin}</pre></div><div><h3>Sample output</h3><pre>{problem.sample.expected}</pre></div></div></section>
         <section className="surface"><h2>Think Before You Code</h2><ol className="thinking-list"><li>Restate the input and output in your own words.</li><li>Work through a tiny example and an edge case.</li><li>Compare the simplest approach with one that fits the constraints.</li><li>Explain why it works, then implement and test.</li></ol><label>Personal notes<textarea value={notesFallback ?? notes ?? ""} rows={4} onChange={event => {setNotesFallback(event.target.value);save(notesKey,event.target.value);}}/></label></section>
-        <section className="surface"><h2>Progressive hints</h2>{problem.hints.slice(0,hint).map((text,index) => <p key={text}><strong>Hint {index+1}.</strong> {text}</p>)}{hint < problem.hints.length && <button className="button secondary" type="button" onClick={() => setHint(hint+1)}><Sparkles size={16}/> {hint ? "Reveal next hint" : "Reveal a hint"}</button>}<Link className="text-link" href={`/learn/${problem.lesson}`}>Review the lesson</Link></section>
-        <ChallengeEditorial problem={problem}/><MentorPanel available={mentorAvailable} problemId={problem.id} language={current}/><section className="surface"><h2>Submission history</h2><Link className="text-link" href="/review">Open mistake notebook</Link>{history ? <ul>{history.split("\n").map((entry,index) => <li key={index}>{entry}</li>)}</ul> : <p>Your submissions will appear here.</p>}</section>
+        {!contestMode && <><section className="surface"><h2>Progressive hints</h2>{problem.hints.slice(0,hint).map((text,index) => <p key={text}><strong>Hint {index+1}.</strong> {text}</p>)}{hint < problem.hints.length && <button className="button secondary" type="button" onClick={() => setHint(hint+1)}><Sparkles size={16}/> {hint ? "Reveal next hint" : "Reveal a hint"}</button>}<Link className="text-link" href={`/learn/${problem.lesson}`}>Review the lesson</Link></section>
+        <ChallengeEditorial problem={problem}/><MentorPanel available={mentorAvailable} problemId={problem.id} language={current}/></>}<section className="surface"><h2>Submission history</h2><Link className="text-link" href="/review">Open mistake notebook</Link>{history ? <ul>{history.split("\n").map((entry,index) => <li key={index}>{entry}</li>)}</ul> : <p>Your submissions will appear here.</p>}</section>
       </div>}
       <div className="lesson-stack">
         <section className="surface workspace-editor"><div className="workspace-bar"><h2><CodeXml size={20}/> Source code</h2><label><span className="sr-only">Workspace language</span><select value={current} onChange={event => {setLanguage(event.target.value as Language);setResult(null);setError("");}} disabled={checking}>{Object.entries(languageNames).map(([id,name]) => <option key={id} value={id}>{name}</option>)}</select></label><details className="reset-control"><summary>Reset code</summary><button className="button secondary" type="button" onClick={event => {edit(starter[current]);event.currentTarget.closest("details")?.removeAttribute("open");}}>Restore starter</button></details></div><CodeEditor code={code} onChange={edit} language={current} light={light}/></section>

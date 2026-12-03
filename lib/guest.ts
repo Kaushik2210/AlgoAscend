@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import type { Experience, Goal, Language } from "./curriculum";
 import type { Mistake, Review } from "./revision";
+import type { ContestRound } from "./contest";
 
 export type Guest = {
   language: Language;
@@ -15,10 +16,11 @@ export type Guest = {
   mistakes: Record<string,Mistake>;
   externalCompleted: string[];
   patternsSolved: string[];
+  contestRound: ContestRound | null;
 };
 
 const key = "algoascend-guest-v1";
-const defaults: Guest = { language: "python", goal: "fundamentals", experience: "new", minutes: 15, completed: [], solved: [], reviews: {}, mistakes: {}, externalCompleted: [], patternsSolved: [] };
+const defaults: Guest = { language: "python", goal: "fundamentals", experience: "new", minutes: 15, completed: [], solved: [], reviews: {}, mistakes: {}, externalCompleted: [], patternsSolved: [], contestRound: null };
 let memory: string | null = null;
 
 function read(): string | null {
