@@ -40,4 +40,4 @@ jobs:
             sleep 1
           done
           test "$status" = 401
-          npm run test:e2e -- --grep 'live code execution' --workers=1
+          npm run test:e2e -- --grep 'live code execution|a real accepted contest submission' --workers=1
