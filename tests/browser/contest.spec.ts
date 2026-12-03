@@ -8,6 +8,7 @@ test("a guest can resume a round, time out, and upsolve on mobile", async ({ pag
   const timer = page.getByRole("timer", { name: "Time remaining" });
   await expect(timer).toHaveText("25:00");
   await page.getByRole("button", { name: "Start 25-minute round" }).click();
+  await expect(page.getByRole("heading", { name: "Your round" })).toBeFocused();
   const link = page.getByRole("link", { name: "Open Signal Sum" });
   await expect(link).toBeVisible();
   const url = await link.getAttribute("href");

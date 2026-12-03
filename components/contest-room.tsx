@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { contest, contestScore, remainingTime, startRound } from "@/lib/contest";
 import { updateGuest, useGuest } from "@/lib/guest";
@@ -10,12 +10,17 @@ export function ContestRoom({ titles }: { titles: Record<string, string> }) {
   const { contestRound: round } = useGuest();
   const startedAt = round?.startedAt;
   const [now, setNow] = useState<number | null>(null);
+  const roundHeading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     if (startedAt === undefined) return;
-    const syncClock = () => setNow(Date.now());
+    const syncClock = () => {
+      const current = Date.now();
+      setNow(current);
+      if (current >= startedAt + contest.durationMs) window.clearInterval(tick);
+    };
     const initial = window.setTimeout(syncClock, 0);
-    const tick = window.setInterval(syncClock, 250);
+    const tick = window.setInterval(syncClock, 1000);
     return () => {
       window.clearTimeout(initial);
       window.clearInterval(tick);
@@ -32,6 +37,7 @@ export function ContestRoom({ titles }: { titles: Record<string, string> }) {
 
   function begin() {
     const startedAt = Date.now();
+    roundHeading.current?.focus();
     setNow(startedAt);
     updateGuest(profile => {
       if (profile.contestRound && remainingTime(profile.contestRound, startedAt) > 0) return profile;
@@ -41,7 +47,7 @@ export function ContestRoom({ titles }: { titles: Record<string, string> }) {
 
   return <div className="lesson-grid">
     <section className="surface rehearsal-session" aria-labelledby="round-heading">
-      <h2 id="round-heading">Your round</h2>
+      <h2 id="round-heading" ref={roundHeading} tabIndex={-1}>Your round</h2>
       <p className="rehearsal-clock" role="timer" aria-label="Time remaining">{clock}</p>
       <p role="status">{finished ? "Time is up. Review the challenges to upsolve." : ""}</p>
       <p><strong>{contestScore(round)} / {maxPoints} points</strong></p>
