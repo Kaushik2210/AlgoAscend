@@ -67,4 +67,5 @@ jobs:
             sleep 1
           done
           test "$status" = 401
-          npm run test:e2e -- --grep 'live code execution|a real accepted contest submission|two learners can share a contest' --workers=1
+          npm run test:e2e -- --grep 'live code execution|a real accepted contest submission' --workers=1
+          npm run test:e2e -- tests/browser/shared-contests.spec.ts --workers=1
