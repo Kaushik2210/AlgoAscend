@@ -2497,5 +2497,47 @@ export const lessonCases: Record<string, {stdin: string; expected: string}[]> = 
       "stdin": "4 5\n0 3 9\n0 1 2\n0 1 0\n1 2 1\n2 3 1\n",
       "expected": "1\n"
     }
+  ],
+  "weighted-interval-scheduling-dp-practice": [
+    {
+      "stdin": "0\n",
+      "expected": "0\n"
+    },
+    {
+      "stdin": "4\n0 2 -4\n2 3 -3\n0 3 -1\n3 4 -8\n",
+      "expected": "0\n"
+    },
+    {
+      "stdin": "4\n2 3 1000000000\n0 1 1000000000\n1 2 1000000000\n0 3 999999999\n",
+      "expected": "3000000000\n"
+    }
+  ],
+  "sum-over-subsets-zeta-transform-practice": [
+    {
+      "stdin": "0 2\n-7\n0\n0\n",
+      "expected": "-7\n-7\n"
+    },
+    {
+      "stdin": "3 4\n0 2 -5 4 7 -1 6 3\n7\n5\n6\n0\n",
+      "expected": "16\n8\n8\n0\n"
+    },
+    {
+      "stdin": "1 0\n1 2\n",
+      "expected": ""
+    }
+  ],
+  "mobius-inversion-coprime-pairs-practice": [
+    {
+      "stdin": "1\n",
+      "expected": "0\n"
+    },
+    {
+      "stdin": "10\n",
+      "expected": "31\n"
+    },
+    {
+      "stdin": "100000\n",
+      "expected": "3039650753\n"
+    }
   ]
 };

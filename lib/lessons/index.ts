@@ -124,6 +124,10 @@ import { shortestPathCounts } from "./shortestPathCounts.ts";
 import { functionalGraphs } from "./functionalGraphs.ts";
 import { bottleneckPaths } from "./bottleneckPaths.ts";
 
+import { weightedIntervalDp } from "./weightedIntervalDp.ts";
+import { subsetZeta } from "./subsetZeta.ts";
+import { mobiusPairs } from "./mobiusPairs.ts";
+
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
   ...graphAndDp, ...numberTheory, ...queues, ...weightedPaths, ...rangeStructures,
@@ -175,4 +179,5 @@ export const publishedTopics = [
   ...numericPrecision, ...typedCollections,
   ...countingSort, ...radixSort, ...intervalPartition,
   ...shortestPathCounts, ...functionalGraphs, ...bottleneckPaths,
+  ...weightedIntervalDp, ...subsetZeta, ...mobiusPairs,
 ];

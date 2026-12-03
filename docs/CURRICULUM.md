@@ -1,6 +1,6 @@
 # Curriculum coverage
 
-The [live roadmap](https://algoascend.vercel.app/learn) has 157 published lessons across all 15 stages. Each lesson links to a practice challenge with tested C, Python and Java implementations. Each row records the published coverage for one stage.
+The [live roadmap](https://algoascend.vercel.app/learn) has 160 published lessons across all 15 stages. Each lesson links to a practice challenge with tested C, Python and Java implementations. Each row records the published coverage for one stage.
 
 | Stage | Published lessons | Coverage status |
 | --- | --- | --- |
@@ -13,11 +13,11 @@ The [live roadmap](https://algoascend.vercel.app/learn) has 157 published lesson
 | 06 · Graph algorithms | Edge lists, adjacency lists and matrices, breadth-first search, disjoint set union, Dijkstra’s shortest paths, DFS and connected components, topological sorting and directed cycles, undirected cycle detection, bipartite graphs, Bellman–Ford, Floyd–Warshall, 0–1 BFS, Kruskal and Prim, strongly connected components, bridges and articulation points, Eulerian trails, maximum flow and minimum cuts, bipartite matching, counting unweighted shortest paths, functional graph tails and cycles, and bottleneck path threshold connectivity | Covered |
 | 07 · Recursion and backtracking | Subset backtracking, distinct permutations, N-Queens, maze paths, Sudoku, constraint satisfaction and branch-and-bound subsequence search | Covered |
 | 08 · Greedy algorithms | Interval scheduling, minimum-room interval partitioning, fractional knapsack, job sequencing, Huffman coding, and greedy exchange proofs and counterexamples | Covered |
-| 09 · Dynamic programming | Coin-change DP, longest common subsequence, grid path DP, 0/1 knapsack with space optimization, edit distance, memoized Fibonacci, longest increasing subsequence, digit, bitmask, tree, probability, graph and interval DP, bounded and unbounded knapsack, divide-and-conquer DP, convex hull trick, and Knuth optimization | Covered |
-| 10 · Competitive programming mathematics | Euclidean algorithm, modular exponentiation, sieve of Eratosthenes, combinations, prime factorization, GCD and LCM, modular inverses, Fermat and Chinese remainder theorem, inclusion-exclusion, pigeonhole principle, exact probability without replacement, matrix exponentiation, Nim and Sprague–Grundy theory | Covered |
+| 09 · Dynamic programming | Coin-change DP, weighted interval scheduling, longest common subsequence, grid path DP, 0/1 knapsack with space optimization, edit distance, memoized Fibonacci, longest increasing subsequence, digit, bitmask, tree, probability, graph and interval DP, bounded and unbounded knapsack, divide-and-conquer DP, convex hull trick, and Knuth optimization | Covered |
+| 10 · Competitive programming mathematics | Euclidean algorithm, modular exponentiation, sieve of Eratosthenes, combinations, prime factorization, GCD and LCM, modular inverses, Fermat and Chinese remainder theorem, inclusion-exclusion, pigeonhole principle, exact probability without replacement, matrix exponentiation, Nim and Sprague–Grundy theory, and Möbius inversion for coprime pairs | Covered |
 | 11 · Advanced data structures | Fenwick trees, segment trees for range minima, sparse tables, lazy and persistent segment trees, square-root decomposition, treaps and ordered sets, Mo’s algorithm, heavy-light and centroid decomposition, offline threshold queries | Covered |
 | 12 · Advanced string algorithms | KMP string matching, Z algorithm, rolling hashes and Rabin–Karp, Manacher, Aho–Corasick, suffix arrays, LCP arrays and suffix automata | Covered |
-| 13 · Advanced competitive programming | XOR and bitmasks, orientation and convex hulls, sweep-line event ordering, constructive proofs, interactive protocol simulation, randomized stress testing and upsolving, FFT and NTT, bit-parallel DAG reachability, and advanced DP optimizations (Stage 9) | Covered |
+| 13 · Advanced competitive programming | XOR and bitmasks, orientation and convex hulls, sweep-line event ordering, constructive proofs, interactive protocol simulation, randomized stress testing and upsolving, FFT and NTT, bit-parallel DAG reachability, the fast subset zeta transform, and advanced DP optimizations (Stage 9) | Covered |
 | 14 · Interview and placement preparation | Interview two pointers, Coding communication and complexity drills, 30-minute mocks for distinct substrings, prefix maps, fast and slow pointers, grid BFS, and LRU caches, a 45-minute company-style technical round, and behavioral STAR prompts | Covered |
 
 ## References
@@ -50,3 +50,6 @@ The [live roadmap](https://algoascend.vercel.app/learn) has 157 published lesson
 - [Kleinberg and Tardos lecture slides on interval partitioning](https://www.cs.princeton.edu/~wayne/kleinberg-tardos/)
 - [MIT lecture notes on breadth-first search and distance layers](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/196a95604877d326c6586e60477b59d4_MIT6_006S20_lec9.pdf)
 - [AtCoder editorial on reachability in functional graphs](https://atcoder.jp/contests/adt_hard_20241225_1/editorial/10192/print)
+- [Kleinberg and Tardos lecture slides on weighted interval scheduling](https://www.cs.princeton.edu/~wayne/kleinberg-tardos/pdf/06DynamicProgrammingI.pdf)
+- [AtCoder editorial using the fast subset zeta transform](https://atcoder.jp/contests/arc198/editorial/13123/print)
+- [NIST Digital Library of Mathematical Functions on Möbius inversion](https://dlmf.nist.gov/27.5)
