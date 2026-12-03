@@ -21,6 +21,19 @@ node --env-file=.env.vercel.local scripts/prepare-cloud-sandbox.mjs
 
 Set the printed snapshot ID as `ALGO_CLOUD_SNAPSHOT` in the Vercel production environment. Redeploy the intended commit for environment changes to take effect. Refresh the snapshot after editing the launcher, compiler setup, or Python execution supervisor. The snapshot builder installs the compilers before any learner code is present.
 
+## Enable accounts and shared contests
+
+Attach a PostgreSQL database to the project. Configure `DATABASE_URL` with its connection string, `BETTER_AUTH_URL` with the canonical HTTPS origin, and `BETTER_AUTH_SECRET` with a fresh secret of at least 32 characters. Use separate Postgres databases and secrets for preview and production.
+
+Apply the schema before deploying code that uses it. When using the linked Vercel project, pull environment variables to the ignored file `.env.vercel.local` and run the migration. Keep connection strings and authentication secrets out of source and logs.
+
+```sh
+vercel env pull .env.vercel.local --environment=production
+node --env-file=.env.vercel.local --experimental-strip-types scripts/migrate-database.ts
+```
+
+Redeploy the target revision, then check registration, sign-in in a second browser, lesson sync, and a scored shared contest submission. The guest experience remains available when account configuration is absent.
+
 ## Verify the deployment
 
 ```sh

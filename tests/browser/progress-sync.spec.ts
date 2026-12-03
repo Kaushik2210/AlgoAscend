@@ -30,9 +30,22 @@ test("completions follow an account across devices while guest progress stays pr
     await device.goto("/learn");
     await expect(device.getByText(/^1 of \d+ published lessons complete\.$/)).toBeVisible();
 
+    const origin = new URL(page.url()).origin;
+    const endpoint = `${origin}/api/progress`;
+    const snapshot = await (await page.request.get(endpoint)).json();
+    const base = snapshot.progress;
+    const writes = await Promise.all([
+      page.request.post(endpoint, { headers: { origin }, data: { userId: snapshot.userId, base, progress: { ...base, language: "java" } } }),
+      device.request.post(endpoint, { headers: { origin }, data: { userId: snapshot.userId, base, progress: { ...base, minutes: 40 } } }),
+    ]);
+    expect(writes.map(response => response.status())).toEqual([200, 200]);
+    const merged = await (await page.request.get(endpoint)).json();
+    expect(merged.progress).toMatchObject({ language: "java", minutes: 40, completed: ["input-output"] });
+
     await device.goto("/account");
     await device.getByRole("button", { name: "Sign out" }).click();
     await expect(device.getByRole("button", { name: "Sign in", exact: true })).toBeVisible();
+    expect((await device.request.get(endpoint)).status()).toBe(401);
     await device.goto("/learn");
     await expect(device.getByText(/^0 of \d+ published lessons complete\.$/)).toBeVisible();
     await page.goto("/learn");

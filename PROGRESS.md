@@ -8,6 +8,7 @@
 - Responsive landing page, light and dark themes, guest onboarding, and personalized roadmap with all 15 stages listed.
 - 151 published lessons and 151 matching original challenges across all 15 stages, plus three Pattern Detective cases. The [coverage table](docs/CURRICULUM.md) lists the published topics by stage. Progress, source drafts, personal notes, and manual external completion persist in the browser.
 - Guest progress export and restore transfers preferences, completions, review schedules, and mistake notes between browsers.
+- PostgreSQL-backed learner accounts, automatic progress sync, and invite-only shared Signal Sprint rounds are implemented. These features are available on deployments with the account database and authentication settings configured.
 - Signal Sprint, a 25-minute scored practice round with three judged challenges and post-round upsolving.
 - A two-minute behavioral rehearsal and 30- and 45-minute coding rehearsal formats.
 - Three visual traces with editable input, pseudocode, playback, and state. Algorithm Battle measures binary and linear search on the same input.
@@ -28,6 +29,6 @@ Browser journeys and automated accessibility checks cover mobile and desktop lay
 ## Next release milestones
 
 1. Monitor hosted execution usage and expand quotas as demand grows. Smoke-test the chosen AlgoMentor model when configured.
-2. Add account registration, sign-in, PostgreSQL migrations, and cross-device progress.
+2. Connect a PostgreSQL database to the public deployment and enable learner accounts, progress sync, and shared contests.
 3. Expand visualization families and the challenge bank. Add editorial and reference harnesses with each published challenge.
-4. Add shared contests, richer analytics, and authorized account integrations. External completion is currently manual.
+4. Add richer analytics and authorized account integrations. External completion is currently manual.
