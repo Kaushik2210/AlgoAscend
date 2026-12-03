@@ -35,11 +35,17 @@ test("a real accepted contest submission scores once across reloads", async ({ p
   await page.getByRole("button", { name: "Use plain text editor" }).click();
   await page.getByRole("textbox", { name: "Source code" }).fill("a,b=map(int,input().split())\nprint(a+b)");
   for (let submission = 0; submission < 2; submission++) {
+    const response = page.waitForResponse(result =>
+      result.url().endsWith("/api/judge") && result.request().method() === "POST");
     await page.getByRole("button", { name: "Submit code" }).click();
+    expect(await (await response).json()).toMatchObject({ verdict: "Accepted" });
     await expect(page.getByRole("heading", { name: "Accepted", exact: true })).toBeVisible({ timeout: 20_000 });
   }
+  const score = page.getByText("100 / 600 points", { exact: true });
   await page.getByRole("link", { name: "Back to contest" }).click();
+  await expect(page).toHaveURL(/\/practice\/contests$/);
+  await expect(score).toBeVisible();
   await page.reload();
-  await expect(page.getByText("100 / 600 points", { exact: true })).toBeVisible();
+  await expect(score).toBeVisible();
   await expect(page.getByText("100 points · Accepted", { exact: true })).toBeVisible();
 });
