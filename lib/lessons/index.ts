@@ -120,6 +120,10 @@ import { countingSort } from "./countingSort.ts";
 import { radixSort } from "./radixSort.ts";
 import { intervalPartition } from "./intervalPartition.ts";
 
+import { shortestPathCounts } from "./shortestPathCounts.ts";
+import { functionalGraphs } from "./functionalGraphs.ts";
+import { bottleneckPaths } from "./bottleneckPaths.ts";
+
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
   ...graphAndDp, ...numberTheory, ...queues, ...weightedPaths, ...rangeStructures,
@@ -170,4 +174,5 @@ export const publishedTopics = [
   ...taggedData, ...streamProcessing,
   ...numericPrecision, ...typedCollections,
   ...countingSort, ...radixSort, ...intervalPartition,
+  ...shortestPathCounts, ...functionalGraphs, ...bottleneckPaths,
 ];

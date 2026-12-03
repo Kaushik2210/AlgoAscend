@@ -2455,5 +2455,47 @@ export const lessonCases: Record<string, {stdin: string; expected: string}[]> = 
       "stdin": "5\n0 10\n1 9\n2 8\n3 7\n4 6\n",
       "expected": "5\n"
     }
+  ],
+  "counting-unweighted-shortest-paths-practice": [
+    {
+      "stdin": "1 0\n",
+      "expected": "0 1\n"
+    },
+    {
+      "stdin": "4 1\n0 2\n",
+      "expected": "-1 0\n"
+    },
+    {
+      "stdin": "62 120\n0 1\n0 2\n1 3\n1 4\n2 3\n2 4\n3 5\n3 6\n4 5\n4 6\n5 7\n5 8\n6 7\n6 8\n7 9\n7 10\n8 9\n8 10\n9 11\n9 12\n10 11\n10 12\n11 13\n11 14\n12 13\n12 14\n13 15\n13 16\n14 15\n14 16\n15 17\n15 18\n16 17\n16 18\n17 19\n17 20\n18 19\n18 20\n19 21\n19 22\n20 21\n20 22\n21 23\n21 24\n22 23\n22 24\n23 25\n23 26\n24 25\n24 26\n25 27\n25 28\n26 27\n26 28\n27 29\n27 30\n28 29\n28 30\n29 31\n29 32\n30 31\n30 32\n31 33\n31 34\n32 33\n32 34\n33 35\n33 36\n34 35\n34 36\n35 37\n35 38\n36 37\n36 38\n37 39\n37 40\n38 39\n38 40\n39 41\n39 42\n40 41\n40 42\n41 43\n41 44\n42 43\n42 44\n43 45\n43 46\n44 45\n44 46\n45 47\n45 48\n46 47\n46 48\n47 49\n47 50\n48 49\n48 50\n49 51\n49 52\n50 51\n50 52\n51 53\n51 54\n52 53\n52 54\n53 55\n53 56\n54 55\n54 56\n55 57\n55 58\n56 57\n56 58\n57 59\n57 60\n58 59\n58 60\n59 61\n60 61\n",
+      "expected": "31 73741817\n"
+    }
+  ],
+  "functional-graphs-tails-and-cycles-practice": [
+    {
+      "stdin": "1\n0\n",
+      "expected": "1\n"
+    },
+    {
+      "stdin": "5\n1 0 3 2 2\n",
+      "expected": "2 2 2 2 3\n"
+    },
+    {
+      "stdin": "6\n1 2 3 4 5 5\n",
+      "expected": "6 5 4 3 2 1\n"
+    }
+  ],
+  "bottleneck-path-threshold-connectivity-practice": [
+    {
+      "stdin": "1 0\n",
+      "expected": "0\n"
+    },
+    {
+      "stdin": "4 2\n0 1 2\n2 3 2\n",
+      "expected": "-1\n"
+    },
+    {
+      "stdin": "4 5\n0 3 9\n0 1 2\n0 1 0\n1 2 1\n2 3 1\n",
+      "expected": "1\n"
+    }
   ]
 };

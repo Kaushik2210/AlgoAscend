@@ -1,6 +1,6 @@
 # Curriculum coverage
 
-The [live roadmap](https://algoascend.vercel.app/learn) has 154 published lessons across all 15 stages. Each lesson links to a practice challenge with tested C, Python and Java implementations. Each row records the published coverage for one stage.
+The [live roadmap](https://algoascend.vercel.app/learn) has 157 published lessons across all 15 stages. Each lesson links to a practice challenge with tested C, Python and Java implementations. Each row records the published coverage for one stage.
 
 | Stage | Published lessons | Coverage status |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ The [live roadmap](https://algoascend.vercel.app/learn) has 154 published lesson
 | 03 · Essential data structures | Stacks and brackets, circular queues, singly linked lists, arrays and matrix indexing, binary heaps and priority queues, doubly linked circular lists, strings and chained hash sets | Covered |
 | 04 · Essential algorithmic patterns | Binary search, bubble sort, prefix sums, fixed-size sliding windows, variable-size sliding windows, difference arrays, linear search, binary search on the answer, suffix sums, frequency counting and hash maps, merging intervals, monotonic stacks and deques, coordinate compression, merge-sort inversion counting, meet in the middle, two-pointer intersection, fast and slow pointers (coding mock) | Covered |
 | 05 · Trees and hierarchical structures | Binary tree traversal, binary search trees, binary lifting for lowest common ancestors, tree diameter with tree DP, tries and prefix counts, Euler tours, rerooting tree DP and AVL rotations, red-black invariants, and B-tree and B+ tree page indexes | Covered |
-| 06 · Graph algorithms | Edge lists, adjacency lists and matrices, breadth-first search, disjoint set union, Dijkstra’s shortest paths, DFS and connected components, topological sorting and directed cycles, undirected cycle detection, bipartite graphs, Bellman–Ford, Floyd–Warshall, 0–1 BFS, Kruskal and Prim, strongly connected components, bridges and articulation points, Eulerian trails, maximum flow and minimum cuts, bipartite matching | Covered |
+| 06 · Graph algorithms | Edge lists, adjacency lists and matrices, breadth-first search, disjoint set union, Dijkstra’s shortest paths, DFS and connected components, topological sorting and directed cycles, undirected cycle detection, bipartite graphs, Bellman–Ford, Floyd–Warshall, 0–1 BFS, Kruskal and Prim, strongly connected components, bridges and articulation points, Eulerian trails, maximum flow and minimum cuts, bipartite matching, counting unweighted shortest paths, functional graph tails and cycles, and bottleneck path threshold connectivity | Covered |
 | 07 · Recursion and backtracking | Subset backtracking, distinct permutations, N-Queens, maze paths, Sudoku, constraint satisfaction and branch-and-bound subsequence search | Covered |
 | 08 · Greedy algorithms | Interval scheduling, minimum-room interval partitioning, fractional knapsack, job sequencing, Huffman coding, and greedy exchange proofs and counterexamples | Covered |
 | 09 · Dynamic programming | Coin-change DP, longest common subsequence, grid path DP, 0/1 knapsack with space optimization, edit distance, memoized Fibonacci, longest increasing subsequence, digit, bitmask, tree, probability, graph and interval DP, bounded and unbounded knapsack, divide-and-conquer DP, convex hull trick, and Knuth optimization | Covered |
@@ -48,3 +48,5 @@ The [live roadmap](https://algoascend.vercel.app/learn) has 154 published lesson
 - [Princeton lecture notes on balanced search trees](https://algs4.cs.princeton.edu/lectures/keynote/33BalancedSearchTrees-2x2.pdf)
 - [MIT OpenCourseWare on stable counting sort and radix sort](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-7-counting-sort-radix-sort-lower-bounds-for-sorting/)
 - [Kleinberg and Tardos lecture slides on interval partitioning](https://www.cs.princeton.edu/~wayne/kleinberg-tardos/)
+- [MIT lecture notes on breadth-first search and distance layers](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/196a95604877d326c6586e60477b59d4_MIT6_006S20_lec9.pdf)
+- [AtCoder editorial on reachability in functional graphs](https://atcoder.jp/contests/adt_hard_20241225_1/editorial/10192/print)
