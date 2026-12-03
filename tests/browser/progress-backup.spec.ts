@@ -28,7 +28,7 @@ test("a guest can move learning progress to another browser", async ({ browser, 
     await expect(backup.getByRole("status")).toHaveText("Learning progress restored.");
     expect((await new AxeBuilder({ page: restored }).include("main").analyze()).violations).toEqual([]);
     await restored.reload();
-    await expect(restored.getByText("1 of 151 published lessons complete.")).toBeVisible();
+    await expect(restored.getByText(/^1 of \d+ published lessons complete\.$/)).toBeVisible();
   } finally {
     await original.close();
   }

@@ -2413,5 +2413,47 @@ export const lessonCases: Record<string, {stdin: string; expected: string}[]> = 
       "stdin": "3\n999999999\n-1001\n0a\n",
       "expected": "0\n\n"
     }
+  ],
+  "stable-counting-sort-practice": [
+    {
+      "stdin": "0 0\n",
+      "expected": "\n"
+    },
+    {
+      "stdin": "5 2\n2 10\n2 9\n2 -1\n0 8\n2 4\n",
+      "expected": "8 10 9 -1 4\n"
+    },
+    {
+      "stdin": "6 3\n3 9\n1 8\n0 7\n1 6\n3 5\n2 4\n",
+      "expected": "7 8 6 4 9 5\n"
+    }
+  ],
+  "least-significant-digit-radix-sort-practice": [
+    {
+      "stdin": "0\n",
+      "expected": "\n"
+    },
+    {
+      "stdin": "5\n101 11 100 1 10\n",
+      "expected": "1 10 11 100 101\n"
+    },
+    {
+      "stdin": "6\n999999999 9 0 900000000 1000000000 9\n",
+      "expected": "0 9 9 900000000 999999999 1000000000\n"
+    }
+  ],
+  "minimum-rooms-interval-partitioning-practice": [
+    {
+      "stdin": "0\n",
+      "expected": "0\n"
+    },
+    {
+      "stdin": "4\n-5 -2\n-2 0\n0 2\n2 5\n",
+      "expected": "1\n"
+    },
+    {
+      "stdin": "5\n0 10\n1 9\n2 8\n3 7\n4 6\n",
+      "expected": "5\n"
+    }
   ]
 };

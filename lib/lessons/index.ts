@@ -116,6 +116,10 @@ import { streamProcessing } from "./streamProcessing.ts";
 import { numericPrecision } from "./numericPrecision.ts";
 import { typedCollections } from "./typedCollections.ts";
 
+import { countingSort } from "./countingSort.ts";
+import { radixSort } from "./radixSort.ts";
+import { intervalPartition } from "./intervalPartition.ts";
+
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
   ...graphAndDp, ...numberTheory, ...queues, ...weightedPaths, ...rangeStructures,
@@ -165,4 +169,5 @@ export const publishedTopics = [
   ...dagBitsets,
   ...taggedData, ...streamProcessing,
   ...numericPrecision, ...typedCollections,
+  ...countingSort, ...radixSort, ...intervalPartition,
 ];
