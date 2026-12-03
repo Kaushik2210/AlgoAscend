@@ -73,3 +73,5 @@ Set `DATABASE_URL` to a PostgreSQL connection string, `BETTER_AUTH_URL` to the p
 Signed-in learning progress syncs automatically. Use the account page to import an existing guest profile from this browser. Code drafts, editor notes, and solo contest rounds stay in the browser.
 
 The initial account flow supports password sign-in. Email delivery is required to add address verification and password recovery.
+
+Use Shared Contests from the Signal Sprint page to create a room and copy an invite link. When the host starts the round, all members share a 25-minute clock. Accepted submissions score once if the judge finishes before the deadline. Standings show the display name and score of each member.

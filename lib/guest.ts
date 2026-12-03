@@ -55,7 +55,12 @@ export function useGuest() {
   return decode(useSyncExternalStore(subscribeProgress, read, () => null));
 }
 
-export function updateGuest(update: (profile: Guest) => Guest) {
+export function currentProgressScope() {
+  return currentKey;
+}
+
+export function updateGuest(update: (profile: Guest) => Guest, scope = currentKey) {
+  if (scope !== currentKey) return false;
   const snapshot = decode(read());
   return write(currentKey, { ...update(snapshot), syncBase: snapshot.syncBase });
 }

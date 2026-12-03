@@ -1,6 +1,8 @@
 import { evaluateSubmission, validateRequest } from "@/lib/judge";
 import { executeCode, executionAvailable } from "@/lib/execution";
 import { readJson } from "@/lib/http";
+import { currentUser } from "@/lib/auth";
+import { canSubmitToSharedContest, recordSharedAcceptance } from "@/lib/shared-contest-store";
 
 export const runtime = "nodejs";
 export const maxDuration = 75;
@@ -24,12 +26,20 @@ export async function POST(request: Request) {
   try {
     const input = validateRequest(await readJson(request.body,192_000).catch(() => null));
     if (!input) return failure("Check the challenge, language, source and input size.",400);
-    const snapshot = process.env.ALGO_CLOUD_SNAPSHOT;
-    if (snapshot) {
-      const {withCloudRunner} = await import("@/lib/cloud-execution");
-      return Response.json(await withCloudRunner(snapshot,request.signal,run => evaluateSubmission(input,run)));
+    const { sharedContestId } = input;
+    const contender = sharedContestId ? await currentUser(request.headers) : null;
+    if (sharedContestId && !contender) return failure("Sign in to enter the shared contest.",401);
+    if (sharedContestId && contender && !await canSubmitToSharedContest(sharedContestId, contender.id, input.problemId)) {
+      return failure("This challenge is unavailable outside your contest window.",403);
     }
-    return Response.json(await evaluateSubmission(input,(source,language,stdin) => executeCode(source,language,stdin,request.signal)));
+    const snapshot = process.env.ALGO_CLOUD_SNAPSHOT;
+    const result = snapshot
+      ? await (await import("@/lib/cloud-execution")).withCloudRunner(snapshot,request.signal,run => evaluateSubmission(input,run))
+      : await evaluateSubmission(input,(source,language,stdin) => executeCode(source,language,stdin,request.signal));
+    if (sharedContestId && contender && input.mode === "submit" && result.verdict === "Accepted") {
+      result.contestScored = await recordSharedAcceptance(sharedContestId, contender.id, input.problemId);
+    }
+    return Response.json(result);
   } catch {
     return failure("The execution service did not return a result. Try again in a moment.",502);
   } finally {

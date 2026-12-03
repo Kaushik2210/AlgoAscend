@@ -174,3 +174,4 @@ pre {margin:12px 0;background:var(--bg);border:1px solid var(--line);border-radi
 .account-fields {display:grid;gap:12px;margin-top:16px}
 .account-fields .button,.account-actions .button {justify-self:start}
 .account-actions,.account-feedback:not(:empty) {margin-top:16px}
+.standings-name {min-width:0;overflow-wrap:anywhere}

@@ -7,7 +7,7 @@ import { authClient } from "@/lib/auth-client";
 import { importBrowserGuest } from "@/lib/guest";
 import { useProgressStatus } from "./progress-sync";
 
-export function AccountForm() {
+export function AccountForm({ contestDestination }: { contestDestination?: string }) {
   const syncStatus = useProgressStatus();
   const { data, isPending, error: sessionError } = authClient.useSession();
   const [registering, setRegistering] = useState(false);
@@ -56,7 +56,7 @@ export function AccountForm() {
       <p>Signed in as {data.user.email}.</p>
       <p role="status">{syncStatus}</p>
       <div className="rehearsal-actions account-actions">
-        <Link className="button primary" href="/learn">Open the roadmap</Link>
+        <Link className="button primary" href={contestDestination ?? "/learn"}>{contestDestination ? "Return to shared contests" : "Open the roadmap"}</Link>
         <button className="button secondary" type="button" disabled={busy} onClick={signOut}>Sign out</button>
         <button className="button secondary" type="button" onClick={() => {
           if (importBrowserGuest(data.user.id)) setMessage("Guest progress merged into your account.");

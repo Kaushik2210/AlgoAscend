@@ -45,11 +45,15 @@ jobs:
           BETTER_AUTH_SECRET: ci-only-algoascend-auth-secret-in-ephemeral-postgres
         run: |
           npm run db:migrate
+          node --experimental-strip-types --test tests/shared-contest-db.test.ts
           npm run build
           npm run test:e2e -- tests/browser/account.spec.ts tests/browser/progress-sync.spec.ts
       - name: Verify live Docker execution
         env:
           ALGO_LIVE_EXECUTION: '1'
+          DATABASE_URL: postgres://algo:ci-local-password@127.0.0.1:5432/algoascend
+          BETTER_AUTH_URL: http://127.0.0.1:3100
+          BETTER_AUTH_SECRET: ci-only-algoascend-auth-secret-in-ephemeral-postgres
         run: |
           npm run runner:configure
           npm run runner:build
@@ -63,4 +67,4 @@ jobs:
             sleep 1
           done
           test "$status" = 401
-          npm run test:e2e -- --grep 'live code execution|a real accepted contest submission' --workers=1
+          npm run test:e2e -- --grep 'live code execution|a real accepted contest submission|two learners can share a contest' --workers=1

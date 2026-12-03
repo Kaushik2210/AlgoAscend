@@ -16,5 +16,6 @@ export default function ContestsPage() {
     <h1>{contest.title}</h1>
     <p className="lede">Three challenges, 25 minutes. Submit in C, Python, or Java, then use the editorials to upsolve.</p>
     <ContestRoom titles={titles}/>
+    <Link className="text-link account-actions" href="/practice/contests/shared">Open shared contests</Link>
   </div>;
 }

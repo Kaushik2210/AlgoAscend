@@ -12,8 +12,9 @@ import { starter } from "@/lib/problems";
 import type { Problem } from "@/lib/problems";
 import type { JudgeResult } from "@/lib/judge";
 import { categoryForVerdict, recordMistake } from "@/lib/revision";
-import { updateGuest, useGuest } from "@/lib/guest";
+import { currentProgressScope, updateGuest, useGuest } from "@/lib/guest";
 import { recordContestAcceptance } from "@/lib/contest";
+import { sharedContestPath } from "@/lib/shared-contest";
 
 const CodeEditor = dynamic(() => import("./code-editor"), {ssr:false, loading:() => <p role="status">Loading editor…</p>});
 const storageEvent = "algoascend-workspace";
@@ -41,9 +42,9 @@ function subscribe(listener: () => void) {
   };
 }
 
-export function Workspace({problem, judgeAvailable, mentorAvailable, contestRoundId}: {problem: Problem; judgeAvailable: boolean; mentorAvailable: boolean; contestRoundId?: string}) {
+export function Workspace({problem, judgeAvailable, mentorAvailable, contestRoundId, sharedContestId}: {problem: Problem; judgeAvailable: boolean; mentorAvailable: boolean; contestRoundId?: string; sharedContestId?: string}) {
   const guest = useGuest();
-  const contestMode = Boolean(contestRoundId);
+  const contestMode = Boolean(contestRoundId || sharedContestId);
   const [language, setLanguage] = useState<Language | null>(null);
   const current = language ?? guest.language;
   const draftKey = `algoascend-draft/${problem.id}/${current}`;
@@ -71,11 +72,12 @@ export function Workspace({problem, judgeAvailable, mentorAvailable, contestRoun
 
   async function execute(mode: "run" | "submit") {
     if (checking || !code.trim()) return;
+    const progressScope = currentProgressScope();
     setChecking(true);
     setResult(null);
     setError("");
     try {
-      const response = await fetch("/api/judge",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({problemId:problem.id,language:current,source:code,stdin:input,mode})});
+      const response = await fetch("/api/judge",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({problemId:problem.id,language:current,source:code,stdin:input,mode,sharedContestId})});
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error);
       setResult(payload);
@@ -89,10 +91,10 @@ export function Workspace({problem, judgeAvailable, mentorAvailable, contestRoun
             contestRound: contestRoundId
               ? recordContestAcceptance(profile.contestRound, contestRoundId, problem.id, judgedAt)
               : profile.contestRound,
-          }));
+          }), progressScope);
         }
         const category = categoryForVerdict(payload.verdict);
-        if (category) updateGuest(profile => ({...profile,mistakes:{...profile.mistakes,[problem.id]:recordMistake(profile.mistakes[problem.id],payload.verdict,Date.now(),category)}}));
+        if (category) updateGuest(profile => ({...profile,mistakes:{...profile.mistakes,[problem.id]:recordMistake(profile.mistakes[problem.id],payload.verdict,Date.now(),category)}}), progressScope);
       }
     } catch (issue) {
       setError(issue instanceof Error ? issue.message : "Unable to reach the judge.");
@@ -102,7 +104,7 @@ export function Workspace({problem, judgeAvailable, mentorAvailable, contestRoun
   }
 
   return <>
-    <div className="workspace-top"><Link className="text-link" href={contestMode ? "/practice/contests" : "/practice"}><ArrowLeft size={16} aria-hidden="true"/> {contestMode ? "Back to contest" : "Challenge library"}</Link><button className="button secondary" type="button" onClick={() => setFocus(!focus)}>{focus ? <Minimize2 size={16}/> : <Maximize2 size={16}/>} {focus ? "Exit focus mode" : "Focus mode"}</button></div>
+    <div className="workspace-top"><Link className="text-link" href={sharedContestId ? `${sharedContestPath}/${sharedContestId}` : contestMode ? "/practice/contests" : "/practice"}><ArrowLeft size={16} aria-hidden="true"/> {contestMode ? "Back to contest" : "Challenge library"}</Link><button className="button secondary" type="button" onClick={() => setFocus(!focus)}>{focus ? <Minimize2 size={16}/> : <Maximize2 size={16}/>} {focus ? "Exit focus mode" : "Focus mode"}</button></div>
     {!focus && <label className="split-control">Panel width<input type="range" min="34" max="58" value={split} onChange={event => setSplit(Number(event.target.value))}/></label>}
     <div className={`workspace-grid ${focus ? "focused" : ""}`} style={{"--split":`${split}fr`,"--remaining":`${100-split}fr`} as React.CSSProperties}>
       {!focus && <div className="lesson-stack">
@@ -114,6 +116,7 @@ export function Workspace({problem, judgeAvailable, mentorAvailable, contestRoun
       <div className="lesson-stack">
         <section className="surface workspace-editor"><div className="workspace-bar"><h2><CodeXml size={20}/> Source code</h2><label><span className="sr-only">Workspace language</span><select value={current} onChange={event => {setLanguage(event.target.value as Language);setResult(null);setError("");}} disabled={checking}>{Object.entries(languageNames).map(([id,name]) => <option key={id} value={id}>{name}</option>)}</select></label><details className="reset-control"><summary>Reset code</summary><button className="button secondary" type="button" onClick={event => {edit(starter[current]);event.currentTarget.closest("details")?.removeAttribute("open");}}>Restore starter</button></details></div><CodeEditor code={code} onChange={edit} language={current} light={light}/></section>
         <section className="surface"><h2>Run and submit</h2><label>Custom input<textarea rows={3} value={input} onChange={event => setInput(event.target.value)} spellCheck={false}/></label><div className="run-actions"><button type="button" className="button secondary" disabled={checking || !judgeAvailable || !code.trim()} onClick={() => execute("run")}><Play size={16}/> Run code</button><button type="button" className="button primary" disabled={checking || !judgeAvailable || !code.trim()} onClick={() => execute("submit")}><Send size={16}/> Submit code</button></div>
+          {result?.contestScored === false && <p role="status">Accepted. This submission did not add contest points.</p>}
           <p>{judgeAvailable ? "Run or submit sends your source to the configured execution service." : "Code execution requires a configured sandbox or Judge0 service."}</p>
           <div aria-live="polite">{checking && <p>Waiting for the judge…</p>}{error && <p className="error">{error}</p>}{result && <div className="results"><h3>{result.verdict}</h3>{result.cases.map(item => <details key={item.label}><summary>{item.label} · {item.verdict}</summary>{item.expected !== undefined && <><p>Expected output</p><pre>{item.expected}</pre></>}{item.stdout !== undefined && <><p>Actual output</p><pre>{item.stdout || "(empty)"}</pre></>}{item.compileOutput && <pre>{item.compileOutput}</pre>}{item.stderr && <pre>{item.stderr}</pre>}{(item.time || item.memory != null) && <p>{[item.time && `${item.time} seconds`,item.memory != null && `${item.memory} KB`].filter(Boolean).join(" · ")}</p>}</details>)}</div>}</div>
         </section>

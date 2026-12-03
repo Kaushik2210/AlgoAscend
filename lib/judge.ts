@@ -1,12 +1,13 @@
 import { lessonCases } from "./lesson-cases.ts";
 import { problems } from "./problems.ts";
+import { isSharedContestId } from "./shared-contest.ts";
 import type { Language } from "./curriculum.ts";
 
-type RequestData = {problemId: string; language: Language; source: string; mode: "run" | "submit"; stdin: string};
+type RequestData = {problemId: string; language: Language; source: string; mode: "run" | "submit"; stdin: string; sharedContestId?: string};
 export type Execution = {status: number; stdout: string; stderr: string; compileOutput: string; time: string | null; memory: number | null};
 export type Runner = (source: string, language: Language, stdin: string) => Promise<Execution>;
 type CaseResult = {label: string; verdict: string; stdout?: string; expected?: string; stderr?: string; compileOutput?: string; time?: string | null; memory?: number | null};
-export type JudgeResult = {verdict: string; cases: CaseResult[]};
+export type JudgeResult = {verdict: string; cases: CaseResult[]; contestScored?: boolean};
 
 const verdicts: Record<number, string> = {
   3:"Executed",4:"Wrong answer",5:"Time limit exceeded",6:"Compilation error",
@@ -24,12 +25,13 @@ const hidden: Record<string, {stdin: string; expected: string}[]> = {
 
 export function validateRequest(data: unknown): RequestData | null {
   if (!data || typeof data !== "object") return null;
-  const {problemId, source, language, mode, stdin} = data as Record<string, unknown>;
+  const {problemId, source, language, mode, stdin, sharedContestId} = data as Record<string, unknown>;
   if (typeof problemId !== "string" || !problems.some(problem => problem.id === problemId)) return null;
   if (language !== "c" && language !== "python" && language !== "java") return null;
   if (mode !== "run" && mode !== "submit") return null;
   if (typeof source !== "string" || !source.trim() || source.length > 20000 || typeof stdin !== "string" || stdin.length > 8192) return null;
-  return {problemId, source, language, mode, stdin};
+  if (sharedContestId !== undefined && !isSharedContestId(sharedContestId)) return null;
+  return {problemId, source, language, mode, stdin, ...(sharedContestId ? {sharedContestId} : {})};
 }
 
 const normalize = (text: string) => text.trim().replace(/\r\n/g,"\n").replace(/[ \t]+$/gm,"");
