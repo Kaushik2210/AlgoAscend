@@ -1,8 +1,8 @@
 # Curriculum coverage
 
-The [live roadmap](https://algoascend.vercel.app/learn) has published lessons in all 15 stages. Each lesson links to a practice challenge with tested C, Python and Java implementations. The remaining topics below are grouped by stage to track what still needs a dedicated lesson.
+The [live roadmap](https://algoascend.vercel.app/learn) has 151 published lessons across all 15 stages. Each lesson links to a practice challenge with tested C, Python and Java implementations. Each row records the published coverage for one stage.
 
-| Stage | Published lessons | Remaining coverage from the brief |
+| Stage | Published lessons | Coverage status |
 | --- | --- | --- |
 | 00 · Computational thinking | Input, process, output, binary representation, problem decomposition and pseudocode, program execution and translation, flowchart decisions and Boolean reasoning | Covered |
 | 01 · Programming fundamentals | Loops and running totals, conditionals and functions, nested loops, integer types and division, variable scope, records and objects, type conversion and input errors, dynamic storage, constants, pattern printing and boundary debugging, tagged records, C unions and file streams, Python modules and generators, Java interfaces and generic iterators, exact numeric operators, and typed collections and parse errors | Covered |
@@ -43,3 +43,6 @@ The [live roadmap](https://algoascend.vercel.app/learn) has published lessons in
 - [Yao, Efficient Dynamic Programming Using Quadrangle Inequalities](https://doi.org/10.1145/800141.804691)
 - [University of Michigan notes on impartial games and Sprague–Grundy theory](https://websites.umich.edu/~hlm/math310/impartial.pdf)
 - [Horowitz and Sahni, Computing Partitions with Applications to the Knapsack Problem](https://doi.org/10.1145/321812.321823)
+- [MIT lecture notes on Huffman coding](https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/388115265a456321c4a5d19dc9e05281_MIT6_046JS12_lec19.pdf)
+- [MIT lecture notes on the Fast Fourier Transform](https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/3dc84e78914f226665357234d6f4e25c_MIT6_046JS15_lec03.pdf)
+- [Princeton lecture notes on balanced search trees](https://algs4.cs.princeton.edu/lectures/keynote/33BalancedSearchTrees-2x2.pdf)
