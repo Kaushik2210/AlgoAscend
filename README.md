@@ -65,3 +65,9 @@ Reference examples can be compiled and run with npm run test:reference. Use a Vi
 ## Contribute
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), the [code of conduct](CODE_OF_CONDUCT.md), and the [security policy](SECURITY.md). AlgoAscend is available under the MIT License.
+
+## PostgreSQL accounts
+
+Set `DATABASE_URL` to a PostgreSQL connection string, `BETTER_AUTH_URL` to the public application origin, and `BETTER_AUTH_SECRET` to a fresh secret of at least 32 characters. Run `npm run db:migrate` before starting the app. Visit `/account` to register or sign in with an email and password. Use an environment-specific database and secret for testing.
+
+The initial account flow supports password sign-in. Email delivery is required to add address verification and password recovery.

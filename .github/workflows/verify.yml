@@ -10,6 +10,19 @@ jobs:
     env:
       ALGO_TEST_BROWSER: chrome
     timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: algo
+          POSTGRES_PASSWORD: ci-local-password
+          POSTGRES_DB: algoascend
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U algo -d algoascend"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -25,6 +38,14 @@ jobs:
       - run: npm run test:reference
       - run: npm run build
       - run: npm run test:e2e
+      - name: Verify PostgreSQL accounts
+        env:
+          DATABASE_URL: postgres://algo:ci-local-password@127.0.0.1:5432/algoascend
+          BETTER_AUTH_URL: http://127.0.0.1:3100
+          BETTER_AUTH_SECRET: ci-only-algoascend-auth-secret-in-ephemeral-postgres
+        run: |
+          npm run db:migrate
+          npm run test:e2e -- tests/browser/account.spec.ts
       - name: Verify live Docker execution
         env:
           ALGO_LIVE_EXECUTION: '1'

@@ -170,3 +170,7 @@ pre {margin:12px 0;background:var(--bg);border:1px solid var(--line);border-radi
 .backup-actions,.backup-file,.backup-status:not(:empty) {margin-top:12px}
 .backup-file {min-width:0}
 .backup-file input {width:100%}
+.account-panel {max-width:540px}
+.account-fields {display:grid;gap:12px;margin-top:16px}
+.account-fields .button,.account-actions .button {justify-self:start}
+.account-actions,.account-feedback:not(:empty) {margin-top:16px}
