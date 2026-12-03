@@ -158,3 +158,12 @@ pre {margin:12px 0;background:var(--bg);border:1px solid var(--line);border-radi
 .contest-challenges {list-style:none;margin:8px 0 0;padding:0}
 .contest-challenges li {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;padding:12px 0;border-top:1px solid var(--line)}
 .contest-challenges li p {margin:4px 0 0}
+.practice-library {margin-block:32px}
+.practice-library>h2 {margin-bottom:12px}
+.practice-filters {display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;align-items:end;gap:12px}
+.practice-count {margin-block:12px}
+.practice-more {margin-top:16px}
+@media (max-width:720px) {
+  .practice-filters {grid-template-columns:minmax(0,1fr)}
+  .practice-filters button {justify-self:start}
+}

@@ -25,7 +25,7 @@ Open [localhost:3000](http://localhost:3000). Guest onboarding, interactive less
 - **Roadmap** recommends the next published lesson and marks completed lessons. The [curriculum coverage table](docs/CURRICULUM.md) lists published topics across all 15 stages.
 - **Visual Lab** walks through first-occurrence binary search, bubble sort, and running totals. Edit the array, step through pseudocode, and compare binary and linear search on the same input.
 - **Pattern Detective** gives feedback on an approach and shows counterexamples for tempting alternatives. [See a worked case](docs/screenshots/pattern-detective.png).
-- **Practice** includes a locally served Monaco editor, a plain-text editor, a resizable workspace, individual drafts, notes, progressive hints, and opt-in editorials.
+- **Practice** lets you search the library by topic and filter by curriculum stage. Each challenge includes a locally served Monaco editor, a plain-text editor, a resizable workspace, individual drafts, notes, progressive hints, and opt-in editorials.
 - **Signal Sprint** gives guests 25 minutes to score points on three judged challenges. The round is saved in the browser, and editorials open through upsolving after time expires.
 - **Revision** schedules reviews from prediction results. The mistake notebook records missed predictions and failed submissions and lets learners add their own explanation.
 - **External practice** links to five official platforms with manual completion, and reads recent Codeforces ratings from the public API.
