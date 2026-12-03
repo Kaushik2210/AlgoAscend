@@ -15,11 +15,15 @@
 - Explainable revision intervals and an editable mistake notebook.
 - Official practice links for five platforms and public Codeforces rating history.
 
+## Initial guest release
+
+The live guest release supports language selection, a personalized roadmap, lesson predictions and traces, hidden-case judging, and progress across sessions. Signal Sprint adds a timed round. A progress backup can move learning data to another browser. The hosted mentor configuration is optional.
+
 ## Verification
 
 The production build, TypeScript, lint, unit tests, browser journeys, and automated axe checks run locally and in GitHub Actions. Trusted reference programs run in C, Python, and Java. The Codeforces application endpoint returned 12 recent rating rows during a live smoke test. Live browser checks verified Run and Submit in C, Python, and Java through the local Docker runner. The runner also passed compile, runtime, time, memory, output, and isolation checks. Production smoke checks also verified custom input, hidden-case submissions, and network and filesystem isolation at the public URL. A real Java submission ran through the hosted browser workspace. Remote Judge0 and AlgoMentor remain optional configurations.
 
-Screenshots reflect the local application at 375, 768, and 1440 pixels. They are the first visual baseline. A manual screen-reader pass is still pending.
+Browser journeys and automated accessibility checks cover mobile and desktop layouts. A manual screen-reader pass is still pending.
 
 ## Next release milestones
 

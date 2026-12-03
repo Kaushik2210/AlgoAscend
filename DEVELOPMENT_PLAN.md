@@ -6,14 +6,14 @@ A learner can open a real experiment from the home page, predict the next action
 
 ## Architecture
 
-Next.js App Router and React serve the public and guest experiences. TypeScript modules generate deterministic algorithm frames and define curriculum records, problems, and hint ladders. The judge API uses a server-only adapter for a separately managed Judge0 service. Learner programs never run in the Next.js process. An optional server-side mentor provider complements authored hints. A future FastAPI/PostgreSQL service can own synchronized identity and progress once the guest learning contract is stable.
+Next.js App Router and React serve the public and guest experiences. TypeScript modules generate deterministic algorithm frames and define curriculum records, problems, and hint ladders. The judge API sends each hosted run to a disposable Vercel Sandbox microVM. Self-hosted deployments can configure the isolated local Docker runner or a privately managed Judge0 service. Learner programs execute in the configured isolation service. An optional server-side mentor provider complements authored hints. A future FastAPI/PostgreSQL service can own synchronized identity and progress once the guest learning contract is stable.
 
 ```mermaid
 flowchart LR
   Browser --> Next
   Browser --> GuestStorage[Guest storage]
   Next --> Curriculum
-  Next --> Judge[Isolated Judge0]
+  Next --> Judge[Isolated execution service]
   Next --> Mentor[Optional mentor provider]
 ```
 
