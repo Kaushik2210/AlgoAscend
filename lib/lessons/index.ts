@@ -128,6 +128,8 @@ import { weightedIntervalDp } from "./weightedIntervalDp.ts";
 import { subsetZeta } from "./subsetZeta.ts";
 import { mobiusPairs } from "./mobiusPairs.ts";
 
+import { interviewArrayDrills } from "./interviewArrayDrills.ts";
+
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
   ...graphAndDp, ...numberTheory, ...queues, ...weightedPaths, ...rangeStructures,
@@ -180,4 +182,5 @@ export const publishedTopics = [
   ...countingSort, ...radixSort, ...intervalPartition,
   ...shortestPathCounts, ...functionalGraphs, ...bottleneckPaths,
   ...weightedIntervalDp, ...subsetZeta, ...mobiusPairs,
+  ...interviewArrayDrills,
 ];

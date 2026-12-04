@@ -2539,5 +2539,55 @@ export const lessonCases: Record<string, {stdin: string; expected: string}[]> = 
       "stdin": "100000\n",
       "expected": "3039650753\n"
     }
+  ],
+  "exclusive-products-without-division-practice": [
+    {
+      "stdin": "1\n0\n",
+      "expected": "1\n"
+    },
+    {
+      "stdin": "4\n0 -2 0 3\n",
+      "expected": "0 0 0 0\n"
+    },
+    {
+      "stdin": "4\n-2 3 -4 0\n",
+      "expected": "0 0 0 24\n"
+    }
+  ],
+  "two-pointers-water-retention-practice": [
+    {
+      "stdin": "0\n",
+      "expected": "0\n"
+    },
+    {
+      "stdin": "5\n1 2 3 4 5\n",
+      "expected": "0\n"
+    },
+    {
+      "stdin": "6\n1000000000 0 0 0 0 1000000000\n",
+      "expected": "4000000000\n"
+    },
+    {
+      "stdin": "7\n4 1 3 1 2 1 5\n",
+      "expected": "12\n"
+    }
+  ],
+  "next-lexicographic-permutation-practice": [
+    {
+      "stdin": "1\n4\n",
+      "expected": "4\n"
+    },
+    {
+      "stdin": "4\n4 2 2 -1\n",
+      "expected": "-1 2 2 4\n"
+    },
+    {
+      "stdin": "5\n1 5 5 2 2\n",
+      "expected": "2 1 2 5 5\n"
+    },
+    {
+      "stdin": "3\n7 7 7\n",
+      "expected": "7 7 7\n"
+    }
   ]
 };
