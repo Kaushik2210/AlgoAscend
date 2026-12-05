@@ -40,7 +40,7 @@ export function ProgressBackup() {
 
   function restore() {
     if (!pending) return;
-    const saved = updateGuest(local => mergeGuestBackup(local, pending));
+    const saved = updateGuest(local => mergeGuestBackup(local, pending), undefined, false);
     setPending(null);
     setMessage(saved ? "Learning progress restored." : "Progress restored for this session. Download a backup to keep it.");
     if (fileInput.current) {

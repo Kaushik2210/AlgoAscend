@@ -175,3 +175,17 @@ pre {margin:12px 0;background:var(--bg);border:1px solid var(--line);border-radi
 .account-fields .button,.account-actions .button {justify-self:start}
 .account-actions,.account-feedback:not(:empty) {margin-top:16px}
 .standings-name {min-width:0;overflow-wrap:anywhere}
+
+.study-dashboard {display:grid;gap:20px}
+.study-summary dl {display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:18px 0 4px}
+.study-summary dl div,.study-days li {border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px}
+.study-summary dt,.study-stages small,.study-days time {color:var(--muted);font-size:.8125rem}
+.study-summary dd {margin:4px 0 0;font-size:1.35rem;font-variant-numeric:tabular-nums;font-weight:700}
+.study-days {list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(55px,1fr));gap:6px;margin:0 0 12px}
+.study-days li {display:grid;gap:4px;text-align:center;padding:8px 3px}
+.study-days li[data-active="true"] {border-color:var(--accent)}
+.study-stages {display:grid;gap:12px;list-style:none;margin:0;padding:0}
+.study-stages li {display:grid;gap:5px}
+.study-stages progress {width:100%;accent-color:var(--accent)}
+.study-toggle {display:flex;align-items:center;gap:8px;min-height:44px;width:fit-content;cursor:pointer}
+.study-toggle input[type="checkbox"] {width:20px;min-height:20px;accent-color:var(--accent)}

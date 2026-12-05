@@ -13,7 +13,7 @@
 - A two-minute behavioral rehearsal and 30- and 45-minute coding rehearsal formats.
 - Three visual traces with editable input, pseudocode, playback, and state. Algorithm Battle measures binary and linear search on the same input.
 - Monaco workspace with authored hints, an operation-budget estimator, live local Docker execution for C, Python, and Java, and optional Judge0 and AlgoMentor adapters.
-- Explainable revision intervals and an editable mistake notebook.
+- Explainable revision intervals, an editable mistake notebook, a guest progress dashboard, optional learning milestones, and a daily practice recommendation.
 - Official practice links for five platforms and public Codeforces rating history.
 
 ## Initial guest release

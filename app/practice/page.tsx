@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, ScanSearch, Terminal } from "lucide-react";
+import { DailyPractice } from "@/components/daily-practice";
 import { ConstraintAnalyzer } from "@/components/constraint-analyzer";
 import { PracticeLibrary } from "@/components/practice-library";
 import { lessons, stages } from "@/lib/curriculum";
@@ -21,6 +22,7 @@ export default function Practice() {
       <div><h2>Signal Sprint</h2><p>Score points across three judged challenges in 25 minutes.</p></div>
       <Link className="button secondary" href="/practice/contests">Open timed contest <ArrowRight size={16} aria-hidden="true"/></Link>
     </section>
+    <DailyPractice/>
     <PracticeLibrary challenges={challenges} stages={stages}/>
     <section className="surface practice-transfer">
       <div><h2>Pattern Detective</h2><p>Choose an approach from the clues before you see the topic.</p></div>

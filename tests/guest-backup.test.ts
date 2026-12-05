@@ -7,7 +7,7 @@ const profile: Guest = {
   language: "java", goal: "interviews", experience: "basics", minutes: 25,
   completed: ["binary-search"], solved: ["first-signal"], reviews: {},
   mistakes: { "first-signal": { reason: "Wrong answer", category: "Off-by-one", note: "Try duplicates.", updatedAt: 42 } },
-  externalCompleted: [], patternsSolved: [], contestRound: { id: "r", startedAt: 12, solvedAt: {} },
+  externalCompleted: [], patternsSolved: [], activity: {}, contestRound: { id: "r", startedAt: 12, solvedAt: {} },
 };
 
 test("guest backup round-trips learning progress without serializing a contest round", () => {

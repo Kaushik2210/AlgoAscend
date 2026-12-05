@@ -87,6 +87,7 @@ export function mergeGuestBackup(local: Guest, backup: GuestProgress): Guest {
   }
 
   return {
+    ...local,
     ...backup,
     completed: [...new Set([...local.completed, ...backup.completed])],
     solved: [...new Set([...local.solved, ...backup.solved])],
