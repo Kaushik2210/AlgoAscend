@@ -1,6 +1,6 @@
 # AlgoMentor
 
-Guests can open AlgoMentor in a regular coding workspace. The guided modes use the challenge hints, authored complexity targets, and the most recent judge verdict. Timed contest workspaces and code-from-memory sessions hide the tutor.
+Guests can open AlgoMentor in a regular coding workspace or select a topic on the [dedicated tutor page](https://algoascend.vercel.app/learn/mentor). The guided modes use the challenge hints, authored complexity targets, and the most recent judge verdict. Timed contest workspaces and code-from-memory sessions hide the tutor.
 
 ## On-device AI
 
