@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
+import { curriculumLevel, curriculumLevels } from "@/lib/study-progress";
 
 type Challenge = {
   id: string;
@@ -18,6 +19,7 @@ const pageSize = 18;
 export function PracticeLibrary({ challenges, stages }: { challenges: Challenge[]; stages: string[] }) {
   const [query, setQuery] = useState("");
   const [stage, setStage] = useState("");
+  const [level, setLevel] = useState("");
   const [limit, setLimit] = useState(pageSize);
   const searchInput = useRef<HTMLInputElement>(null);
   const firstNewLink = useRef<HTMLAnchorElement>(null);
@@ -25,6 +27,7 @@ export function PracticeLibrary({ challenges, stages }: { challenges: Challenge[
   const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const matching = challenges.filter(challenge => {
     if (stage !== "" && challenge.stage !== Number(stage)) return false;
+    if (level && curriculumLevel(challenge.stage) !== level) return false;
     const searchable = [challenge.title, challenge.topic, challenge.lessonTitle, challenge.description, stages[challenge.stage]].join(" ").toLowerCase();
     return tokens.every(token => searchable.includes(token));
   });
@@ -53,9 +56,17 @@ export function PracticeLibrary({ challenges, stages }: { challenges: Challenge[
         <option value="">All stages</option>
         {stages.map((title, index) => <option key={title} value={index}>{title}</option>)}
       </select></label>
-      {(query || stage) && <button type="button" className="button secondary" onClick={() => {
+      <label>Curriculum level<select value={level} onChange={event => {
+        setLevel(event.target.value);
+        resetPaging();
+      }}>
+        <option value="">All levels</option>
+        {curriculumLevels.map(item => <option key={item}>{item}</option>)}
+      </select></label>
+      {(query || stage || level) && <button type="button" className="button secondary" onClick={() => {
         setQuery("");
         setStage("");
+        setLevel("");
         resetPaging();
         searchInput.current?.focus();
       }}>Clear filters</button>}
@@ -66,6 +77,7 @@ export function PracticeLibrary({ challenges, stages }: { challenges: Challenge[
     <div className="feature-grid">
       {shown.map(challenge => <article className="feature challenge-card" key={challenge.id}>
         <div className="eyebrow">{challenge.topic}</div>
+        <p>{curriculumLevel(challenge.stage)}</p>
         <h3>{challenge.title}</h3>
         <p>{challenge.description}</p>
         <Link ref={challenge.id === firstNewId ? firstNewLink : undefined} href={`/practice/${challenge.id}`}>

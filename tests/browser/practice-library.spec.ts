@@ -13,6 +13,10 @@ test("practice challenges can be searched, filtered by stage, and progressively 
   await search.fill("HuffMan");
   await expect(library.getByRole("article")).toHaveCount(1);
   await expect(library.getByRole("link", { name: /Minimize the archive code length/i })).toBeVisible();
+  await library.getByLabel("Curriculum level").selectOption("Advanced");
+  await expect(library.getByText("No matching challenges.")).toBeVisible();
+  await library.getByLabel("Curriculum level").selectOption("Core");
+  await expect(library.getByRole("article")).toHaveCount(1);
 
   await library.getByLabel("Curriculum stage").selectOption({ label: "Graphs" });
   await expect(library.getByText("No matching challenges.")).toBeVisible();

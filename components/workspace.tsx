@@ -14,6 +14,7 @@ import type { JudgeResult } from "@/lib/judge";
 import { categoryForVerdict, recordMistake } from "@/lib/revision";
 import { currentProgressScope, updateGuest, useGuest } from "@/lib/guest";
 import { recordContestAcceptance } from "@/lib/contest";
+import { addPracticeResult, emptyMetrics, recordPracticeHelp } from "@/lib/practice-metrics";
 import { sharedContestPath } from "@/lib/shared-contest";
 
 const CodeEditor = dynamic(() => import("./code-editor"), {ssr:false, loading:() => <p role="status">Loading editor…</p>});
@@ -72,6 +73,10 @@ export function Workspace({problem, judgeAvailable, mentorAvailable, contestRoun
     save(draftKey,value);
   }
 
+  function recordHelp(hintUsed = false) {
+    updateGuest(profile => ({...profile, practiceMetrics:recordPracticeHelp(profile.practiceMetrics ?? emptyMetrics, problem.id, hintUsed)}));
+  }
+
   async function execute(mode: "run" | "submit") {
     if (checking || !code.trim()) return;
     const progressScope = currentProgressScope();
@@ -85,18 +90,21 @@ export function Workspace({problem, judgeAvailable, mentorAvailable, contestRoun
       setResult(payload);
       if (mode === "submit") {
         save(historyKey,[`${new Date().toLocaleString()} · ${languageNames[current]} · ${payload.verdict}`,...(stored(historyKey) ?? "").split("\n").filter(Boolean)].slice(0,10).join("\n"));
-        if (payload.verdict === "Accepted") {
-          const judgedAt = Date.now();
-          updateGuest(profile => ({
+        const accepted = payload.verdict === "Accepted";
+        const category = categoryForVerdict(payload.verdict);
+        const judgedAt = Date.now();
+        if (accepted || category) updateGuest(profile => {
+          const first = !profile.solved.includes(problem.id);
+          return {
             ...profile,
-            solved: [...new Set([...profile.solved, problem.id])],
-            contestRound: contestRoundId
+            solved: accepted && first ? [...profile.solved, problem.id] : profile.solved,
+            contestRound: accepted && contestRoundId
               ? recordContestAcceptance(profile.contestRound, contestRoundId, problem.id, judgedAt)
               : profile.contestRound,
-          }), progressScope);
-        }
-        const category = categoryForVerdict(payload.verdict);
-        if (category) updateGuest(profile => ({...profile,mistakes:{...profile.mistakes,[problem.id]:recordMistake(profile.mistakes[problem.id],payload.verdict,Date.now(),category)}}), progressScope);
+            mistakes: category ? {...profile.mistakes,[problem.id]:recordMistake(profile.mistakes[problem.id],payload.verdict,judgedAt,category)} : profile.mistakes,
+            practiceMetrics: addPracticeResult(profile.practiceMetrics ?? emptyMetrics, problem.id, current, accepted, first),
+          };
+        }, progressScope);
       }
     } catch (issue) {
       setError(issue instanceof Error ? issue.message : "Unable to reach the judge.");
@@ -113,15 +121,15 @@ export function Workspace({problem, judgeAvailable, mentorAvailable, contestRoun
       {!focus && <div className="lesson-stack">
         <section className="surface"><h2>Problem statement</h2><p>{problem.description}</p><p>{problem.format}</p><p><strong>Constraints.</strong> {problem.constraints}</p><div className="samples"><div><h3>Sample input</h3><pre>{problem.sample.stdin}</pre></div><div><h3>Sample output</h3><pre>{problem.sample.expected}</pre></div></div></section>
         <section className="surface"><h2>Think Before You Code</h2><ol className="thinking-list"><li>Restate the input and output in your own words.</li><li>Work through a tiny example and an edge case.</li><li>Compare the simplest approach with one that fits the constraints.</li><li>Explain why it works, then implement and test.</li></ol><label>Personal notes<textarea value={notesFallback ?? notes ?? ""} rows={4} onChange={event => {setNotesFallback(event.target.value);setExplanation(false);save(notesKey,event.target.value);}}/></label>{!contestMode && !memoryMode && <div className="account-fields">
-          <button className="button secondary" type="button" disabled={!(notesFallback ?? notes ?? "").trim()} onClick={() => setExplanation(!explanation)}>
+          <button className="button secondary" type="button" disabled={!(notesFallback ?? notes ?? "").trim()} onClick={() => { if (!explanation) recordHelp(); setExplanation(!explanation); }}>
             {explanation ? "Hide comparison" : "Compare my explanation"}
           </button>
           {explanation && <div aria-live="polite"><h3>Check your explanation</h3><p><strong>Reasoning.</strong> {problem.editorial.correctness}</p>
             <p><strong>Time and space.</strong> {problem.editorial.complexity}</p>
             <p><strong>Edge case.</strong> {problem.editorial.edgeCases[0]}</p></div>}
         </div>}</section>
-        {!contestMode && !memoryMode && <><section className="surface"><h2>Progressive hints</h2>{problem.hints.slice(0,hint).map((text,index) => <p key={text}><strong>Hint {index+1}.</strong> {text}</p>)}{hint < problem.hints.length && <button className="button secondary" type="button" onClick={() => setHint(hint+1)}><Sparkles size={16}/> {hint ? "Reveal next hint" : "Reveal a hint"}</button>}<Link className="text-link" href={`/learn/${problem.lesson}`}>Review the lesson</Link></section>
-        <ChallengeEditorial problem={problem}/><MentorPanel available={mentorAvailable} problemId={problem.id} language={current}/></>}<section className="surface"><h2>Submission history</h2><Link className="text-link" href="/review">Open mistake notebook</Link>{history ? <ul>{history.split("\n").map((entry,index) => <li key={index}>{entry}</li>)}</ul> : <p>Your submissions will appear here.</p>}</section>
+        {!contestMode && !memoryMode && <><section className="surface"><h2>Progressive hints</h2>{problem.hints.slice(0,hint).map((text,index) => <p key={text}><strong>Hint {index+1}.</strong> {text}</p>)}{hint < problem.hints.length && <button className="button secondary" type="button" onClick={() => { recordHelp(true); setHint(hint+1); }}><Sparkles size={16}/> {hint ? "Reveal next hint" : "Reveal a hint"}</button>}<Link className="text-link" href={`/learn/${problem.lesson}`}>Review the lesson</Link></section>
+        <ChallengeEditorial problem={problem} onReveal={() => recordHelp()}/><MentorPanel available={mentorAvailable} problemId={problem.id} language={current}/></>}<section className="surface"><h2>Submission history</h2><Link className="text-link" href="/review">Open mistake notebook</Link>{history ? <ul>{history.split("\n").map((entry,index) => <li key={index}>{entry}</li>)}</ul> : <p>Your submissions will appear here.</p>}</section>
       </div>}
       <div className="lesson-stack">
         <section className="surface workspace-editor"><div className="workspace-bar"><h2><CodeXml size={20}/> Source code</h2><label><span className="sr-only">Workspace language</span><select value={current} onChange={event => {setLanguage(event.target.value as Language);setResult(null);setError("");}} disabled={checking}>{Object.entries(languageNames).map(([id,name]) => <option key={id} value={id}>{name}</option>)}</select></label><details className="reset-control"><summary>Reset code</summary><button className="button secondary" type="button" onClick={event => {edit(starterCode);event.currentTarget.closest("details")?.removeAttribute("open");}}>{memoryMode ? "Clear memory draft" : "Restore starter"}</button></details></div><CodeEditor code={code} onChange={edit} language={current} light={light}/></section>

@@ -1,7 +1,9 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { contestScore } from "./contest";
 import type { ContestRound } from "./contest";
+import type { PracticeMetrics } from "./practice-metrics";
 import { addStudyActivity } from "./study-progress";
 import type { StudyActivity } from "./study-progress";
 import { mergeGuestBackup, progressOf } from "./guest-backup";
@@ -13,6 +15,8 @@ export type Guest = GuestProgress & {
   activity: StudyActivity;
   daily?: { date: string; lesson: string };
   showMilestones?: boolean;
+  practiceMetrics?: PracticeMetrics;
+  bestSprintScore?: number;
 };
 type Snapshot = Guest & { syncBase?: GuestProgress };
 
@@ -76,7 +80,8 @@ export function updateGuest(update: (profile: Guest) => Guest, scope = currentKe
     reviews: Object.entries(next.reviews).reduce((count, [id, review]) =>
       count + Math.max(0, review.attempts - (snapshot.reviews[id]?.attempts ?? 0)), 0),
   }) : snapshot.activity;
-  return write(currentKey, { ...next, activity, syncBase: snapshot.syncBase });
+  const bestSprintScore = Math.max(snapshot.bestSprintScore ?? 0, contestScore(next.contestRound));
+  return write(currentKey, { ...next, activity, bestSprintScore, syncBase: snapshot.syncBase });
 }
 
 export function bindProgressAccount(userId: string | null) {

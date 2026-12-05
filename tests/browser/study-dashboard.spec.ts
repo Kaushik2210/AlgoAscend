@@ -19,4 +19,8 @@ test("guest activity appears on the dashboard and daily practice stays available
   const href = await daily.getAttribute("href");
   await page.reload();
   await expect(daily).toHaveAttribute("href", href!);
+  await page.goto("/practice/signal-sum");
+  await page.getByRole("button", {name:"Reveal a hint"}).click();
+  await page.goto("/learn/progress");
+  await expect(page.getByText("1 hint revealed in this browser.")).toBeVisible();
 });

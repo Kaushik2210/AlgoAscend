@@ -1,3 +1,9 @@
+export const curriculumLevels = ["Foundations","Core","Advanced"] as const;
+
+export function curriculumLevel(stage: number) {
+  return curriculumLevels[stage < 4 ? 0 : stage < 11 ? 1 : 2];
+}
+
 export type StudyCounts = { lessons: number; solves: number; reviews: number };
 export type StudyActivity = Record<string, StudyCounts>;
 

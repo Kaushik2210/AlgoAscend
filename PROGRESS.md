@@ -13,7 +13,7 @@
 - A two-minute behavioral rehearsal and 30- and 45-minute coding rehearsal formats.
 - Visual Lab experiments with editable input, pseudocode, playback, and state cover binary search, bubble sort, accumulation, stacks, queues, linked lists, BFS, DFS, Dijkstra, Kruskal, tree traversals, BST insertion and deletion, AVL rotations, heaps, tries, segment trees, recursion, backtracking, and dynamic programming tables. Algorithm Battle measures binary and linear search on the same input.
 - Monaco workspace with authored hints, an operation-budget estimator, live local Docker execution for C, Python, and Java, and optional Judge0 and AlgoMentor adapters.
-- Explainable revision intervals, an editable mistake notebook, a guest progress dashboard, optional learning milestones, and a daily practice recommendation.
+- Explainable revision intervals, an editable mistake notebook, a guest progress dashboard, optional learning milestones and weekly goals, language submission counts, hint and first-solve statistics, a personal Signal Sprint record, and a daily practice recommendation.
 - Guest practice workshop with Bug Hunter, Complexity Detective, seeded stress testing and counterexample generation, plus a side-by-side code translator, a separate code-from-memory workspace, and authored feedback learners can compare with their own explanations.
 - Official practice links for five platforms and public Codeforces rating history.
 
@@ -32,4 +32,4 @@ Browser journeys and automated accessibility checks cover mobile and desktop lay
 1. Monitor hosted execution usage and expand quotas as demand grows. Smoke-test the chosen AlgoMentor model when configured.
 2. Connect a PostgreSQL database to the public deployment and enable learner accounts, progress sync, and shared contests.
 3. Expand the challenge bank and deepen the live experiments. Continue pairing new challenges with editorials and reference tests.
-4. Add richer analytics and authorized account integrations. External completion is currently manual.
+4. Add authorized third-party account integrations. External completion is currently manual.
