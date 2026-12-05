@@ -14,7 +14,7 @@
 - Visual Lab experiments with editable input, pseudocode, playback, and state cover binary search, bubble sort, accumulation, stacks, queues, linked lists, BFS, DFS, Dijkstra, and Kruskal. Algorithm Battle measures binary and linear search on the same input.
 - Monaco workspace with authored hints, an operation-budget estimator, live local Docker execution for C, Python, and Java, and optional Judge0 and AlgoMentor adapters.
 - Explainable revision intervals, an editable mistake notebook, a guest progress dashboard, optional learning milestones, and a daily practice recommendation.
-- Guest practice workshop with Bug Hunter, Complexity Detective, seeded stress testing and counterexample generation, plus a side-by-side code translator.
+- Guest practice workshop with Bug Hunter, Complexity Detective, seeded stress testing and counterexample generation, plus a side-by-side code translator, a separate code-from-memory workspace, and authored feedback learners can compare with their own explanations.
 - Official practice links for five platforms and public Codeforces rating history.
 
 ## Initial guest release
