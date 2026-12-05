@@ -7,6 +7,11 @@ test("a guest can explore prerequisites and see path progress",async ({page})=>{
   await expect(page.getByText("Preparation suggested").first()).toBeVisible();
   const path = page.getByRole("heading",{name:"Programming foundations",exact:true}).locator("..");
   await path.getByRole("listitem").first().getByRole("link").click();
+  await expect(page).toHaveURL(/\/learn\/input-output$/);
+  await expect.poll(() => page.evaluate(() => {
+    const profile = JSON.parse(localStorage.getItem("algoascend-guest-v1") ?? "{}");
+    return profile.openedLessons?.includes("input-output");
+  })).toBe(true);
   await page.getByRole("link",{name:"Back to roadmap"}).click();
   await page.getByRole("link",{name:"Explore learning paths"}).click();
   await expect(path.getByRole("listitem").first()).toContainText("In progress");
