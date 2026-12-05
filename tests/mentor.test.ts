@@ -20,3 +20,12 @@ test("a learner question stays in the user message with no draft context", () =>
   assert.doesNotMatch(messages[0].content,/User-provided words|Private draft/);
   assert.deepEqual(messages[1],{role:"user",content:"User-provided words"});
 });
+
+test("guest guidance starts small and can explain a real verdict without solving the challenge", async () => {
+  const { guidedMentor } = await import("../lib/mentor.ts");
+  const problem = (await import("../lib/problems.ts")).problems.find(item => item.id === "first-signal")!;
+  const hint = guidedMentor(problem, "hint", { step: 0 });
+  assert.equal(hint, problem.hints[0]);
+  assert.match(guidedMentor(problem, "debug", { verdict: "Compilation error" }), /compiler/i);
+  assert.match(guidedMentor(problem, "complexity", {}), /complexity/i);
+});
