@@ -18,9 +18,9 @@ export function ExternalPractice() {
           <h2>{item.title}</h2><p>{item.prompt}</p>
           <div><a className="text-link" href={item.href} target="_blank" rel="noreferrer">Open on {item.platform} <ArrowUpRight size={16} aria-hidden="true"/></a>
           <Link className="text-link" href={`/learn/${item.lesson}`}>Review the lesson</Link></div>
-          <button className={`button secondary ${done ? "external-complete" : ""}`} aria-label={`Mark ${item.title} complete`} aria-pressed={done} type="button" onClick={() => updateGuest(profile => ({
+          <button className={`button secondary ${done ? "external-complete" : ""}`} aria-label={`Mark complete · ${item.title}`} aria-pressed={done} type="button" onClick={() => updateGuest(profile => ({
             ...profile,externalCompleted:done ? profile.externalCompleted.filter(id => id !== item.id) : [...profile.externalCompleted,item.id],
-          }))}>{done && <CheckCircle2 size={16} aria-hidden="true"/>}{done ? "Marked complete" : "Mark complete"}</button>
+          }))}>{done && <CheckCircle2 size={16} aria-hidden="true"/>}Mark complete</button>
         </article>;
       })}
     </div>

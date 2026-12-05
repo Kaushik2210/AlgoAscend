@@ -15,7 +15,7 @@
 - Monaco workspace with authored hints, an operation-budget estimator, live local Docker execution for C, Python, and Java, and optional Judge0 and AlgoMentor adapters.
 - Explainable revision intervals, an editable mistake notebook, a guest progress dashboard, optional learning milestones and weekly goals, language submission counts, hint and first-solve statistics, a personal Signal Sprint record, and a daily practice recommendation.
 - Guest practice workshop with Bug Hunter, Complexity Detective, seeded stress testing and counterexample generation, plus a side-by-side code translator, a separate code-from-memory workspace, and authored feedback learners can compare with their own explanations.
-- Official practice links for five platforms and public Codeforces rating history.
+- Official practice links for five platforms and public Codeforces rating history, upcoming rounds, and external practice tracks by rating and topic.
 
 ## Initial guest release
 

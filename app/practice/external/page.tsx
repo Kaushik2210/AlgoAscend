@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { CodeforcesPlanner } from "@/components/codeforces-planner";
 import { CodeforcesHistory } from "@/components/codeforces-history";
 import { ExternalPractice } from "@/components/external-practice";
 
@@ -11,5 +12,6 @@ export default function ExternalPracticePage() {
     <p className="lede">Apply a lesson on another platform. Mark items complete here after practicing there.</p>
     <ExternalPractice/>
     <CodeforcesHistory/>
+    <CodeforcesPlanner/>
   </div>;
 }

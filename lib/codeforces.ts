@@ -21,3 +21,19 @@ export function readRatingHistory(payload: unknown): RatingEntry[] | null {
 
   return entries.sort((left,right) => right.updatedAt-left.updatedAt).slice(0,12);
 }
+
+export type UpcomingContest = {id:number; name:string; startsAt:number};
+
+export function readUpcomingContests(payload:unknown, now:number): UpcomingContest[] | null {
+  if (!payload || typeof payload !== "object" || !("status" in payload) || payload.status !== "OK"
+    || !("result" in payload) || !Array.isArray(payload.result)) return null;
+  const entries:UpcomingContest[] = [];
+  for (const item of payload.result) {
+    if (!item || typeof item !== "object") continue;
+    const {id,name,phase,startTimeSeconds}=item;
+    if (phase !== "BEFORE" || !Number.isSafeInteger(id) || id <= 0 || typeof name !== "string" || !name.trim()
+      || !Number.isSafeInteger(startTimeSeconds) || startTimeSeconds * 1000 <= now || startTimeSeconds > 8_640_000_000_000) continue;
+    entries.push({id,name,startsAt:startTimeSeconds*1000});
+  }
+  return entries.sort((a,b)=>a.startsAt-b.startsAt).slice(0,8);
+}

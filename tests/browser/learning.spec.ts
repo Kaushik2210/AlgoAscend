@@ -139,7 +139,7 @@ test("external practice preserves manual completion and presents Codeforces hist
   await page.goto("/practice");
   await page.getByRole("link",{name:"Explore external practice"}).click();
   await expect(page.getByRole("link",{name:"Open on LeetCode"})).toHaveAttribute("href","https://leetcode.com/problems/binary-search/");
-  const completion = page.getByRole("button",{name:"Mark Binary Search complete",exact:true});
+  const completion = page.getByRole("button",{name:"Mark complete · Binary Search",exact:true});
   await completion.click();
   await expect(completion).toHaveAttribute("aria-pressed","true");
   await page.reload();
