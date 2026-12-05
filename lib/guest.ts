@@ -15,6 +15,7 @@ export type Guest = GuestProgress & {
   activity: StudyActivity;
   daily?: { date: string; lesson: string };
   showMilestones?: boolean;
+  openedLessons?: string[];
   practiceMetrics?: PracticeMetrics;
   bestSprintScore?: number;
 };

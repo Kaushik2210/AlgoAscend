@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { languageNames } from "@/lib/curriculum";
@@ -20,6 +20,12 @@ export function LessonView({lesson}: {lesson: typeof lessons[number]}) {
   const [output, setOutput] = useState<number | null>(null);
   const completed = guest.completed.includes(lesson.id);
   const codeLanguage = language ?? guest.language;
+  const id = lesson.id;
+  useEffect(() => {
+    updateGuest(profile => profile.openedLessons?.includes(id) ? profile : {
+      ...profile, openedLessons: [...(profile.openedLessons ?? []),id],
+    });
+  }, [id]);
 
   function grade() {
     if (answer === null) return;
