@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { Terminal } from "lucide-react";
-import { contest } from "@/lib/contest";
+import { soloFormats } from "@/lib/contest";
 import { isSharedContestId } from "@/lib/shared-contest";
 import { executionAvailable } from "@/lib/execution";
 import { problems } from "@/lib/problems";
@@ -11,6 +11,6 @@ export default async function PracticeProblem({params, searchParams}: {params: P
   const problem = problems.find(item => item.id === slug);
   if (!problem) notFound();
   const sharedContestId = isSharedContestId(sharedContest) ? sharedContest : undefined;
-  const contestRoundId = typeof round === "string" && contest.challenges.some(item => item.problemId === slug) ? round : undefined;
+  const contestRoundId = typeof round === "string" && Object.values(soloFormats).some(format => format.challenges.some(item => item.problemId === slug)) ? round : undefined;
   return <div className="shell inner-page"><div className="section-marker eyebrow"><Terminal size={16}/> {sharedContestId ? "SHARED CONTEST" : contestRoundId ? "TIMED PRACTICE" : problem.topic.toUpperCase()}</div><h1>{problem.title}</h1><Workspace problem={problem} contestRoundId={sharedContestId ? undefined : contestRoundId} sharedContestId={sharedContestId} memoryMode={memory === "1" && !sharedContestId && !contestRoundId} judgeAvailable={executionAvailable()} mentorAvailable={Boolean(process.env.MENTOR_CHAT_URL && process.env.MENTOR_MODEL)}/></div>;
 }

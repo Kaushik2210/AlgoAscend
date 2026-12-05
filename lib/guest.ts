@@ -81,7 +81,7 @@ export function updateGuest(update: (profile: Guest) => Guest, scope = currentKe
     reviews: Object.entries(next.reviews).reduce((count, [id, review]) =>
       count + Math.max(0, review.attempts - (snapshot.reviews[id]?.attempts ?? 0)), 0),
   }) : snapshot.activity;
-  const bestSprintScore = Math.max(snapshot.bestSprintScore ?? 0, contestScore(next.contestRound));
+  const bestSprintScore = Math.max(snapshot.bestSprintScore ?? 0, next.contestRound?.format && next.contestRound.format !== "signal-sprint" ? 0 : contestScore(next.contestRound));
   return write(currentKey, { ...next, activity, bestSprintScore, syncBase: snapshot.syncBase });
 }
 

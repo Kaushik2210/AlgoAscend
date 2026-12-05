@@ -25,3 +25,10 @@ test("contest rejects early, expired, and stale submissions", () => {
   const next = startRound("next", deadline);
   assert.equal(recordContestAcceptance(next, round.id, problemId, deadline + 1), next);
 });
+
+test("a solo format controls its time, allowed challenges, and scoring", () => {
+  const round = startRound("interview", 1000, "interview-round");
+  assert.equal(remainingTime(round, 1000), 35 * 60_000);
+  assert.equal(recordContestAcceptance(round, round.id, "signal-sum", 2000), round);
+  assert.equal(contestScore(recordContestAcceptance(round, round.id, "two-pointers-water-retention-practice", 2000)), 400);
+});

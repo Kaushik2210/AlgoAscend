@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { goals, languageNames, lessons, recommendNext, stages } from "@/lib/curriculum";
-import { contest, contestScore } from "@/lib/contest";
+import { contestScore, soloFormat } from "@/lib/contest";
 import { updateGuest, useGuest } from "@/lib/guest";
 import { emptyMetrics } from "@/lib/practice-metrics";
 import { dueReviews } from "@/lib/revision";
@@ -68,7 +68,7 @@ export function StudyDashboard() {
             <li key={name}>{name} · {count}</li>)}</ul>}
           <p>{reviews.length ? `${reviews.length} reviews ready to revisit.` : "You’re caught up on scheduled reviews."}</p>
           <Link className="text-link" href="/review">Open revision and mistakes</Link>
-          <p>{guest.contestRound ? `Latest Signal Sprint score ${contestScore(guest.contestRound)} / ${contest.challenges.reduce((sum, item) => sum + item.points, 0)}` : "Your first Signal Sprint round will appear here."}</p>
+          <p>{guest.contestRound ? `Latest ${soloFormat(guest.contestRound.format).title} score ${contestScore(guest.contestRound)} / ${soloFormat(guest.contestRound.format).challenges.reduce<number>((sum, item) => sum + item.points, 0)}` : "Your first Signal Sprint round will appear here."}</p>
           {!!guest.bestSprintScore && <p>Personal best · {guest.bestSprintScore} points</p>}
           <Link className="text-link" href="/practice/contests">Open Signal Sprint</Link>
         </section>

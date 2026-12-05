@@ -9,7 +9,7 @@
 - 163 published lessons and 163 matching original challenges across all 15 stages, plus three Pattern Detective cases. The [coverage table](docs/CURRICULUM.md) lists the published topics by stage. Progress, source drafts, personal notes, and manual external completion persist in the browser.
 - Guest progress export and restore transfers preferences, completions, review schedules, and mistake notes between browsers.
 - PostgreSQL-backed learner accounts, automatic progress sync, and invite-only shared Signal Sprint rounds are implemented. These features are available on deployments with the account database and authentication settings configured.
-- Signal Sprint, a 25-minute scored practice round with three judged challenges and post-round upsolving.
+- Three scored guest contests with post-round upsolving. Signal Sprint lasts 25 minutes, Interview round lasts 35, and Algorithm round lasts 45.
 - A two-minute behavioral rehearsal and 30- and 45-minute coding rehearsal formats.
 - Visual Lab experiments with editable input, pseudocode, playback, and state cover binary search, bubble sort, accumulation, stacks, queues, linked lists, BFS, DFS, Dijkstra, Kruskal, tree traversals, BST insertion and deletion, AVL rotations, heaps, tries, segment trees, recursion, backtracking, and dynamic programming tables. Algorithm Battle measures binary and linear search on the same input.
 - Monaco workspace with authored hints, an operation-budget estimator, live local Docker execution for C, Python, and Java, and optional Judge0 and AlgoMentor adapters.

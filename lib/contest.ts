@@ -9,22 +9,49 @@ export const contest = {
   ],
 } as const;
 
+export const soloFormats = {
+  "signal-sprint": contest,
+  "interview-round": {
+    title:"Interview round", durationMs:35 * 60 * 1000,
+    challenges:[
+      {problemId:"exclusive-products-without-division-practice", points:200},
+      {problemId:"two-pointers-water-retention-practice", points:400},
+    ],
+  },
+  "algorithm-round": {
+    title:"Algorithm round", durationMs:45 * 60 * 1000,
+    challenges:[
+      {problemId:"stable-counting-sort-practice", points:100},
+      {problemId:"counting-unweighted-shortest-paths-practice", points:200},
+      {problemId:"weighted-interval-scheduling-dp-practice", points:300},
+    ],
+  },
+} as const;
+
+export type SoloFormat = keyof typeof soloFormats;
+
+export function soloFormat(id?: SoloFormat) {
+  return soloFormats[id ?? "signal-sprint"] ?? contest;
+}
+
 export type ContestRound = {
   id: string;
   startedAt: number;
+  format?: SoloFormat;
   solvedAt: Record<string, number>;
 };
 
-export function startRound(id: string, now: number): ContestRound {
-  return { id, startedAt: now, solvedAt: {} };
+export function startRound(id: string, now: number, format:SoloFormat = "signal-sprint"): ContestRound {
+  return { id, format, startedAt: now, solvedAt: {} };
 }
 
 export function remainingTime(round: ContestRound, now: number) {
-  return Math.min(contest.durationMs, Math.max(0, round.startedAt + contest.durationMs - now));
+  const {durationMs}=soloFormat(round.format);
+  return Math.min(durationMs, Math.max(0, round.startedAt + durationMs - now));
 }
 
 export function contestScore(round: ContestRound | null) {
-  return contest.challenges.reduce((score, challenge) =>
+  return soloFormat(round?.format).challenges.reduce<number>((score, challenge) =>
     score + (Object.hasOwn(round?.solvedAt ?? {}, challenge.problemId) ? challenge.points : 0), 0);
 }
 
@@ -37,7 +64,7 @@ export function recordContestAcceptance(
   if (!round || round.id !== roundId || judgedAt < round.startedAt || remainingTime(round, judgedAt) === 0) {
     return round;
   }
-  if (!contest.challenges.some(challenge => challenge.problemId === problemId) || Object.hasOwn(round.solvedAt, problemId)) {
+  if (!soloFormat(round.format).challenges.some(challenge => challenge.problemId === problemId) || Object.hasOwn(round.solvedAt, problemId)) {
     return round;
   }
   return { ...round, solvedAt: { ...round.solvedAt, [problemId]: judgedAt - round.startedAt } };

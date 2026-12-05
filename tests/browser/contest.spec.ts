@@ -50,3 +50,14 @@ test("a real accepted contest submission scores once across reloads", async ({ p
   await expect(score).toBeVisible();
   await expect(page.getByText("100 points · Accepted", { exact: true })).toBeVisible();
 });
+
+test("a guest can choose and resume an interview round", async ({ page }) => {
+  await page.goto("/practice/contests");
+  await page.getByRole("combobox", { name: "Next round format" }).selectOption("interview-round");
+  await page.getByRole("button", { name: "Start 35-minute round" }).click();
+  await expect(page.getByRole("link", { name: "Open Measure retained water along a canal" })).toBeVisible();
+  await page.reload();
+  await page.getByRole("link", { name: "Open Measure retained water along a canal" }).click();
+  await expect(page.getByRole("link", { name: "Back to contest" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Progressive hints" })).toHaveCount(0);
+});
