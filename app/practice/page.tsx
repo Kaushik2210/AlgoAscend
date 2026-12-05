@@ -28,6 +28,7 @@ export default function Practice() {
       <div><h2>Pattern Detective</h2><p>Choose an approach from the clues before you see the topic.</p></div>
       <Link className="button secondary" href="/practice/patterns">Open Pattern Detective <ScanSearch size={16} aria-hidden="true"/></Link>
     </section>
+    <section className="surface practice-transfer"><div><h2>Practice workshop</h2><p>Debug a candidate, generate counterexamples, and check time complexity.</p></div><Link className="button secondary" href="/practice/workshop">Open practice workshop</Link></section>
     <ConstraintAnalyzer/>
     <section className="surface practice-transfer">
       <div><h2>Practice on other platforms</h2><p>Apply the same concepts on LeetCode, Codeforces, and other judges.</p></div>
