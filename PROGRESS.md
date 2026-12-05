@@ -12,14 +12,14 @@
 - Three scored guest contests with post-round upsolving. Signal Sprint lasts 25 minutes, Interview round lasts 35, and Algorithm round lasts 45.
 - A two-minute behavioral rehearsal and 30- and 45-minute coding rehearsal formats.
 - Visual Lab experiments with editable input, pseudocode, playback, and state cover binary search, bubble sort, accumulation, stacks, queues, linked lists, BFS, DFS, Dijkstra, Kruskal, tree traversals, BST insertion and deletion, AVL rotations, heaps, tries, segment trees, recursion, backtracking, and dynamic programming tables. Algorithm Battle measures binary and linear search on the same input.
-- Monaco workspace with authored hints, an operation-budget estimator, live local Docker execution for C, Python, and Java, and optional Judge0 and AlgoMentor adapters.
+- Monaco workspace with authored hints, guest AlgoMentor guidance, on-device AI on compatible WebGPU devices, an operation-budget estimator, and live C, Python, and Java execution. Hosted mentor and Judge0 adapters are optional.
 - Explainable revision intervals, an editable mistake notebook, a guest progress dashboard, optional learning milestones and weekly goals, language submission counts, hint and first-solve statistics, a personal Signal Sprint record, and a daily practice recommendation.
 - Guest practice workshop with Bug Hunter, Complexity Detective, seeded stress testing and counterexample generation, plus a side-by-side code translator, a separate code-from-memory workspace, and authored feedback learners can compare with their own explanations.
 - Official practice links for five platforms and public Codeforces rating history, upcoming rounds, and external practice tracks by rating and topic.
 
 ## Initial guest release
 
-The live guest release supports language selection, a personalized roadmap, lesson predictions and traces, hidden-case judging, and progress across sessions. Signal Sprint adds a timed round. A progress backup can move learning data to another browser. The hosted mentor configuration is optional.
+The live guest release supports language selection, a personalized roadmap, lesson predictions and traces, hidden-case judging, and progress across sessions. Signal Sprint adds a timed round. A progress backup can move learning data to another browser. AlgoMentor offers guided help and on-device AI in guest mode. The hosted mentor configuration is optional.
 
 ## Verification
 

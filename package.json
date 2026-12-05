@@ -24,6 +24,7 @@
     "node": ">=22.18"
   },
   "dependencies": {
+    "@mlc-ai/web-llm": "0.2.89",
     "@monaco-editor/react": "latest",
     "@vercel/sandbox": "3.6.1",
     "better-auth": "1.7.29",
