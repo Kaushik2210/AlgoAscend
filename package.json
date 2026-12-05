@@ -46,5 +46,8 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "typescript": "^5.9"
+  },
+  "overrides": {
+    "dompurify": "3.5.1"
   }
 }
