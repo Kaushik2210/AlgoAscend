@@ -75,8 +75,9 @@ export function ContestRoom({ titles }: { titles: Record<string, string> }) {
               <h3>{index + 1}. {ready && round ? titles[problemId] : "Challenge"}</h3>
               <p>{points} points{accepted && " · Accepted"}</p>
             </div>
-            {active && <Link className="text-link" href={`/practice/${problemId}?round=${round.id}`}>Open <span className="sr-only">{titles[problemId]}</span><ArrowRight size={16} aria-hidden="true"/></Link>}
-            {finished && <Link className="text-link" href={`/practice/${problemId}`}>Review <span className="sr-only">{titles[problemId]}</span><ArrowRight size={16} aria-hidden="true"/></Link>}
+            {(active || finished) && <Link className="text-link" href={active ? `/practice/${problemId}?round=${round.id}` : `/practice/${problemId}`}>
+              {active ? "Open" : "Review"} <span className="sr-only">{titles[problemId]}</span><ArrowRight size={16} aria-hidden="true"/>
+            </Link>}
           </li>;
         })}
       </ol>

@@ -21,10 +21,14 @@ test("a guest can resume a round, time out, and upsolve on mobile", async ({ pag
   await expect(page.getByRole("heading", { name: "Progressive hints" })).toHaveCount(0);
   await page.getByRole("link", { name: "Back to contest" }).click();
   expect((await new AxeBuilder({ page }).include("main").analyze()).violations).toEqual([]);
+  await link.focus();
   await page.clock.fastForward(25 * 60_000);
   await expect(timer).toHaveText("00:00");
+  await expect(page.getByRole("status").filter({ hasText: "Time is up." })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Upsolve the challenges" })).toBeVisible();
-  await page.getByRole("link", { name: "Review Signal Sum" }).click();
+  const review = page.getByRole("link", { name: "Review Signal Sum" });
+  await expect(review).toBeFocused();
+  await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { name: "Progressive hints" })).toBeVisible();
 });
 
