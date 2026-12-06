@@ -272,6 +272,15 @@ test("guest navigation identifies each page and skips directly to main content",
   await expect(page).toHaveTitle("Input, process, output | AlgoAscend");
 });
 
+test("lessons and language comparisons reflow at 320 pixels", async ({page}) => {
+  await page.setViewportSize({width:320,height:800});
+  for (const route of ["/learn/input-output", "/learn/binary-representation", "/learn/translate"]) {
+    await page.goto(route);
+    await expect(page.getByRole("heading", {level:1})).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), route).toBe(320);
+  }
+});
+
 test("workspace retains keyboard focus after the final hint and code reset", async ({page}) => {
   await page.goto("/practice/first-signal");
   await page.getByRole("button", {name: "Use plain text editor"}).click();

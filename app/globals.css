@@ -137,7 +137,7 @@ details p {padding-bottom:8px}
 .footer-inner {display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-block:22px}
 .footer-inner>span {color:var(--soft);font-size:13px}
 .inner-page {padding-block:55px 80px}
-.inner-page h1 {font-size:clamp(2.6rem,6vw,4.75rem);margin:12px 0}
+.inner-page h1 {font-size:clamp(2.6rem,6vw,4.75rem);margin:12px 0;overflow-wrap:anywhere}
 .lede {max-width:650px;font-size:18px;margin-bottom:26px}
 .lab-grid {display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:22px;align-items:start}
 .lab-notes h2,.surface h2 {font-size:25px;margin-bottom:12px}
@@ -184,6 +184,7 @@ textarea {resize:vertical}
   .inner-page {padding-top:36px}
 }
 @media(max-width:420px){
+  .inner-page h1 {font-size:clamp(2.2rem,10.5vw,2.6rem)}
   .trace-content {padding:12px}
   .trace-top {padding-inline:12px}
   .transport {gap:3px}

@@ -16,7 +16,7 @@
 .roadmap-grid aside h2 {margin-top:12px}
 .roadmap-grid aside .button {margin-top:16px;display:flex;width:fit-content}
 .lesson-grid {grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
-.lesson-stack {display:grid;gap:16px;min-width:0}
+.lesson-stack {display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
 .surface strong {color:var(--text)}
 .surface details {margin-top:12px}
 .code-language {max-width:200px;margin-top:15px}
