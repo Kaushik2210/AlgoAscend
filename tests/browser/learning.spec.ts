@@ -204,11 +204,12 @@ test("a learner steps through a worked example and opens its matching challenge"
   await page.setViewportSize({width:390,height:850});
   await page.goto("/learn/binary-representation");
   const trace = page.getByRole("heading",{name:"Trace the example"}).locator("..");
-  await expect(trace.getByText("Step 1 of 4")).toBeVisible();
+  await expect(trace.getByText("Step 1 of 4", { exact: true })).toBeVisible();
   await trace.getByRole("button",{name:"Next step"}).click();
   await expect(trace.getByText("10 | value = 2",{exact:true})).toBeVisible();
+  await expect(trace.getByRole("status")).toHaveText(/Step 2 of 4.*10 \| value = 2.*Appending 0 doubles it to 2/);
   await trace.getByRole("button",{name:"Previous step"}).click();
-  await expect(trace.getByText("Step 1 of 4")).toBeVisible();
+  await expect(trace.getByText("Step 1 of 4", { exact: true })).toBeVisible();
   for (const theme of ["light","dark"] as const) {
     await page.emulateMedia({colorScheme:theme,reducedMotion:"reduce"});
     expect((await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21aa","wcag22aa"]).analyze()).violations).toEqual([]);
