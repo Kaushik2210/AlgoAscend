@@ -18,8 +18,11 @@ test.describe("live code execution", () => {
       await page.getByLabel("Custom input").fill("12 -5\n");
       await page.getByRole("button",{name:"Run code"}).click();
       await expect(page.getByRole("heading",{name:"Executed",exact:true})).toBeVisible({timeout:15_000});
-      await page.getByText("Run result · Executed",{exact:true}).click();
-      await expect(page.locator(".results pre")).toHaveText("7");
+      await page.getByText("Run result · Executed",{exact:true}).press("Enter");
+      await page.keyboard.press("Tab");
+      const output = page.getByRole("group",{name:"Actual output",exact:true});
+      await expect(output).toBeFocused();
+      await expect(output).toHaveText("7");
       await page.getByRole("button",{name:"Submit code"}).click();
       await expect(page.getByRole("heading",{name:"Accepted",exact:true})).toBeVisible({timeout:20_000});
       await expect(page.getByText("Hidden case 2 · Accepted",{exact:true})).toBeVisible();

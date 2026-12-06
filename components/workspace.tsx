@@ -20,6 +20,10 @@ import { sharedContestPath } from "@/lib/shared-contest";
 const CodeEditor = dynamic(() => import("./code-editor"), {ssr:false, loading:() => <p role="status">Loading editor…</p>});
 const storageEvent = "algoascend-workspace";
 
+function JudgeOutput({label, children}: {label: string; children: string}) {
+  return <><p aria-hidden="true">{label}</p><pre tabIndex={0} role="group" aria-label={label}>{children}</pre></>;
+}
+
 function stored(key: string) {
   try { return localStorage.getItem(key); } catch { return null; }
 }
@@ -155,7 +159,14 @@ export function Workspace({problem, judgeAvailable, mentorAvailable, contestRoun
             {result && result.contestScored !== false && <p className="sr-only">Judge verdict: {result.verdict}.</p>}
           </div>
           <p>{judgeAvailable ? "Run or submit sends your source to the configured execution service." : "Code execution requires a configured sandbox or Judge0 service."}</p>
-          {result && <div className="results"><h3>{result.verdict}</h3>{result.cases.map(item => <details key={item.label}><summary>{item.label} · {item.verdict}</summary>{item.expected !== undefined && <><p>Expected output</p><pre tabIndex={0}>{item.expected}</pre></>}{item.stdout !== undefined && <><p>Actual output</p><pre tabIndex={0}>{item.stdout || "(empty)"}</pre></>}{item.compileOutput && <pre tabIndex={0}>{item.compileOutput}</pre>}{item.stderr && <pre tabIndex={0}>{item.stderr}</pre>}{(item.time || item.memory != null) && <p>{[item.time && `${item.time} seconds`,item.memory != null && `${item.memory} KB`].filter(Boolean).join(" · ")}</p>}</details>)}</div>}
+          {result && <div className="results"><h3>{result.verdict}</h3>{result.cases.map(item => <details key={item.label}>
+            <summary>{item.label} · {item.verdict}</summary>
+            {item.expected !== undefined && <JudgeOutput label="Expected output">{item.expected}</JudgeOutput>}
+            {item.stdout !== undefined && <JudgeOutput label="Actual output">{item.stdout || "(empty)"}</JudgeOutput>}
+            {item.compileOutput && <JudgeOutput label="Compiler output">{item.compileOutput}</JudgeOutput>}
+            {item.stderr && <JudgeOutput label="Standard error">{item.stderr}</JudgeOutput>}
+            {(item.time || item.memory != null) && <p>{[item.time && `${item.time} seconds`,item.memory != null && `${item.memory} KB`].filter(Boolean).join(" · ")}</p>}
+          </details>)}</div>}
         </section>
       </div>
     </div>
