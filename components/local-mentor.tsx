@@ -16,13 +16,20 @@ export function LocalMentor({problemId, language, mode, onHelp}: {
   const [status,setStatus] = useState("");
   const [answer,setAnswer] = useState("");
   const session = useRef<Session|null>(null);
+  const askButton = useRef<HTMLButtonElement>(null);
+  const stopButton = useRef<HTMLButtonElement>(null);
   useEffect(()=>()=>{session.current?.cancel?.();session.current?.worker.terminate();session.current=null;},[]);
+
+  function finish() {
+    if (document.activeElement === stopButton.current) askButton.current?.focus();
+    setBusy(false);
+  }
 
   function stop() {
     session.current?.cancel?.();
     session.current?.worker.terminate();
     session.current=null;
-    setBusy(false);
+    finish();
     setStatus("Stopped. You can try again or use guided help.");
   }
 
@@ -92,12 +99,12 @@ export function LocalMentor({problemId, language, mode, onHelp}: {
       attempt.worker.terminate();
       session.current=null;
       setStatus("On-device AI could not finish. Try again or use guided help above.");
-      setBusy(false);
+      finish();
     } finally {
       attempt.worker.removeEventListener("error",onError);
       window.clearTimeout(timeout);
       attempt.cancel=undefined;
-      if (session.current===attempt) setBusy(false);
+      if (session.current===attempt) finish();
     }
   }
 
@@ -106,11 +113,11 @@ export function LocalMentor({problemId, language, mode, onHelp}: {
     <form onSubmit={ask}>
       <label>Question for on-device AI<textarea name="local-question" rows={3} maxLength={1200} required/></label>
       <div className="rehearsal-actions">
-        <button type="submit" className="button primary" disabled={busy}>Ask on-device AI</button>
-        {busy && <button type="button" className="button secondary" onClick={stop}>Stop</button>}
+        <button type="submit" ref={askButton} className="button primary" aria-disabled={busy}>Ask on-device AI</button>
+        {busy && <button type="button" ref={stopButton} className="button secondary" onClick={stop}>Stop</button>}
       </div>
     </form>
-    <div aria-live="polite">
+    <div role="status" aria-atomic="true">
       {status && <p className="account-feedback">{status}</p>}
       {answer && <div className="mentor-answer"><strong>On-device AI response</strong><p>{answer}</p></div>}
     </div>
