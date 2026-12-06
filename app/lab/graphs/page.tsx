@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { GraphLab } from "@/components/graph-lab";
 
+export const metadata = { title: "Graph Lab" };
+
 export default function GraphLabPage() {
   return <div className="shell inner-page">
     <Link className="text-link" href="/lab">Back to Visual Lab</Link>

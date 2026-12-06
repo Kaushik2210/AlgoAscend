@@ -2,6 +2,8 @@ import Link from "next/link";
 import { CodeTranslator } from "@/components/code-translator";
 import { lessons } from "@/lib/curriculum";
 
+export const metadata = { title: "Compare implementations" };
+
 const ids = ["input-output", "running-total", "binary-search"];
 const examples = ids.flatMap(id => {
   const lesson = lessons.find(lesson => lesson.id === id);

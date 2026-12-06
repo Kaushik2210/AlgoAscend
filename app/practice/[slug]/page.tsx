@@ -6,6 +6,12 @@ import { executionAvailable } from "@/lib/execution";
 import { problems } from "@/lib/problems";
 import { Workspace } from "@/components/workspace";
 
+export async function generateMetadata({params}: {params: Promise<{slug: string}>}) {
+  const {slug} = await params;
+  const item = problems.find(entry => entry.id === slug);
+  return {title: item?.title ?? "Page unavailable"};
+}
+
 export default async function PracticeProblem({params, searchParams}: {params: Promise<{slug: string}>; searchParams: Promise<{round?: string | string[]; sharedContest?: string | string[]; memory?: string | string[]}>}) {
   const [{slug}, {round, sharedContest, memory}] = await Promise.all([params, searchParams]);
   const problem = problems.find(item => item.id === slug);

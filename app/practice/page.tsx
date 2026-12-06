@@ -6,6 +6,8 @@ import { PracticeLibrary } from "@/components/practice-library";
 import { lessons, stages } from "@/lib/curriculum";
 import { problems } from "@/lib/problems";
 
+export const metadata = { title: "Practice library" };
+
 const lessonById = new Map(lessons.map(lesson => [lesson.id, lesson]));
 
 export default function Practice() {

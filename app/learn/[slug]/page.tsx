@@ -3,6 +3,12 @@ import { BookOpen } from "lucide-react";
 import { lessons } from "@/lib/curriculum";
 import { LessonView } from "@/components/lesson-view";
 
+export async function generateMetadata({params}: {params: Promise<{slug: string}>}) {
+  const {slug} = await params;
+  const item = lessons.find(entry => entry.id === slug);
+  return {title: item?.title ?? "Page unavailable"};
+}
+
 export function generateStaticParams() {
   return lessons.map(lesson => ({slug: lesson.id}));
 }

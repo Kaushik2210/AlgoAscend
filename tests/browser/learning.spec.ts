@@ -256,3 +256,16 @@ test("interview rehearsal starts a timer and keeps separate behavioral drafts", 
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
+
+test("guest navigation identifies each page and skips directly to main content", async ({page}) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", {name: "Skip to content"})).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("main")).toBeFocused();
+
+  await page.getByRole("navigation", {name: "Main navigation"}).getByRole("link", {name: "Roadmap"}).click();
+  await expect(page).toHaveTitle("Learning roadmap | AlgoAscend");
+  await page.getByRole("link", {name: "Open lesson"}).click();
+  await expect(page).toHaveTitle("Input, process, output | AlgoAscend");
+});

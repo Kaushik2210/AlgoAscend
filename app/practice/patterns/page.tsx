@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowLeft, ScanSearch } from "lucide-react";
 import { PatternDetective } from "@/components/pattern-detective";
 
+export const metadata = { title: "Practice patterns" };
+
 export default function PatternsPage() {
   return <div className="shell inner-page">
     <Link className="text-link" href="/practice"><ArrowLeft size={16} aria-hidden="true"/> Challenge library</Link>

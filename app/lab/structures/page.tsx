@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { StructureLab } from "@/components/structure-lab";
 
+export const metadata = { title: "Data Structure Lab" };
+
 export default function StructureLabPage() {
   return <div className="shell inner-page">
     <Link className="text-link" href="/lab">Back to Visual Lab</Link>

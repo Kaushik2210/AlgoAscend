@@ -3,6 +3,8 @@ import { Timer } from "lucide-react";
 import { InterviewRehearsal } from "@/components/interview-rehearsal";
 import { lessons } from "@/lib/curriculum";
 
+export const metadata = { title: "Interview rehearsal" };
+
 export default function InterviewPage() {
   const mocks = lessons
     .filter(lesson => lesson.stage === 14 && lesson.minutes === 30)

@@ -2,6 +2,8 @@ import Link from "next/link";
 import { MentorStudio } from "@/components/mentor-studio";
 import { problems } from "@/lib/problems";
 
+export const metadata = { title: "AlgoMentor" };
+
 export const dynamic = "force-dynamic";
 
 export default function MentorPage() {

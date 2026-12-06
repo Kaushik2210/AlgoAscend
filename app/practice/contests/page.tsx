@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { ArrowLeft, Timer } from "lucide-react";
 import { ContestRoom } from "@/components/contest-room";
+import { accountsAvailable } from "@/lib/auth";
 import { contest, soloFormats } from "@/lib/contest";
 import { problems } from "@/lib/problems";
+
+export const metadata = { title: "Solo contests" };
 
 export default function ContestsPage() {
   const titles = Object.fromEntries(Object.values(soloFormats).flatMap(format=>format.challenges.map(({ problemId }) => {
@@ -16,6 +19,6 @@ export default function ContestsPage() {
     <h1>{contest.title}</h1>
     <p className="lede">Choose a timed solo format. Submit in C, Python, or Java, then review the editorials.</p>
     <ContestRoom titles={titles}/>
-    <Link className="text-link account-actions" href="/practice/contests/shared">Open shared contests</Link>
+    {accountsAvailable() && <Link className="text-link account-actions" href="/practice/contests/shared">Open shared contests</Link>}
   </div>;
 }

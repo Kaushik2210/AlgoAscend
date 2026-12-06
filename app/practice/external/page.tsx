@@ -4,6 +4,8 @@ import { CodeforcesPlanner } from "@/components/codeforces-planner";
 import { CodeforcesHistory } from "@/components/codeforces-history";
 import { ExternalPractice } from "@/components/external-practice";
 
+export const metadata = { title: "External practice" };
+
 export default function ExternalPracticePage() {
   return <div className="shell inner-page">
     <Link className="text-link" href="/practice"><ArrowLeft size={16}/> Challenge library</Link>

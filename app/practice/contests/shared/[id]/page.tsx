@@ -7,6 +7,8 @@ import { contest } from "@/lib/contest";
 import { problems } from "@/lib/problems";
 import { isSharedContestId, sharedContestPath } from "@/lib/shared-contest";
 
+export const metadata = { title: "Shared contest" };
+
 export const dynamic = "force-dynamic";
 
 export default async function SharedContestPage({ params }: { params: Promise<{ id: string }> }) {

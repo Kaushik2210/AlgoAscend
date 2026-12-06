@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { LearningPathMap } from "@/components/learning-path-map";
 
+export const metadata = { title: "Learning paths" };
+
 export default function LearningPathsPage() {
   return <div className="shell inner-page">
     <Link className="text-link" href="/learn">Back to roadmap</Link>

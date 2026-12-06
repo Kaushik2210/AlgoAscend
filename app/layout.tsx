@@ -8,7 +8,7 @@ import "./globals.css";
 import "./learning.css";
 
 export const metadata: Metadata = {
-  title: "AlgoAscend — Learn to think in algorithms",
+  title: {default: "AlgoAscend — Learn to think in algorithms", template: "%s | AlgoAscend"},
   description: "Build algorithmic intuition with interactive traces, structured lessons, and coding practice in C, Python, and Java.",
 };
 
@@ -19,7 +19,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a className="skip-link" href="#main">Skip to content</a>
         {accountsAvailable() && <ProgressSync/>}
         <Header />
-        <main id="main">{children}</main>
+        <main id="main" tabIndex={-1}>{children}</main>
       </body>
     </html>
   );

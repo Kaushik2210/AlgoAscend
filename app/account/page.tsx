@@ -4,6 +4,8 @@ import { AccountForm } from "@/components/account-form";
 import { accountsAvailable } from "@/lib/auth";
 import { isSharedContestId, sharedContestPath } from "@/lib/shared-contest";
 
+export const metadata = { title: "Learning account" };
+
 export const dynamic = "force-dynamic";
 
 export default async function AccountPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {

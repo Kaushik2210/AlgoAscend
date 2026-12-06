@@ -3,6 +3,8 @@ import { UsersRound } from "lucide-react";
 import { SharedContestList } from "@/components/shared-contest-list";
 import { accountsAvailable } from "@/lib/auth";
 
+export const metadata = { title: "Shared contests" };
+
 export const dynamic = "force-dynamic";
 
 export default function SharedContestsPage() {
