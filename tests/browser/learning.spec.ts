@@ -269,3 +269,26 @@ test("guest navigation identifies each page and skips directly to main content",
   await page.getByRole("link", {name: "Open lesson"}).click();
   await expect(page).toHaveTitle("Input, process, output | AlgoAscend");
 });
+
+test("workspace retains keyboard focus after the final hint and code reset", async ({page}) => {
+  await page.goto("/practice/first-signal");
+  await page.getByRole("button", {name: "Use plain text editor"}).click();
+  const source = page.getByRole("textbox", {name: "Source code"});
+  const starter = await source.inputValue();
+  await source.fill("# work in progress");
+  await page.getByText("Reset code", {exact: true}).click();
+  await page.getByRole("button", {name: "Restore starter"}).press("Enter");
+  await expect(source).toHaveValue(starter);
+  await expect(page.getByText("Reset code", {exact: true})).toBeFocused();
+
+  await page.getByRole("button", {name: "Reveal a hint"}).press("Enter");
+  const hints = page.getByRole("log", {name: "Revealed hints"});
+  await expect(hints).toContainText("Use ascending order to reason about what can be true on each side of the midpoint.");
+  const next = page.getByRole("button", {name: "Reveal next hint"});
+  while (await next.count()) await next.press("Enter");
+  const finished = page.getByRole("button", {name: "All hints revealed"});
+  await expect(finished).toBeDisabled();
+  await expect(finished).toBeFocused();
+  await finished.press("Enter");
+  await expect(finished).toBeFocused();
+});

@@ -60,6 +60,7 @@ export function Workspace({problem, judgeAvailable, mentorAvailable, contestRoun
   const [input, setInput] = useState(problem.sample.stdin);
   const [explanation, setExplanation] = useState(false);
   const [hint, setHint] = useState(0);
+  const allHintsRevealed = hint >= problem.hints.length;
   const [focus, setFocus] = useState(false);
   const [split, setSplit] = useState(44);
   const [checking, setChecking] = useState(false);
@@ -71,6 +72,12 @@ export function Workspace({problem, judgeAvailable, mentorAvailable, contestRoun
   function edit(value: string) {
     setFallback(previous => ({...previous,[current]:value}));
     save(draftKey,value);
+  }
+
+  function revealHint() {
+    if (allHintsRevealed) return;
+    recordHelp(true);
+    setHint(hint + 1);
   }
 
   function recordHelp(hintUsed = false) {
@@ -119,7 +126,7 @@ export function Workspace({problem, judgeAvailable, mentorAvailable, contestRoun
     {!focus && <label className="split-control">Panel width<input type="range" min="34" max="58" value={split} onChange={event => setSplit(Number(event.target.value))}/></label>}
     <div className={`workspace-grid ${focus ? "focused" : ""}`} style={{"--split":`${split}fr`,"--remaining":`${100-split}fr`} as React.CSSProperties}>
       {!focus && <div className="lesson-stack">
-        <section className="surface"><h2>Problem statement</h2><p>{problem.description}</p><p>{problem.format}</p><p><strong>Constraints.</strong> {problem.constraints}</p><div className="samples"><div><h3>Sample input</h3><pre>{problem.sample.stdin}</pre></div><div><h3>Sample output</h3><pre>{problem.sample.expected}</pre></div></div></section>
+        <section className="surface"><h2>Problem statement</h2><p>{problem.description}</p><p>{problem.format}</p><p><strong>Constraints.</strong> {problem.constraints}</p><div className="samples"><div><h3>Sample input</h3><pre tabIndex={0}>{problem.sample.stdin}</pre></div><div><h3>Sample output</h3><pre tabIndex={0}>{problem.sample.expected}</pre></div></div></section>
         <section className="surface"><h2>Think Before You Code</h2><ol className="thinking-list"><li>Restate the input and output in your own words.</li><li>Work through a tiny example and an edge case.</li><li>Compare the simplest approach with one that fits the constraints.</li><li>Explain why it works, then implement and test.</li></ol><label>Personal notes<textarea value={notesFallback ?? notes ?? ""} rows={4} onChange={event => {setNotesFallback(event.target.value);setExplanation(false);save(notesKey,event.target.value);}}/></label>{!contestMode && !memoryMode && <div className="account-fields">
           <button className="button secondary" type="button" disabled={!(notesFallback ?? notes ?? "").trim()} onClick={() => { if (!explanation) recordHelp(); setExplanation(!explanation); }}>
             {explanation ? "Hide comparison" : "Compare my explanation"}
@@ -128,15 +135,27 @@ export function Workspace({problem, judgeAvailable, mentorAvailable, contestRoun
             <p><strong>Time and space.</strong> {problem.editorial.complexity}</p>
             <p><strong>Edge case.</strong> {problem.editorial.edgeCases[0]}</p></div>}
         </div>}</section>
-        {!contestMode && !memoryMode && <><section className="surface"><h2>Progressive hints</h2>{problem.hints.slice(0,hint).map((text,index) => <p key={text}><strong>Hint {index+1}.</strong> {text}</p>)}{hint < problem.hints.length && <button className="button secondary" type="button" onClick={() => { recordHelp(true); setHint(hint+1); }}><Sparkles size={16}/> {hint ? "Reveal next hint" : "Reveal a hint"}</button>}<Link className="text-link" href={`/learn/${problem.lesson}`}>Review the lesson</Link></section>
+        {!contestMode && !memoryMode && <><section className="surface"><h2>Progressive hints</h2><div id="workspace-hints" role="log" aria-label="Revealed hints">{problem.hints.slice(0,hint).map((text,index) => <p key={text}><strong>Hint {index+1}.</strong> {text}</p>)}</div>{problem.hints.length > 0 && <button className="button secondary" type="button" aria-controls="workspace-hints" aria-disabled={allHintsRevealed} onClick={revealHint}><Sparkles size={16} aria-hidden="true"/> {allHintsRevealed ? "All hints revealed" : hint ? "Reveal next hint" : "Reveal a hint"}</button>}<Link className="text-link" href={`/learn/${problem.lesson}`}>Review the lesson</Link></section>
         <ChallengeEditorial problem={problem} onReveal={() => recordHelp()}/><MentorPanel available={mentorAvailable} problem={problem} language={current} verdict={result?.verdict} onHelp={recordHelp}/></>}<section className="surface"><h2>Submission history</h2><Link className="text-link" href="/review">Open mistake notebook</Link>{history ? <ul>{history.split("\n").map((entry,index) => <li key={index}>{entry}</li>)}</ul> : <p>Your submissions will appear here.</p>}</section>
       </div>}
       <div className="lesson-stack">
-        <section className="surface workspace-editor"><div className="workspace-bar"><h2><CodeXml size={20}/> Source code</h2><label><span className="sr-only">Workspace language</span><select value={current} onChange={event => {setLanguage(event.target.value as Language);setResult(null);setError("");}} disabled={checking}>{Object.entries(languageNames).map(([id,name]) => <option key={id} value={id}>{name}</option>)}</select></label><details className="reset-control"><summary>Reset code</summary><button className="button secondary" type="button" onClick={event => {edit(starterCode);event.currentTarget.closest("details")?.removeAttribute("open");}}>{memoryMode ? "Clear memory draft" : "Restore starter"}</button></details></div><CodeEditor code={code} onChange={edit} language={current} light={light}/></section>
-        <section className="surface"><h2>Run and submit</h2><label>Custom input<textarea rows={3} value={input} onChange={event => setInput(event.target.value)} spellCheck={false}/></label><div className="run-actions"><button type="button" className="button secondary" disabled={checking || !judgeAvailable || !code.trim()} onClick={() => execute("run")}><Play size={16}/> Run code</button><button type="button" className="button primary" disabled={checking || !judgeAvailable || !code.trim()} onClick={() => execute("submit")}><Send size={16}/> Submit code</button></div>
-          {result?.contestScored === false && <p role="status">Accepted. This submission did not add contest points.</p>}
+        <section className="surface workspace-editor"><div className="workspace-bar"><h2><CodeXml size={20}/> Source code</h2><label><span className="sr-only">Workspace language</span><select value={current} onChange={event => {setLanguage(event.target.value as Language);setResult(null);setError("");}} disabled={checking}>{Object.entries(languageNames).map(([id,name]) => <option key={id} value={id}>{name}</option>)}</select></label><details className="reset-control"><summary>Reset code</summary><button className="button secondary" type="button" onClick={event => {
+          const reset = event.currentTarget.closest("details");
+          edit(starterCode);
+          if (reset) {
+            reset.open = false;
+            reset.querySelector("summary")?.focus();
+          }
+        }}>{memoryMode ? "Clear memory draft" : "Restore starter"}</button></details></div><CodeEditor code={code} onChange={edit} language={current} light={light}/></section>
+        <section className="surface"><h2>Run and submit</h2><label>Custom input<textarea rows={3} value={input} onChange={event => setInput(event.target.value)} spellCheck={false}/></label><div className="run-actions"><button type="button" className="button secondary" disabled={!judgeAvailable || !code.trim()} aria-disabled={checking} onClick={() => execute("run")}><Play size={16}/> Run code</button><button type="button" className="button primary" disabled={!judgeAvailable || !code.trim()} aria-disabled={checking} onClick={() => execute("submit")}><Send size={16}/> Submit code</button></div>
+          <div role="status" aria-atomic="true">
+            {checking && <p>Waiting for the judge…</p>}
+            {error && <p className="error">{error}</p>}
+            {result?.contestScored === false && <p>Accepted. This submission did not add contest points.</p>}
+            {result && result.contestScored !== false && <p className="sr-only">Judge verdict: {result.verdict}.</p>}
+          </div>
           <p>{judgeAvailable ? "Run or submit sends your source to the configured execution service." : "Code execution requires a configured sandbox or Judge0 service."}</p>
-          <div aria-live="polite">{checking && <p>Waiting for the judge…</p>}{error && <p className="error">{error}</p>}{result && <div className="results"><h3>{result.verdict}</h3>{result.cases.map(item => <details key={item.label}><summary>{item.label} · {item.verdict}</summary>{item.expected !== undefined && <><p>Expected output</p><pre>{item.expected}</pre></>}{item.stdout !== undefined && <><p>Actual output</p><pre>{item.stdout || "(empty)"}</pre></>}{item.compileOutput && <pre>{item.compileOutput}</pre>}{item.stderr && <pre>{item.stderr}</pre>}{(item.time || item.memory != null) && <p>{[item.time && `${item.time} seconds`,item.memory != null && `${item.memory} KB`].filter(Boolean).join(" · ")}</p>}</details>)}</div>}</div>
+          {result && <div className="results"><h3>{result.verdict}</h3>{result.cases.map(item => <details key={item.label}><summary>{item.label} · {item.verdict}</summary>{item.expected !== undefined && <><p>Expected output</p><pre tabIndex={0}>{item.expected}</pre></>}{item.stdout !== undefined && <><p>Actual output</p><pre tabIndex={0}>{item.stdout || "(empty)"}</pre></>}{item.compileOutput && <pre tabIndex={0}>{item.compileOutput}</pre>}{item.stderr && <pre tabIndex={0}>{item.stderr}</pre>}{(item.time || item.memory != null) && <p>{[item.time && `${item.time} seconds`,item.memory != null && `${item.memory} KB`].filter(Boolean).join(" · ")}</p>}</details>)}</div>}
         </section>
       </div>
     </div>

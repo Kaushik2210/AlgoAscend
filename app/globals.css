@@ -27,7 +27,7 @@ body {margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--font-
 a {color:inherit;text-decoration:none}
 button,input,select,textarea {font:inherit}
 button {cursor:pointer}
-button:disabled {cursor:default;opacity:.48}
+button:is(:disabled, [aria-disabled="true"]) {cursor:default;opacity:.48}
 :focus-visible {outline:2px solid var(--accent);outline-offset:4px}
 h1,h2,h3,p {margin:0}
 h1,h2,h3 {line-height:1.08;letter-spacing:-.045em;text-wrap:balance}
@@ -53,7 +53,7 @@ nav a:hover,nav a[aria-current],.github-link:hover {color:var(--accent)}
 .button.primary {background:var(--primary);color:white;border-color:#ffffff19}
 .button.primary:hover {background:var(--primary-hover)}
 .button.secondary,.icon-button {background:var(--surface);color:var(--text);border-color:var(--line)}
-.button.secondary:hover,.icon-button:hover:not(:disabled) {border-color:var(--accent);background:var(--raised)}
+.button.secondary:hover:not(:disabled, [aria-disabled="true"]),.icon-button:hover:not(:disabled, [aria-disabled="true"]) {border-color:var(--accent);background:var(--raised)}
 .icon-button {width:44px;padding:0;flex:none}
 .theme-toggle {background:transparent;border-color:transparent;color:var(--muted)}
 .header-cta {font-size:14px}
@@ -110,7 +110,7 @@ nav a:hover,nav a[aria-current],.github-link:hover {color:var(--accent)}
 .trace-controls {display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:12px}
 .transport {display:flex;gap:6px}
 .play-button {color:#fff;background:var(--primary);border-color:var(--primary)}
-.play-button:hover:not(:disabled) {background:var(--primary-hover)}
+.play-button:hover:not(:disabled, [aria-disabled="true"]) {background:var(--primary-hover)}
 .step-counter {color:var(--soft);font-size:11px;white-space:nowrap}
 .loop-section,.faq {padding-block:68px 78px}
 .section-head {display:flex;align-items:end;justify-content:space-between;gap:24px;margin:16px 0 30px}
