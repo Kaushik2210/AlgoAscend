@@ -3,14 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import type { WebWorkerMLCEngine } from "@mlc-ai/web-llm";
 import type { Language } from "@/lib/curriculum";
-import { mentorMessages } from "@/lib/mentor";
+import { completedLocalMentorReply, guidedMentor, mentorMessages } from "@/lib/mentor";
 import type { MentorMode } from "@/lib/mentor";
+import type { Problem } from "@/lib/problems";
 
 const model = "Qwen2.5-Coder-0.5B-Instruct-q4f32_1-MLC";
 type Session = {worker:Worker; engine?:WebWorkerMLCEngine; cancel?:()=>void};
 
-export function LocalMentor({problemId, language, mode, onHelp}: {
-  problemId:string; language:Language; mode:MentorMode; onHelp:()=>void;
+export function LocalMentor({problem, language, mode, onHelp}: {
+  problem:Problem; language:Language; mode:MentorMode; onHelp:()=>void;
 }) {
   const [busy,setBusy] = useState(false);
   const [status,setStatus] = useState("");
@@ -81,18 +82,22 @@ export function LocalMentor({problemId, language, mode, onHelp}: {
         }
         if (session.current !== attempt) return "";
         setStatus("Generating on this device…");
-        const messages=mentorMessages({problemId,language,mode,question});
-        messages[0].content += " Answer in at most three short prose sentences. Do not output code, pseudocode, or a completed algorithm. End with a small next step the learner can try.";
+        const messages=mentorMessages({problemId:problem.id,language,mode,question});
+        messages[0].content += ` Use these lesson facts to answer: ${problem.hints.join(" ")} Reply with one short sentence that answers the learner's question or asks a guiding question. Avoid invented examples, code, and pseudocode.`;
         const result=await attempt.engine.chat.completions.create({
           messages,max_tokens:96,temperature:0.25,stream:false,
         });
-        return result.choices[0]?.message.content?.split("```",1)[0].trim() ?? "";
+        const reply = result.choices[0];
+        return completedLocalMentorReply(reply?.finish_reason, reply?.message.content);
       };
       const output=await Promise.race([generate(),failure]);
       if (session.current !== attempt) return;
-      if (!output) throw new Error("Empty tutor response.");
-      setAnswer(output);
-      setStatus("");
+      if (output) {
+        setAnswer(output);
+        setStatus("");
+      } else {
+        setStatus(`On-device AI did not return a complete answer. Guided response: ${guidedMentor(problem, mode, {})}`);
+      }
       onHelp();
     } catch {
       if (session.current !== attempt) return;

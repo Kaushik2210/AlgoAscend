@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseMentorQuestion, mentorMessages } from "../lib/mentor.ts";
+import { completedLocalMentorReply, parseMentorQuestion, mentorMessages } from "../lib/mentor.ts";
 
 test("mentor accepts only a known challenge, language and teaching mode", () => {
   const input = {problemId:"first-signal", language:"c", mode:"hint", question:"Why keep looking left?"};
@@ -28,4 +28,12 @@ test("guest guidance starts small and can explain a real verdict without solving
   assert.equal(hint, problem.hints[0]);
   assert.match(guidedMentor(problem, "debug", { verdict: "Compilation error" }), /compiler/i);
   assert.match(guidedMentor(problem, "complexity", {}), /complexity/i);
+});
+
+test("the on-device tutor accepts complete prose and discards interrupted answers", () => {
+  const hint = "Compare the midpoint value with the target before moving a boundary.";
+  assert.equal(completedLocalMentorReply("stop", hint), hint);
+  assert.equal(completedLocalMentorReply("length", hint), "");
+  assert.equal(completedLocalMentorReply("stop", "To decide which half"), "");
+  assert.equal(completedLocalMentorReply("stop", "Try this.\n```js\nreturn lo;\n```"), "");
 });

@@ -44,6 +44,11 @@ export function mentorMessages(input: Question) {
   ];
 }
 
+export function completedLocalMentorReply(finishReason: string | null | undefined, content: string | null | undefined) {
+  const answer = content?.trim() ?? "";
+  return finishReason === "stop" && /[.!?]$/.test(answer) && !answer.includes("```") ? answer : "";
+}
+
 const diagnostics: Record<string,string> = {
   "Compilation error":"Start with the first compiler message. Check the line it identifies and the line immediately before it.",
   "Wrong answer":"Walk through the smallest failing case. Compare the expected output with the first point where your state differs.",

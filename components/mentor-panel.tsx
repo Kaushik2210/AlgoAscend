@@ -61,7 +61,7 @@ export function MentorPanel({available, problem, language, verdict, onHelp}: {
         {mode === "hint" && nextHint > 0 ? "Show next guided hint" : "Show guided help"}
       </button>
     </div>
-    <LocalMentor problemId={problem.id} language={language} mode={mode} onHelp={onHelp}/>
+    <LocalMentor problem={problem} language={language} mode={mode} onHelp={onHelp}/>
     {available && <details><summary>Ask hosted AI</summary>
       <p>Only the question you type, your selected language and mode, and the public challenge are sent.</p>
       <form onSubmit={ask}>
