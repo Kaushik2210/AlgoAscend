@@ -46,6 +46,7 @@ test("lab rejects unsorted input and steps through a valid search",async ({page}
   await page.getByRole("button",{name:"Next step"}).focus();
   await page.keyboard.press("Enter");
   await expect(page.getByText("Compare a[1] = 4 with target 4.")).toBeVisible();
+  await expect(page.getByRole("slider", {name: "Timeline"})).toHaveAttribute("aria-valuetext", /^Step 2 of /);
   await page.getByRole("button",{name:"Previous step"}).click();
   await expect(page.getByText("Start with the whole sorted array.")).toBeVisible();
   await page.getByRole("combobox",{name:"Algorithm",exact:true}).selectOption("bubble");
@@ -285,7 +286,8 @@ test("workspace retains keyboard focus after the final hint and code reset", asy
   const hints = page.getByRole("log", {name: "Revealed hints"});
   await expect(hints).toContainText("Use ascending order to reason about what can be true on each side of the midpoint.");
   const next = page.getByRole("button", {name: "Reveal next hint"});
-  while (await next.count()) await next.press("Enter");
+  await next.press("Enter");
+  await next.press("Enter");
   const finished = page.getByRole("button", {name: "All hints revealed"});
   await expect(finished).toBeDisabled();
   await expect(finished).toBeFocused();

@@ -32,14 +32,15 @@ export function useLabPlayback(length: number) {
 
 export function LabPlayback({ playback }: { playback: ReturnType<typeof useLabPlayback> }) {
   const { step, last, playing, speed, seek, toggle, setSpeed, length } = playback;
+  const stepLabel = `Step ${step + 1} of ${length}`;
   return <>
     <div className="trace-controls rehearsal-actions">
       <button type="button" className="button secondary" onClick={() => seek(0)}>Restart</button>
-      <button type="button" className="button secondary" disabled={!step} onClick={() => seek(step - 1)}>Previous step</button>
+      <button type="button" className="button secondary" aria-disabled={!step} onClick={() => { if (step > 0) seek(step - 1); }}>Previous step</button>
       <button type="button" className="button primary" disabled={length < 2} onClick={toggle}>{playing ? "Pause" : "Play"}</button>
-      <button type="button" className="button secondary" disabled={last} onClick={() => seek(step + 1)}>Next step</button>
+      <button type="button" className="button secondary" aria-disabled={last} onClick={() => { if (!last) seek(step + 1); }}>Next step</button>
     </div>
-    <label>Timeline · Step {step + 1} of {length}<input type="range" min={0} max={length - 1} value={step} onChange={event => seek(Number(event.target.value))}/></label>
+    <label>Timeline<span aria-hidden="true"> · {stepLabel}</span><input type="range" min={0} max={length - 1} value={step} aria-valuetext={stepLabel} onChange={event => seek(Number(event.target.value))}/></label>
     <label>Playback speed<select value={speed} onChange={event => setSpeed(Number(event.target.value))}>
       <option value={0.5}>0.5×</option><option value={1}>1×</option><option value={2}>2×</option>
     </select></label>

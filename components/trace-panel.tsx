@@ -95,18 +95,18 @@ export function TracePanel({ preview = false, initial = "binary", battle = false
           </div>
           <div className="plot-bottom"><span>INDEX</span>{algorithm === "binary" && <span>TARGET <b>{appliedTarget}</b></span>}{algorithm === "accumulate" && <span>RUNNING TOTAL <b>{frame.total}</b></span>}</div>
         </div>
-        <div className="trace-message" aria-live={playing ? "off" : "polite"}><span className="message-pointer">↳</span><span>{frame.message}</span></div>
+        <div className="trace-message" aria-live={playing ? "off" : "polite"}><span className="message-pointer" aria-hidden="true">↳</span><span>{frame.message}</span></div>
         <div className="trace-controls">
           <div className="transport">
             <button type="button" className="icon-button" aria-label="Restart trace" onClick={() => { setPlaying(false); setIndex(0); }}><RotateCcw size={17}/></button>
-            <button type="button" className="icon-button" aria-label="Previous step" disabled={index === 0} onClick={() => { setPlaying(false); setIndex(index - 1); }}><ArrowLeft size={17}/></button>
+            <button type="button" className="icon-button" aria-label="Previous step" aria-disabled={index === 0} onClick={() => { if (index > 0) { setPlaying(false); setIndex(index - 1); } }}><ArrowLeft size={17}/></button>
             <button type="button" className="icon-button play-button" aria-label={playing ? "Pause trace" : "Play trace"} onClick={() => { if (last) setIndex(0); setPlaying(!playing); }}>{playing ? <Pause size={17}/> : <Play size={17}/>}</button>
-            <button type="button" className="icon-button" aria-label="Next step" disabled={last} onClick={() => { setPlaying(false); setIndex(index + 1); }}><ArrowRight size={17}/></button>
+            <button type="button" className="icon-button" aria-label="Next step" aria-disabled={last} onClick={() => { if (!last) { setPlaying(false); setIndex(index + 1); } }}><ArrowRight size={17}/></button>
           </div>
           <span className="step-counter">STEP {String(index + 1).padStart(2, "0")} / {String(frames.length).padStart(2, "0")}</span>
         </div>
         {!preview && <>
-          <label className="scrubber">Timeline <input type="range" min="0" max={frames.length - 1} value={index} onChange={event => { setPlaying(false); setIndex(Number(event.target.value)); }}/></label>
+          <label className="scrubber">Timeline <input type="range" min="0" max={frames.length - 1} value={index} aria-valuetext={`Step ${index + 1} of ${frames.length}`} onChange={event => { setPlaying(false); setIndex(Number(event.target.value)); }}/></label>
           <form className="trace-form" onSubmit={applyInput}>
             <label>Array values<input value={input} onChange={event => setInput(event.target.value)} aria-describedby={error ? "trace-error" : undefined}/></label>
             {algorithm === "binary" && <label className="target-field">Target<input value={target} onChange={event => setTarget(event.target.value)} inputMode="text"/></label>}
