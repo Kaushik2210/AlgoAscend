@@ -27,7 +27,10 @@ The Windows review covers the representative journeys above. Mobile results foll
 
 ## Android TalkBack
 
-The mobile review used TalkBack 15.0 in Chrome 124 on an Android 15 emulator with a dedicated guest profile. Touch exploration and TalkBack's speech captions confirmed the prediction control and answer explanation, the next graph traversal step, the tutor’s guided interview response, and the judge's waiting message. Browser checks with TalkBack running exercised onboarding, a live Python run with custom input, and contest expiry with an accelerated clock. The focus check confirmed that the challenge link remained in place and still opened the review workspace. Emulator system dialogs interrupted speech capture for the judge verdict and contest expiry, so those announcements remain pending on Android.
+The mobile review used TalkBack 15.0 in Chrome 124 on an Android 15 emulator with a dedicated guest profile. Touch exploration and TalkBack's speech captions confirmed the prediction control and answer explanation, the next graph traversal step, and the tutor’s guided interview response. Browser checks with TalkBack running also exercised onboarding.
+
+- **Judge verdict.** TalkBack announced “Waiting for the judge,” then “Judge verdict: Executed” for a live Python run with custom input. It announced “Judge verdict: Accepted” for the submission. The Run and Submit controls retained focus while the announcements played. The result detail exposed “Actual output” and displayed the expected value, `7`.
+- **Solo contest expiry.** An accelerated browser clock ended an active Signal Sprint round. TalkBack announced “Time is up. Review the challenges to upsolve.” Focus stayed on the challenge link as it became a Review link, and activating it opened the unscored challenge.
 
 The mobile roadmap previously showed the recommended lesson above the catalog while its navigation order reached the catalog first. The updated order puts the recommendation first in the mobile layout and in navigation. The regression starts at Skip to content and checks that the next Tab lands on Open lesson.
 
