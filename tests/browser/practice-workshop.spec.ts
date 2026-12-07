@@ -14,7 +14,7 @@ test("guests can find a counterexample, repair it, and check complexity", async 
   await expect(page.getByText(/Correct. After k steps/)).toBeVisible();
   expect((await new AxeBuilder({page}).include("main").analyze()).violations).toEqual([]);
   await page.goto("/learn/translate");
-  await page.getByLabel("Right language").selectOption("java");
+  await page.getByLabel("Second language").selectOption("java");
   await expect(page.getByRole("heading",{name:"Java",exact:true})).toBeVisible();
   await expect(page.getByRole("heading",{name:"C",exact:true})).toBeVisible();
   expect((await new AxeBuilder({page}).include("main").analyze()).violations).toEqual([]);

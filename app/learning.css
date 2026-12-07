@@ -1,8 +1,9 @@
 .setup-form {display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:770px}
 .setup-footer {grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px}
 .roadmap-grid,.lesson-grid,.workspace-grid {display:grid;gap:20px;align-items:start}
-.roadmap-grid {grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}
-.roadmap-list {border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.roadmap-grid {grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);grid-template-areas:"catalog recommendations"}
+.roadmap-recommendations {grid-area:recommendations}
+.roadmap-list {grid-area:catalog;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .roadmap-list details {padding:0 16px}
 .roadmap-list details:last-child {border-bottom:0}
 .roadmap-list summary {padding-block:10px}
@@ -55,7 +56,7 @@ pre {margin:12px 0;background:var(--bg);border:1px solid var(--line);border-radi
 .reset-control summary {color:var(--muted);font-size:14px}
 @media(max-width:780px){
   .roadmap-grid,.lesson-grid,.workspace-grid,.setup-form {grid-template-columns:minmax(0,1fr)}
-  .roadmap-grid>.lesson-stack {grid-row:1}
+  .roadmap-grid {grid-template-areas:"recommendations" "catalog"}
   .split-control {display:none}
   .setup-footer {align-items:start;flex-direction:column}
 }

@@ -26,7 +26,7 @@ export function CodeTranslator({ examples }: { examples: Example[] }) {
       <p>{example.invariant}</p>
       <Link className="text-link" href={`/learn/${example.id}`}>Open the full lesson</Link>
     </section>
-    <div className="lesson-grid">{([{label:"Left language", language:left,set:setLeft}, {label:"Right language",language:right,set:setRight}]).map(pane =>
+    <div className="lesson-grid">{([{label:"First language", language:left,set:setLeft}, {label:"Second language",language:right,set:setRight}]).map(pane =>
       <section key={pane.label} className="surface">
         <h2>{languageNames[pane.language]}</h2>
         <label>{pane.label}<select value={pane.language} onChange={event => pane.set(event.target.value as Language)}>

@@ -281,6 +281,14 @@ test("lessons and language comparisons reflow at 320 pixels", async ({page}) => 
   }
 });
 
+test("mobile roadmap reaches the visible recommendation before the catalog", async ({page}) => {
+  await page.setViewportSize({width:390,height:844});
+  await page.goto("/learn");
+  await page.getByRole("link", {name:"Skip to content"}).press("Enter");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", {name:"Open lesson", exact:true})).toBeFocused();
+});
+
 test("workspace retains keyboard focus after the final hint and code reset", async ({page}) => {
   await page.goto("/practice/first-signal");
   await page.getByRole("button", {name: "Use plain text editor"}).click();
