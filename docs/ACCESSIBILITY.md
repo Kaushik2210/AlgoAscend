@@ -13,7 +13,7 @@ The December 2026 review used Windows, NVDA 2026.3.1, and Chrome 158 in a dedica
 | Guest tutor | NVDA read the guided interview response, the on-device question label, preparation and cancellation messages, and a real WebGPU-generated response. Cancellation returned focus to Ask on-device AI. After grounding the prompt in authored hints, a repeat binary-search question produced a complete spoken explanation of why a matching midpoint can still require searching left. |
 | Guest contest expiry | An accelerated browser clock triggered an active Signal Sprint round to expire. NVDA announced “Time is up.” After the fix, the focused challenge became a Review link and Enter opened upsolving. |
 
-The manual review covers these representative guest journeys with NVDA and Chrome on Windows. Other screen readers, browsers, and all individual curriculum entries are outside the tested sample.
+The Windows review covers the representative journeys above. Mobile results follow below.
 
 ## Repeat the NVDA checks
 
@@ -24,3 +24,15 @@ The manual review covers these representative guest journeys with NVDA and Chrom
 5. In any enabled workspace, run a short program with custom input and submit a correct solution. Listen for the waiting message and verdict. Open a case and Tab to the output to hear its label and value.
 6. Open AlgoMentor from the roadmap and request guided help. For an on-device question, try both cancellation and a completed response on compatible hardware.
 7. Start a solo contest and focus a challenge link. When the round expires, listen for the message and press Enter on the same link to open upsolving. The contest browser test can accelerate the clock to repeat this transition.
+
+## Android TalkBack
+
+The mobile review used TalkBack 15.0 in Chrome 124 on an Android 15 emulator with a dedicated guest profile. Touch exploration and TalkBack's speech captions confirmed the prediction control and answer explanation, the next graph traversal step, the tutor’s guided interview response, and the judge's waiting message. Browser checks with TalkBack running exercised onboarding, a live Python run with custom input, and contest expiry with an accelerated clock. The focus check confirmed that the challenge link remained in place and still opened the review workspace. Emulator system dialogs interrupted speech capture for the judge verdict and contest expiry, so those announcements remain pending on Android.
+
+The mobile roadmap previously showed the recommended lesson above the catalog while its navigation order reached the catalog first. The updated order puts the recommendation first in the mobile layout and in navigation. The regression starts at Skip to content and checks that the next Tab lands on Open lesson.
+
+## iOS VoiceOver
+
+VoiceOver testing is pending access to an iPhone or an equivalent remote device session. The Windows host ran WebKit with an iPhone touch profile. Those browser checks covered onboarding, lesson predictions, the Graph Lab, a live judge run, guided tutor help, contest expiry, and opening the review challenge. At 320 CSS pixels, the lesson grid and translator title previously forced horizontal page scrolling. The corrected lesson and translator routes fit at that width.
+
+For a physical iPhone pass, open AlgoAscend in Safari with VoiceOver enabled. Swipe forward to the recommended lesson, activate a prediction, adjust the lab timeline, run a short program, open the result, request guided tutor help, and review a challenge after expiry. Check each control's spoken label and check that updates are announced without losing the current location.

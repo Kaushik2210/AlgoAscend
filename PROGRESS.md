@@ -25,7 +25,7 @@ The live guest release supports language selection, a personalized roadmap, less
 
 The production build, TypeScript, lint, unit tests, browser journeys, and automated axe checks run locally and in GitHub Actions. Trusted reference programs run in C, Python, and Java. The Codeforces application endpoint returned 12 recent rating rows during a live smoke test. Live browser checks verified Run and Submit in C, Python, and Java through the local Docker runner. The runner also passed compile, runtime, time, memory, output, and isolation checks. Production smoke checks also verified custom input, hidden-case submissions, and network and filesystem isolation at the public URL. A real Java submission ran through the hosted browser workspace. Remote Judge0 and AlgoMentor remain optional configurations.
 
-Browser journeys and automated accessibility checks cover mobile and desktop layouts. The [guest accessibility review](docs/ACCESSIBILITY.md) records the manual NVDA checks for lessons, labs, judge results, the tutor, and solo contest expiry.
+Browser journeys and automated accessibility checks cover mobile and desktop layouts. The [guest accessibility review](docs/ACCESSIBILITY.md) records desktop NVDA, Android TalkBack, and mobile WebKit results. VoiceOver on an iPhone remains pending.
 
 ## Next release milestones
 
