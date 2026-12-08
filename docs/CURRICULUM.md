@@ -1,6 +1,6 @@
 # Curriculum coverage
 
-The [live roadmap](https://algoascend.vercel.app/learn) has 170 published lessons across all 15 stages. Each lesson links to a practice challenge with tested C, Python and Java implementations. Each row records the published coverage for one stage.
+The [live roadmap](https://algoascend.vercel.app/learn) has 171 published lessons across all 15 stages. Each lesson links to a practice challenge with tested C, Python and Java implementations. Each row records the published coverage for one stage.
 
 | Stage | Published lessons | Coverage status |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ The [live roadmap](https://algoascend.vercel.app/learn) has 170 published lesson
 | 06 · Graph algorithms | Edge lists, adjacency lists and matrices, breadth-first search, disjoint set union, Dijkstra’s shortest paths, DFS and connected components, topological sorting and directed cycles, undirected cycle detection, bipartite graphs, Bellman–Ford, Floyd–Warshall, 0–1 BFS, Kruskal and Prim, strongly connected components, bridges and articulation points, Eulerian trails, maximum flow and minimum cuts, bipartite matching, counting unweighted shortest paths, functional graph tails and cycles, bottleneck path threshold connectivity, difference constraints, and 2-SAT implication graphs | Covered |
 | 07 · Recursion and backtracking | Subset backtracking, distinct permutations, N-Queens, maze paths, Sudoku, constraint satisfaction and branch-and-bound subsequence search | Covered |
 | 08 · Greedy algorithms | Interval scheduling, minimum-room interval partitioning, fractional knapsack, job sequencing, Huffman coding, and greedy exchange proofs and counterexamples | Covered |
-| 09 · Dynamic programming | Coin-change DP, weighted interval scheduling, longest common subsequence, grid path DP, 0/1 knapsack with space optimization, edit distance, memoized Fibonacci, longest increasing subsequence, digit, bitmask, tree, probability, graph and interval DP, bounded and unbounded knapsack, divide-and-conquer DP, convex hull trick, and Knuth optimization | Covered |
+| 09 · Dynamic programming | Coin-change DP, weighted interval scheduling, longest common subsequence, grid path DP, 0/1 knapsack with space optimization, edit distance, memoized Fibonacci, longest increasing subsequence, digit, bitmask, tree, probability, graph and interval DP, bounded and unbounded knapsack, divide-and-conquer DP, convex hull trick, Knuth optimization, and domino frontier DP | Covered |
 | 10 · Competitive programming mathematics | Euclidean algorithm, modular exponentiation, sieve of Eratosthenes, combinations, prime factorization, GCD and LCM, modular inverses, Fermat and Chinese remainder theorem, inclusion-exclusion, pigeonhole principle, exact probability without replacement, matrix exponentiation, Nim and Sprague–Grundy theory, and Möbius inversion for coprime pairs | Covered |
 | 11 · Advanced data structures | Fenwick trees, segment trees for range minima, sparse tables, lazy and persistent segment trees, square-root decomposition, treaps and ordered sets, Mo’s algorithm, heavy-light and centroid decomposition, offline threshold queries | Covered |
 | 12 · Advanced string algorithms | KMP string matching, Z algorithm, rolling hashes and Rabin–Karp, Manacher, Aho–Corasick, suffix arrays, LCP arrays and suffix automata | Covered |
@@ -55,3 +55,4 @@ The [live roadmap](https://algoascend.vercel.app/learn) has 170 published lesson
 - [NIST Digital Library of Mathematical Functions on Möbius inversion](https://dlmf.nist.gov/27.5)
 - [MIT lecture on difference constraints](https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/resources/lecture-18-shortest-paths-ii-bellman-ford-linear-programming-difference-constraints/)
 - [UNSW lecture notes on implication graphs and 2-SAT](https://cgi.cse.unsw.edu.au/~cs4128/18s1/lectures/2-graphs.pdf#page=35)
+- [USACO Guide on dynamic programming with a frontier mask](https://usaco.guide/adv/dp-broken-profile)

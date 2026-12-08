@@ -136,6 +136,7 @@ import { subarrayMinimums } from "./subarrayMinimums.ts";
 import { interviewCoveringWindow } from "./interviewCoveringWindow.ts";
 import { interviewUniqueOrder } from "./interviewUniqueOrder.ts";
 import { twoSat } from "./twoSat.ts";
+import { dominoProfile } from "./dominoProfile.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -195,4 +196,5 @@ export const publishedTopics = [
   ...differenceConstraints, ...subarrayMinimums,
   ...interviewCoveringWindow, ...interviewUniqueOrder,
   ...twoSat,
+  ...dominoProfile,
 ];
