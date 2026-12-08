@@ -135,6 +135,7 @@ import { differenceConstraints } from "./differenceConstraints.ts";
 import { subarrayMinimums } from "./subarrayMinimums.ts";
 import { interviewCoveringWindow } from "./interviewCoveringWindow.ts";
 import { interviewUniqueOrder } from "./interviewUniqueOrder.ts";
+import { twoSat } from "./twoSat.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -193,4 +194,5 @@ export const publishedTopics = [
   ...interviewHistogram,
   ...differenceConstraints, ...subarrayMinimums,
   ...interviewCoveringWindow, ...interviewUniqueOrder,
+  ...twoSat,
 ];

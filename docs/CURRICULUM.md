@@ -1,6 +1,6 @@
 # Curriculum coverage
 
-The [live roadmap](https://algoascend.vercel.app/learn) has 169 published lessons across all 15 stages. Each lesson links to a practice challenge with tested C, Python and Java implementations. Each row records the published coverage for one stage.
+The [live roadmap](https://algoascend.vercel.app/learn) has 170 published lessons across all 15 stages. Each lesson links to a practice challenge with tested C, Python and Java implementations. Each row records the published coverage for one stage.
 
 | Stage | Published lessons | Coverage status |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ The [live roadmap](https://algoascend.vercel.app/learn) has 169 published lesson
 | 03 · Essential data structures | Stacks and brackets, circular queues, singly linked lists, arrays and matrix indexing, binary heaps and priority queues, doubly linked circular lists, strings and chained hash sets | Covered |
 | 04 · Essential algorithmic patterns | Binary search, bubble sort, stable counting sort, decimal radix sort, prefix sums, fixed-size sliding windows, variable-size sliding windows, difference arrays, linear search, binary search on the answer, suffix sums, frequency counting and hash maps, merging intervals, monotonic stacks and deques, coordinate compression, merge-sort inversion counting, meet in the middle, two-pointer intersection, fast and slow pointers (coding mock) | Covered |
 | 05 · Trees and hierarchical structures | Binary tree traversal, binary search trees, binary lifting for lowest common ancestors, tree diameter with tree DP, tries and prefix counts, Euler tours, rerooting tree DP and AVL rotations, red-black invariants, and B-tree and B+ tree page indexes | Covered |
-| 06 · Graph algorithms | Edge lists, adjacency lists and matrices, breadth-first search, disjoint set union, Dijkstra’s shortest paths, DFS and connected components, topological sorting and directed cycles, undirected cycle detection, bipartite graphs, Bellman–Ford, Floyd–Warshall, 0–1 BFS, Kruskal and Prim, strongly connected components, bridges and articulation points, Eulerian trails, maximum flow and minimum cuts, bipartite matching, counting unweighted shortest paths, functional graph tails and cycles, bottleneck path threshold connectivity, and difference constraints | Covered |
+| 06 · Graph algorithms | Edge lists, adjacency lists and matrices, breadth-first search, disjoint set union, Dijkstra’s shortest paths, DFS and connected components, topological sorting and directed cycles, undirected cycle detection, bipartite graphs, Bellman–Ford, Floyd–Warshall, 0–1 BFS, Kruskal and Prim, strongly connected components, bridges and articulation points, Eulerian trails, maximum flow and minimum cuts, bipartite matching, counting unweighted shortest paths, functional graph tails and cycles, bottleneck path threshold connectivity, difference constraints, and 2-SAT implication graphs | Covered |
 | 07 · Recursion and backtracking | Subset backtracking, distinct permutations, N-Queens, maze paths, Sudoku, constraint satisfaction and branch-and-bound subsequence search | Covered |
 | 08 · Greedy algorithms | Interval scheduling, minimum-room interval partitioning, fractional knapsack, job sequencing, Huffman coding, and greedy exchange proofs and counterexamples | Covered |
 | 09 · Dynamic programming | Coin-change DP, weighted interval scheduling, longest common subsequence, grid path DP, 0/1 knapsack with space optimization, edit distance, memoized Fibonacci, longest increasing subsequence, digit, bitmask, tree, probability, graph and interval DP, bounded and unbounded knapsack, divide-and-conquer DP, convex hull trick, and Knuth optimization | Covered |
@@ -54,3 +54,4 @@ The [live roadmap](https://algoascend.vercel.app/learn) has 169 published lesson
 - [AtCoder editorial using the fast subset zeta transform](https://atcoder.jp/contests/arc198/editorial/13123/print)
 - [NIST Digital Library of Mathematical Functions on Möbius inversion](https://dlmf.nist.gov/27.5)
 - [MIT lecture on difference constraints](https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/resources/lecture-18-shortest-paths-ii-bellman-ford-linear-programming-difference-constraints/)
+- [UNSW lecture notes on implication graphs and 2-SAT](https://cgi.cse.unsw.edu.au/~cs4128/18s1/lectures/2-graphs.pdf#page=35)

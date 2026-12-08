@@ -1,5 +1,11 @@
 // Supplementary judge fixtures, imported only by the server and tests.
 export const lessonCases: Record<string, {stdin: string; expected: string}[]> = {
+  "two-sat-implication-graphs-practice": [
+    {stdin: "2 2\n1 2\n-1 2\n", expected: "POSSIBLE\n"},
+    {stdin: "3 3\n1 -1\n3 3\n-3 -3\n", expected: "IMPOSSIBLE\n"},
+    {stdin: "1 1\n-1 -1\n", expected: "POSSIBLE\n"},
+    {stdin: "200 0\n", expected: "POSSIBLE\n"},
+  ],
   "minimum-covering-window-practice": [
     {stdin: "cababca\naac\n", expected: "0 4\n"},
     {stdin: "abc\naac\n", expected: "-1\n"},
