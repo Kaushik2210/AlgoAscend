@@ -130,6 +130,7 @@ import { mobiusPairs } from "./mobiusPairs.ts";
 
 import { interviewArrayDrills } from "./interviewArrayDrills.ts";
 import { interviewSpacing } from "./interviewSpacing.ts";
+import { interviewHistogram } from "./interviewHistogram.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -185,4 +186,5 @@ export const publishedTopics = [
   ...weightedIntervalDp, ...subsetZeta, ...mobiusPairs,
   ...interviewArrayDrills,
   ...interviewSpacing,
+  ...interviewHistogram,
 ];

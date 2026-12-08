@@ -5,6 +5,12 @@ export const lessonCases: Record<string, {stdin: string; expected: string}[]> = 
     {stdin: "6 3\n0 1 2 4 8 9\n", expected: "4\n"},
     {stdin: "3 2\n0 2 1000000000\n", expected: "1000000000\n"},
   ],
+  "histogram-largest-rectangle-practice": [
+    {stdin: "4\n1000000000 1000000000 1000000000 1000000000\n", expected: "4000000000\n"},
+    {stdin: "5\n3 3 0 2 4\n", expected: "6\n"},
+    {stdin: "5\n1 2 3 4 5\n", expected: "9\n"},
+    {stdin: "3\n0 0 0\n", expected: "0\n"},
+  ],
   "binary-representation-practice": [
     {
       "stdin": "00000\n",
