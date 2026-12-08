@@ -1,5 +1,18 @@
 // Supplementary judge fixtures, imported only by the server and tests.
 export const lessonCases: Record<string, {stdin: string; expected: string}[]> = {
+  "minimum-covering-window-practice": [
+    {stdin: "cababca\naac\n", expected: "0 4\n"},
+    {stdin: "abc\naac\n", expected: "-1\n"},
+    {stdin: "zzabbaa\naab\n", expected: "4 3\n"},
+    {stdin: "zazaa\na\n", expected: "1 1\n"},
+  ],
+  "unique-dependency-order-practice": [
+    {stdin: "4 3\n1 2\n2 3\n3 4\n", expected: "UNIQUE\n"},
+    {stdin: "4 2\n3 4\n4 3\n", expected: "IMPOSSIBLE\n"},
+    {stdin: "2 2\n1 2\n1 2\n", expected: "UNIQUE\n"},
+    {stdin: "1 0\n", expected: "UNIQUE\n"},
+    {stdin: "1 1\n1 1\n", expected: "IMPOSSIBLE\n"},
+  ],
   "difference-constraints-practice": [
     {stdin: "4 2\n1 2 0\n4 4 -1\n", expected: "IMPOSSIBLE\n"},
     {stdin: "3 3\n1 2 -2\n2 3 4\n3 1 -2\n", expected: "POSSIBLE\n"},
