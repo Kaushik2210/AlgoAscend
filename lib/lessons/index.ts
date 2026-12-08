@@ -129,6 +129,7 @@ import { subsetZeta } from "./subsetZeta.ts";
 import { mobiusPairs } from "./mobiusPairs.ts";
 
 import { interviewArrayDrills } from "./interviewArrayDrills.ts";
+import { interviewSpacing } from "./interviewSpacing.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -183,4 +184,5 @@ export const publishedTopics = [
   ...shortestPathCounts, ...functionalGraphs, ...bottleneckPaths,
   ...weightedIntervalDp, ...subsetZeta, ...mobiusPairs,
   ...interviewArrayDrills,
+  ...interviewSpacing,
 ];

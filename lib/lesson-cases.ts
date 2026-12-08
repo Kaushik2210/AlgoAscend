@@ -1,5 +1,10 @@
 // Supplementary judge fixtures, imported only by the server and tests.
 export const lessonCases: Record<string, {stdin: string; expected: string}[]> = {
+  "maximize-minimum-spacing-practice": [
+    {stdin: "4 4\n0 2 2 5\n", expected: "0\n"},
+    {stdin: "6 3\n0 1 2 4 8 9\n", expected: "4\n"},
+    {stdin: "3 2\n0 2 1000000000\n", expected: "1000000000\n"},
+  ],
   "binary-representation-practice": [
     {
       "stdin": "00000\n",

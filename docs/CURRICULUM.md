@@ -1,6 +1,6 @@
 # Curriculum coverage
 
-The [live roadmap](https://algoascend.vercel.app/learn) has 163 published lessons across all 15 stages. Each lesson links to a practice challenge with tested C, Python and Java implementations. Each row records the published coverage for one stage.
+The [live roadmap](https://algoascend.vercel.app/learn) has 164 published lessons across all 15 stages. Each lesson links to a practice challenge with tested C, Python and Java implementations. Each row records the published coverage for one stage.
 
 | Stage | Published lessons | Coverage status |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ The [live roadmap](https://algoascend.vercel.app/learn) has 163 published lesson
 | 11 · Advanced data structures | Fenwick trees, segment trees for range minima, sparse tables, lazy and persistent segment trees, square-root decomposition, treaps and ordered sets, Mo’s algorithm, heavy-light and centroid decomposition, offline threshold queries | Covered |
 | 12 · Advanced string algorithms | KMP string matching, Z algorithm, rolling hashes and Rabin–Karp, Manacher, Aho–Corasick, suffix arrays, LCP arrays and suffix automata | Covered |
 | 13 · Advanced competitive programming | XOR and bitmasks, orientation and convex hulls, sweep-line event ordering, constructive proofs, interactive protocol simulation, randomized stress testing and upsolving, FFT and NTT, bit-parallel DAG reachability, the fast subset zeta transform, and advanced DP optimizations (Stage 9) | Covered |
-| 14 · Interview and placement preparation | Interview two pointers, Coding communication and complexity drills, 30-minute mocks for distinct substrings, prefix maps, fast and slow pointers, grid BFS, and LRU caches, interview drills on exclusive products, trapped water, and next permutation, a 45-minute company-style technical round, and behavioral STAR prompts | Covered |
+| 14 · Interview and placement preparation | Interview two pointers, Coding communication and complexity drills, 30-minute mocks for distinct substrings, prefix maps, fast and slow pointers, grid BFS, and LRU caches, interview drills on exclusive products, trapped water, next permutation, and maximizing minimum spacing, a 45-minute company-style technical round, and behavioral STAR prompts | Covered |
 
 ## References
 
