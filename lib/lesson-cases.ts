@@ -1,5 +1,17 @@
 // Supplementary judge fixtures, imported only by the server and tests.
 export const lessonCases: Record<string, {stdin: string; expected: string}[]> = {
+  "difference-constraints-practice": [
+    {stdin: "4 2\n1 2 0\n4 4 -1\n", expected: "IMPOSSIBLE\n"},
+    {stdin: "3 3\n1 2 -2\n2 3 4\n3 1 -2\n", expected: "POSSIBLE\n"},
+    {stdin: "4 3\n3 4 -1\n2 3 -1\n1 2 -1\n", expected: "POSSIBLE\n"},
+    {stdin: "1 0\n", expected: "POSSIBLE\n"},
+  ],
+  "subarray-minimum-contributions-practice": [
+    {stdin: "3\n-2 1 -2\n", expected: "-9\n"},
+    {stdin: "3\n1000000000 1000000000 1000000000\n", expected: "6000000000\n"},
+    {stdin: "3\n1 2 3\n", expected: "10\n"},
+    {stdin: "1\n-7\n", expected: "-7\n"},
+  ],
   "maximize-minimum-spacing-practice": [
     {stdin: "4 4\n0 2 2 5\n", expected: "0\n"},
     {stdin: "6 3\n0 1 2 4 8 9\n", expected: "4\n"},

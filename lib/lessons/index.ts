@@ -131,6 +131,8 @@ import { mobiusPairs } from "./mobiusPairs.ts";
 import { interviewArrayDrills } from "./interviewArrayDrills.ts";
 import { interviewSpacing } from "./interviewSpacing.ts";
 import { interviewHistogram } from "./interviewHistogram.ts";
+import { differenceConstraints } from "./differenceConstraints.ts";
+import { subarrayMinimums } from "./subarrayMinimums.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -187,4 +189,5 @@ export const publishedTopics = [
   ...interviewArrayDrills,
   ...interviewSpacing,
   ...interviewHistogram,
+  ...differenceConstraints, ...subarrayMinimums,
 ];
