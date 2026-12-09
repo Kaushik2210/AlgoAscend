@@ -1,5 +1,12 @@
 // Supplementary judge fixtures, imported only by the server and tests.
 export const lessonCases: Record<string, {stdin: string; expected: string}[]> = {
+  "counting-topological-orders-with-subsets-practice": [
+    {stdin: "16 0\n", expected: "20922789888000\n"},
+    {stdin: "4 3\n4 2\n2 3\n3 1\n", expected: "1\n"},
+    {stdin: "3 2\n1 2\n2 1\n", expected: "0\n"},
+    {stdin: "1 1\n1 1\n", expected: "0\n"},
+    {stdin: "4 3\n1 2\n1 2\n3 4\n", expected: "6\n"},
+  ],
   "exact-length-walks-with-min-plus-practice": [
     {stdin: "1 0 0 1 1\n", expected: "0\n"},
     {stdin: "2 1 0 1 2\n1 2 0\n", expected: "-1\n"},
