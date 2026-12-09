@@ -137,6 +137,8 @@ import { interviewCoveringWindow } from "./interviewCoveringWindow.ts";
 import { interviewUniqueOrder } from "./interviewUniqueOrder.ts";
 import { twoSat } from "./twoSat.ts";
 import { dominoProfile } from "./dominoProfile.ts";
+import { interviewEdgeBudget } from "./interviewEdgeBudget.ts";
+import { interviewTradeCooldown } from "./interviewTradeCooldown.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -197,4 +199,5 @@ export const publishedTopics = [
   ...interviewCoveringWindow, ...interviewUniqueOrder,
   ...twoSat,
   ...dominoProfile,
+  ...interviewEdgeBudget, ...interviewTradeCooldown,
 ];
