@@ -1,5 +1,12 @@
 // Supplementary judge fixtures, imported only by the server and tests.
 export const lessonCases: Record<string, {stdin: string; expected: string}[]> = {
+  "incremental-bipartiteness-with-parity-dsu-practice": [
+    {stdin: "1 0\n", expected: "0\n"},
+    {stdin: "1 1\n1 1\n", expected: "1\n"},
+    {stdin: "3 4\n1 2\n2 1\n2 3\n1 3\n", expected: "4\n"},
+    {stdin: "6 5\n1 2\n3 4\n3 5\n1 3\n2 4\n", expected: "0\n"},
+    {stdin: "6 4\n1 2\n4 5\n5 6\n4 6\n", expected: "4\n"},
+  ],
   "grid-route-with-one-wall-pass-practice": [
     {stdin: "1 1\n.\n", expected: "0\n"},
     {stdin: "1 4\n.##.\n", expected: "-1\n"},
