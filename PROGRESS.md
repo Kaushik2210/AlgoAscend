@@ -6,7 +6,7 @@
 
 - Public GitHub repository, platform research, phased architecture plan, and proposed account schema.
 - Responsive landing page, light and dark themes, guest onboarding, and a personalized roadmap with all 15 stages and four prerequisite-linked learning paths.
-- 186 published lessons and 186 matching original challenges across all 15 stages, plus three Pattern Detective cases. The [coverage table](docs/CURRICULUM.md) lists the published topics by stage. Progress, source drafts, personal notes, and manual external completion persist in the browser.
+- 187 published lessons and 187 matching original challenges across all 15 stages, plus three Pattern Detective cases. The [coverage table](docs/CURRICULUM.md) lists the published topics by stage. Progress, source drafts, personal notes, and manual external completion persist in the browser.
 - Guest progress export and restore transfers preferences, completions, review schedules, and mistake notes between browsers.
 - PostgreSQL-backed learner accounts, automatic progress sync, and invite-only shared Signal Sprint rounds are implemented. These features are available on deployments with the account database and authentication settings configured.
 - Three scored guest contests with post-round upsolving. Signal Sprint lasts 25 minutes, Interview round lasts 35, and Algorithm round lasts 45.
