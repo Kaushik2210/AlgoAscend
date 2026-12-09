@@ -143,6 +143,7 @@ import { transitiveReduction } from "./transitiveReduction.ts";
 import { increasingCounts } from "./increasingCounts.ts";
 import { interviewWallPass } from "./interviewWallPass.ts";
 import { interviewCircularSelection } from "./interviewCircularSelection.ts";
+import { interviewJumpLayers } from "./interviewJumpLayers.ts";
 import { interviewMedianPartition } from "./interviewMedianPartition.ts";
 import { bitsetSubsetSum } from "./bitsetSubsetSum.ts";
 import { directedCycleCosts } from "./directedCycleCosts.ts";
@@ -218,6 +219,7 @@ export const publishedTopics = [
   ...transitiveReduction,
   ...increasingCounts,
   ...interviewWallPass, ...interviewCircularSelection,
+  ...interviewJumpLayers,
   ...interviewMedianPartition,
   ...bitsetSubsetSum,
   ...directedCycleCosts,
