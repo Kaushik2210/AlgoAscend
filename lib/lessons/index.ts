@@ -140,6 +140,7 @@ import { dominoProfile } from "./dominoProfile.ts";
 import { interviewEdgeBudget } from "./interviewEdgeBudget.ts";
 import { interviewTradeCooldown } from "./interviewTradeCooldown.ts";
 import { transitiveReduction } from "./transitiveReduction.ts";
+import { increasingCounts } from "./increasingCounts.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -202,4 +203,5 @@ export const publishedTopics = [
   ...dominoProfile,
   ...interviewEdgeBudget, ...interviewTradeCooldown,
   ...transitiveReduction,
+  ...increasingCounts,
 ];
