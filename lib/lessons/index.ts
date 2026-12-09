@@ -139,6 +139,7 @@ import { twoSat } from "./twoSat.ts";
 import { dominoProfile } from "./dominoProfile.ts";
 import { interviewEdgeBudget } from "./interviewEdgeBudget.ts";
 import { interviewTradeCooldown } from "./interviewTradeCooldown.ts";
+import { transitiveReduction } from "./transitiveReduction.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -200,4 +201,5 @@ export const publishedTopics = [
   ...twoSat,
   ...dominoProfile,
   ...interviewEdgeBudget, ...interviewTradeCooldown,
+  ...transitiveReduction,
 ];
