@@ -143,6 +143,7 @@ import { transitiveReduction } from "./transitiveReduction.ts";
 import { increasingCounts } from "./increasingCounts.ts";
 import { interviewWallPass } from "./interviewWallPass.ts";
 import { interviewCircularSelection } from "./interviewCircularSelection.ts";
+import { palindromeInsertions } from "./palindromeInsertions.ts";
 import { incrementalBipartite } from "./incrementalBipartite.ts";
 
 export const publishedTopics = [
@@ -208,5 +209,6 @@ export const publishedTopics = [
   ...transitiveReduction,
   ...increasingCounts,
   ...interviewWallPass, ...interviewCircularSelection,
+  ...palindromeInsertions,
   ...incrementalBipartite,
 ];

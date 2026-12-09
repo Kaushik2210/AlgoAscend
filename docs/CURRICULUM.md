@@ -1,6 +1,6 @@
 # Curriculum coverage
 
-The [live roadmap](https://algoascend.vercel.app/learn) has 178 published lessons across all 15 stages. Each lesson links to a practice challenge with tested C, Python and Java implementations. Each row records the published coverage for one stage.
+The [live roadmap](https://algoascend.vercel.app/learn) has 179 published lessons across all 15 stages. Each lesson links to a practice challenge with tested C, Python and Java implementations. Each row records the published coverage for one stage.
 
 | Stage | Published lessons | Coverage status |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ The [live roadmap](https://algoascend.vercel.app/learn) has 178 published lesson
 | 06 · Graph algorithms | Edge lists, adjacency lists and matrices, breadth-first search, disjoint set union, Dijkstra’s shortest paths, DFS and connected components, topological sorting and directed cycles, undirected cycle detection, bipartite graphs, Bellman–Ford, Floyd–Warshall, 0–1 BFS, Kruskal and Prim, strongly connected components, bridges and articulation points, Eulerian trails, maximum flow and minimum cuts, bipartite matching, counting unweighted shortest paths, functional graph tails and cycles, bottleneck path threshold connectivity, difference constraints, 2-SAT implication graphs, transitive reduction, and incremental bipartiteness with parity DSU | Covered |
 | 07 · Recursion and backtracking | Subset backtracking, distinct permutations, N-Queens, maze paths, Sudoku, constraint satisfaction and branch-and-bound subsequence search | Covered |
 | 08 · Greedy algorithms | Interval scheduling, minimum-room interval partitioning, fractional knapsack, job sequencing, Huffman coding, and greedy exchange proofs and counterexamples | Covered |
-| 09 · Dynamic programming | Coin-change DP, weighted interval scheduling, longest common subsequence, grid path DP, 0/1 knapsack with space optimization, edit distance, memoized Fibonacci, longest increasing subsequence, digit, bitmask, tree, probability, graph and interval DP, bounded and unbounded knapsack, divide-and-conquer DP, convex hull trick, Knuth optimization, domino frontier DP, and counting longest increasing subsequences with Fenwick trees | Covered |
+| 09 · Dynamic programming | Coin-change DP, weighted interval scheduling, longest common subsequence, grid path DP, 0/1 knapsack with space optimization, edit distance, memoized Fibonacci, longest increasing subsequence, digit, bitmask, tree, probability, graph and interval DP, bounded and unbounded knapsack, divide-and-conquer DP, convex hull trick, Knuth optimization, domino frontier DP, counting longest increasing subsequences with Fenwick trees, and palindrome insertion DP | Covered |
 | 10 · Competitive programming mathematics | Euclidean algorithm, modular exponentiation, sieve of Eratosthenes, combinations, prime factorization, GCD and LCM, modular inverses, Fermat and Chinese remainder theorem, inclusion-exclusion, pigeonhole principle, exact probability without replacement, matrix exponentiation, Nim and Sprague–Grundy theory, and Möbius inversion for coprime pairs | Covered |
 | 11 · Advanced data structures | Fenwick trees, segment trees for range minima, sparse tables, lazy and persistent segment trees, square-root decomposition, treaps and ordered sets, Mo’s algorithm, heavy-light and centroid decomposition, offline threshold queries | Covered |
 | 12 · Advanced string algorithms | KMP string matching, Z algorithm, rolling hashes and Rabin–Karp, Manacher, Aho–Corasick, suffix arrays, LCP arrays and suffix automata | Covered |
@@ -59,3 +59,4 @@ The [live roadmap](https://algoascend.vercel.app/learn) has 178 published lesson
 - [Aho, Garey and Ullman on transitive reduction](https://epubs.siam.org/doi/abs/10.1137/0201008)
 - [CP-Algorithms on longest increasing subsequences and counting variants](https://cp-algorithms.com/dynamic_programming/longest_increasing_subsequence.html)
 - [CP-Algorithms on parity DSU and online bipartiteness](https://cp-algorithms.com/data_structures/disjoint_set_union.html#support-the-parity-of-the-path-length-checking-bipartiteness-online)
+- [Charles University notes on palindrome interval states](https://ksvi.mff.cuni.cz/~dingle/2023-4/prog_2/notes_9.html)

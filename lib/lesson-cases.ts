@@ -1,5 +1,13 @@
 // Supplementary judge fixtures, imported only by the server and tests.
 export const lessonCases: Record<string, {stdin: string; expected: string}[]> = {
+  "palindrome-insertions-interval-dp-practice": [
+    {stdin: "a\n", expected: "0\n"},
+    {stdin: "aa\n", expected: "0\n"},
+    {stdin: "ab\n", expected: "1\n"},
+    {stdin: "racecar\n", expected: "0\n"},
+    {stdin: "abcde\n", expected: "4\n"},
+    {stdin: "aebcbda\n", expected: "2\n"},
+  ],
   "incremental-bipartiteness-with-parity-dsu-practice": [
     {stdin: "1 0\n", expected: "0\n"},
     {stdin: "1 1\n1 1\n", expected: "1\n"},
