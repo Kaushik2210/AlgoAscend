@@ -1,5 +1,12 @@
 // Supplementary judge fixtures, imported only by the server and tests.
 export const lessonCases: Record<string, {stdin: string; expected: string}[]> = {
+  "cheapest-directed-cycle-through-each-vertex-practice": [
+    {stdin: "1 0\n", expected: "-1\n"},
+    {stdin: "2 1\n1 2 0\n", expected: "-1 -1\n"},
+    {stdin: "4 4\n1 1 9\n1 2 0\n2 1 0\n3 3 5\n", expected: "0 0 5 -1\n"},
+    {stdin: "2 3\n1 2 1\n1 2 8\n2 1 2\n", expected: "3 3\n"},
+    {stdin: "3 3\n1 2 1000000000\n2 3 1000000000\n3 1 1000000000\n", expected: "3000000000 3000000000 3000000000\n"},
+  ],
   "nearest-service-station-multi-source-bfs-practice": [
     {stdin: "1 1\nS\n", expected: "0 0\n"},
     {stdin: "1 1\n#\n", expected: "-1 0\n"},
