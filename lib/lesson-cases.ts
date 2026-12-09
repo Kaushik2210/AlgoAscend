@@ -1,5 +1,13 @@
 // Supplementary judge fixtures, imported only by the server and tests.
 export const lessonCases: Record<string, {stdin: string; expected: string}[]> = {
+  "median-of-two-sorted-streams-practice": [
+    {stdin: "0 2\n-5 -2\n", expected: "-7\n"},
+    {stdin: "3 0\n1 4 9\n", expected: "8\n"},
+    {stdin: "1 1\n2000000000\n2000000000\n", expected: "4000000000\n"},
+    {stdin: "1 4\n50\n1 2 3 4\n", expected: "6\n"},
+    {stdin: "4 1\n10 11 12 13\n-4\n", expected: "22\n"},
+    {stdin: "2 4\n2 2\n2 2 2 2\n", expected: "4\n"},
+  ],
   "bit-parallel-subset-sum-practice": [
     {stdin: "0 0\n", expected: "YES\n"},
     {stdin: "3 4\n3 3 0\n", expected: "NO\n"},
