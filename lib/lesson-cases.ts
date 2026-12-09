@@ -1,5 +1,13 @@
 // Supplementary judge fixtures, imported only by the server and tests.
 export const lessonCases: Record<string, {stdin: string; expected: string}[]> = {
+  "interleaving-two-event-streams-practice": [
+    {stdin: "a\nb\nab\n", expected: "YES\n"},
+    {stdin: "a\nb\nba\n", expected: "YES\n"},
+    {stdin: "ab\ncd\nadbc\n", expected: "NO\n"},
+    {stdin: "ab\ncd\nabc\n", expected: "NO\n"},
+    {stdin: "aaa\naaa\naaaaaa\n", expected: "YES\n"},
+    {stdin: "ab\nac\nabca\n", expected: "NO\n"},
+  ],
   "counting-topological-orders-with-subsets-practice": [
     {stdin: "16 0\n", expected: "20922789888000\n"},
     {stdin: "4 3\n4 2\n2 3\n3 1\n", expected: "1\n"},

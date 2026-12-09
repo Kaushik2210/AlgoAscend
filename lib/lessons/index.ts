@@ -143,6 +143,7 @@ import { transitiveReduction } from "./transitiveReduction.ts";
 import { increasingCounts } from "./increasingCounts.ts";
 import { interviewWallPass } from "./interviewWallPass.ts";
 import { interviewCircularSelection } from "./interviewCircularSelection.ts";
+import { interviewInterleaving } from "./interviewInterleaving.ts";
 import { topologicalOrderCounts } from "./topologicalOrderCounts.ts";
 import { minPlusWalks } from "./minPlusWalks.ts";
 import { interviewProductRun } from "./interviewProductRun.ts";
@@ -213,6 +214,7 @@ export const publishedTopics = [
   ...transitiveReduction,
   ...increasingCounts,
   ...interviewWallPass, ...interviewCircularSelection,
+  ...interviewInterleaving,
   ...topologicalOrderCounts,
   ...minPlusWalks,
   ...interviewProductRun,
