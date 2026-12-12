@@ -162,7 +162,10 @@ import { weightedTreeMatching } from "./weightedTreeMatching.ts";
 
 import { interviewRowSortedRank } from "./interviewRowSortedRank.ts";
 
+import { interviewSharedIdentifiers } from "./interviewSharedIdentifiers.ts";
+
 export const publishedTopics = [
+  ...interviewSharedIdentifiers,
   ...interviewRowSortedRank,
   ...weightedTreeMatching,
   ...sourceComponents,

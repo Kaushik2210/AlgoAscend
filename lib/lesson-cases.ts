@@ -1,5 +1,12 @@
 // Supplementary judge fixtures, imported only by the server and tests.
 export const lessonCases: Record<string, {stdin: string; expected: string}[]> = {
+  "merge-records-by-shared-identifiers-practice": [
+    {stdin: "1\n0\n", expected: "1 1\n"},
+    {stdin: "3\n0\n0\n0\n", expected: "3 1\n"},
+    {stdin: "2\n3 1 1 1\n2 1 1\n", expected: "1 2\n"},
+    {stdin: "4\n1 1\n1 2\n1 100000\n2 1 2\n", expected: "2 3\n"},
+    {stdin: "5\n1 1\n1 1\n1 2\n1 2\n2 1 2\n", expected: "1 5\n"},
+  ],
   "kth-value-in-row-sorted-grids-practice": [
     {stdin: "1 1 1\n7\n", expected: "7\n"},
     {stdin: "3 1 2\n7\n-9\n3\n", expected: "3\n"},
