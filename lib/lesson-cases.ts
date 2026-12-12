@@ -1,5 +1,11 @@
 // Supplementary judge fixtures, imported only by the server and tests.
 export const lessonCases: Record<string, {stdin: string; expected: string}[]> = {
+  "minimum-seeds-with-scc-condensation-practice": [
+    {stdin: "4 0\n", expected: "4\n"},
+    {stdin: "3 3\n1 2\n2 3\n3 1\n", expected: "1\n"},
+    {stdin: "2 3\n1 1\n1 2\n1 2\n", expected: "1\n"},
+    {stdin: "4 4\n1 2\n2 1\n3 4\n4 3\n", expected: "2\n"},
+  ],
   "minimum-jumps-by-bfs-layers-practice": [
     {stdin: "1\n0\n", expected: "0\n"},
     {stdin: "3\n1 0 2\n", expected: "-1\n"},

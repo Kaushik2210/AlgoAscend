@@ -156,7 +156,10 @@ import { interviewSignedWindow } from "./interviewSignedWindow.ts";
 import { palindromeInsertions } from "./palindromeInsertions.ts";
 import { incrementalBipartite } from "./incrementalBipartite.ts";
 
+import { sourceComponents } from "./sourceComponents.ts";
+
 export const publishedTopics = [
+  ...sourceComponents,
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
   ...graphAndDp, ...numberTheory, ...queues, ...weightedPaths, ...rangeStructures,
   ...decomposition, ...earlyPractice, ...executionBasics, ...analysisBasics, ...correctnessBasics,
