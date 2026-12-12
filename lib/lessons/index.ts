@@ -158,7 +158,10 @@ import { incrementalBipartite } from "./incrementalBipartite.ts";
 
 import { sourceComponents } from "./sourceComponents.ts";
 
+import { weightedTreeMatching } from "./weightedTreeMatching.ts";
+
 export const publishedTopics = [
+  ...weightedTreeMatching,
   ...sourceComponents,
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
   ...graphAndDp, ...numberTheory, ...queues, ...weightedPaths, ...rangeStructures,
