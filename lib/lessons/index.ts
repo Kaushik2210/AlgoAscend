@@ -160,7 +160,10 @@ import { sourceComponents } from "./sourceComponents.ts";
 
 import { weightedTreeMatching } from "./weightedTreeMatching.ts";
 
+import { interviewRowSortedRank } from "./interviewRowSortedRank.ts";
+
 export const publishedTopics = [
+  ...interviewRowSortedRank,
   ...weightedTreeMatching,
   ...sourceComponents,
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,

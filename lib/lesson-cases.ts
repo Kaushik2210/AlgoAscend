@@ -1,5 +1,12 @@
 // Supplementary judge fixtures, imported only by the server and tests.
 export const lessonCases: Record<string, {stdin: string; expected: string}[]> = {
+  "kth-value-in-row-sorted-grids-practice": [
+    {stdin: "1 1 1\n7\n", expected: "7\n"},
+    {stdin: "3 1 2\n7\n-9\n3\n", expected: "3\n"},
+    {stdin: "2 2 1\n-2000000000 2000000000\n-5 0\n", expected: "-2000000000\n"},
+    {stdin: "2 2 4\n-2000000000 2000000000\n-5 0\n", expected: "2000000000\n"},
+    {stdin: "3 2 3\n4 4\n4 4\n4 4\n", expected: "4\n"},
+  ],
   "maximum-weight-matching-on-a-tree-practice": [
     {stdin: "1\n", expected: "0\n"},
     {stdin: "3\n1 3\n1 7\n", expected: "7\n"},
