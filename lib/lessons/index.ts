@@ -165,10 +165,6 @@ import { interviewRowSortedRank } from "./interviewRowSortedRank.ts";
 import { interviewSharedIdentifiers } from "./interviewSharedIdentifiers.ts";
 
 export const publishedTopics = [
-  ...interviewSharedIdentifiers,
-  ...interviewRowSortedRank,
-  ...weightedTreeMatching,
-  ...sourceComponents,
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
   ...graphAndDp, ...numberTheory, ...queues, ...weightedPaths, ...rangeStructures,
   ...decomposition, ...earlyPractice, ...executionBasics, ...analysisBasics, ...correctnessBasics,
@@ -243,4 +239,8 @@ export const publishedTopics = [
   ...interviewSignedWindow,
   ...palindromeInsertions,
   ...incrementalBipartite,
+  ...sourceComponents,
+  ...weightedTreeMatching,
+  ...interviewRowSortedRank,
+  ...interviewSharedIdentifiers,
 ];
