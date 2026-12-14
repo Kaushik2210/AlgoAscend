@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, Braces, ChevronDown, CircleDot, Pause, Play, RotateCcw } from "lucide-react";
+import { ArrowLeft, ArrowRight, Braces, Check, ChevronDown, CircleDot, Pause, Play, RotateCcw } from "lucide-react";
 import { accumulationTrace, binaryTrace, bubbleTrace, parseValues, traces } from "@/lib/trace";
 import { useLabPlayback } from "./lab-playback";
 import { SearchBattle } from "./search-battle";
@@ -112,13 +112,19 @@ export function TracePanel({ initial = "binary", battle = false }: { initial?: A
             onClick={() => loadExample(algorithm,example.values,example.target)}>{example.label}</button>)}
         </div>
         <div className="plot">
-          <div className="plot-key"><span><i/> {contrastingWindow}</span><span><i/> {activeLabel}</span></div>
+          <div className="plot-key">
+            <span><i/> {contrastingWindow}</span>
+            <span><i/> {activeLabel}</span>
+            {frame.savedIndex !== undefined && <span className="success"><Check size={14} aria-hidden="true"/>Saved index {frame.savedIndex}</span>}
+          </div>
           <div className="bars-viewport" tabIndex={0} role="img" aria-label={`${title} array. ${frame.values.join(", ")}. ${frame.message}`}>
           <div className={`bars ${algorithm === "accumulate" ? "array-tiles" : ""}`} aria-hidden="true" style={{minWidth:`${frame.values.length * (frame.values.some(v => String(v).length > 2) ? 42 : 24)}px`}}>
             {frame.values.map((value, position) => {
               const active = frame.active.includes(position);
               const outside = position < frame.low || position > frame.high;
-              return <div className={`bar-column ${active ? "active" : ""} ${outside && !active ? "outside" : ""}`} key={position}>
+              const saved = frame.savedIndex === position;
+              return <div className={`bar-column ${active ? "active" : ""} ${outside && !active ? "outside" : ""} ${saved ? "saved" : ""}`} key={position}>
+                {saved && <Check size={15}/>}
                 <span className="bar-value">{value}</span>{algorithm !== "accumulate" && <span className="bar" style={{ height: `${Math.round(13 + 82 * Math.abs(value) / max)}%` }}/>}<span className="bar-index">{position}</span>
               </div>;
             })}
@@ -126,7 +132,10 @@ export function TracePanel({ initial = "binary", battle = false }: { initial?: A
           </div>
           <div className="plot-bottom"><span>INDEX</span>{algorithm === "binary" && <span>TARGET <b>{appliedTarget}</b></span>}{algorithm === "accumulate" && <span>RUNNING TOTAL <b>{frame.total}</b></span>}</div>
         </div>
-        <div className="trace-message" aria-live={playing ? "off" : "polite"}><span className="message-pointer" aria-hidden="true">↳</span><span>{frame.message}</span></div>
+        <div className="trace-message" aria-live={playing ? "off" : "polite"} aria-atomic="true">
+          <span className="message-pointer" aria-hidden="true">↳</span><span>{frame.message}</span>
+          {frame.savedIndex !== undefined && !last && <span className="sr-only">Saved index {frame.savedIndex}.</span>}
+        </div>
         <StateChanges frame={frame} previous={frames[index-1]} algorithm={algorithm}/>
         <div className="trace-controls">
           <div className="transport">

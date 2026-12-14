@@ -5,11 +5,13 @@ import { accumulationTrace, binaryTrace, bubbleTrace, linearFind, parseValues } 
 test("binary search narrows the interval and returns the first matching index", () => {
   const frames = binaryTrace([2, 4, 4, 4, 9, 17], 4);
   assert.deepEqual(frames.filter(frame => frame.line === 1).map(frame => frame.active[0]), [2, 0, 1]);
+  assert.deepEqual(frames.map(frame => frame.savedIndex), [undefined, undefined, 2, 2, 2, 2, 1, 1]);
   assert.equal(frames.at(-1)?.result, 1);
 });
 
 test("binary search reports missing targets and requires sorted inputs", () => {
   assert.equal(binaryTrace([2, 5, 8], 3).at(-1)?.result, -1);
+  assert.ok(binaryTrace([2, 5, 8], 3).every(frame => frame.savedIndex === undefined));
   assert.throws(() => binaryTrace([5, 2], 3), /sorted/);
   assert.equal(binaryTrace([], 3).at(-1)?.result, -1);
 });

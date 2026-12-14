@@ -23,7 +23,7 @@ export function SearchChallenge() {
   const comparing = frame.line === 1;
   const mid = frame.active[0];
   const current = values[mid];
-  const saved = frames.slice(0, step).findLast(item => item.line === 1 && values[item.active[0]] === target)?.active[0];
+  const saved = frame.savedIndex;
   const previous = frames[step - 1];
   const decision = comparing && step > 1 ? previous.message : "";
   const prompt = comparing ? `Midpoint ${current}. Which way for ${target}?` : frame.message;

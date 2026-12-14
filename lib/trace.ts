@@ -8,6 +8,7 @@ export interface Frame {
   operations: number;
   line: number;
   message: string;
+  savedIndex?: number;
   result?: number;
   total?: number;
 }
@@ -53,7 +54,7 @@ export function binaryTrace(values: readonly number[], target: number): Frame[] 
   let result = -1;
   const frames: Frame[] = [];
   const add = (line: number, message: string, active: number[] = []) => {
-    frames.push({ values: [...values], active, low, high, operations, line, message });
+    frames.push({ values: [...values], active, low, high, operations, line, message, savedIndex:result < 0 ? undefined : result });
   };
 
   add(0, "Start with the whole sorted array.");

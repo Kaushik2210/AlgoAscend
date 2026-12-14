@@ -106,6 +106,9 @@ nav a:hover,nav a[aria-current],.github-link:hover {color:var(--accent)}
 .bar-column.active {color:var(--accent)}
 .bar-column.active .bar {background:var(--primary);border-color:var(--accent)}
 .bar-column.outside .bar {opacity:.32}
+.bar-column.saved {color:var(--green)}
+.bar-column.saved .bar {opacity:1;background:var(--green);border-color:var(--green)}
+.bar-column.saved svg {flex:none}
 .plot-bottom {font-size:9px;padding-top:3px}
 .plot-bottom b {color:var(--cyan);font-size:12px;margin-left:4px}
 .trace-message {display:flex;gap:8px;align-items:baseline;min-height:46px;padding-block:10px 8px;color:var(--text);font-family:inherit;font-size:16px;line-height:1.5}

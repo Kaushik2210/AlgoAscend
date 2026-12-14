@@ -14,9 +14,12 @@ test("lab experiments load real inputs and explain each change without leaving t
   await next.click();
   await expect(page.getByLabel("State changes")).toContainText("high");
   await expect(page.getByLabel("State changes")).toContainText("4 → 1");
+  await expect(page.getByText("Saved index 2", {exact:true})).toBeVisible();
   await timeline.press("End");
+  await expect(page.getByText("Saved index 1", {exact:true})).toBeVisible();
   await expect(page.getByText("First match found at index 1.")).toBeVisible();
   await presets.getByRole("button",{name:"Missing target"}).click();
+  await expect(page.getByText(/Saved index/)).toHaveCount(0);
   await expect(timeline).toHaveValue("0");
   await timeline.press("End");
   await expect(page.getByText("The target is absent. Return −1.")).toBeVisible();
