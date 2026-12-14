@@ -1,0 +1,71 @@
+.layout {
+  display:grid;
+  grid-template-columns:minmax(0,1.85fr) minmax(310px,1fr);
+  grid-template-rows:auto 1fr;
+  grid-template-areas:"catalog next" "catalog tools";
+  gap:18px 24px;
+  align-items:start;
+  margin-top:26px;
+}
+.recommendation {grid-area:next;background:linear-gradient(140deg,var(--hero-glow),var(--surface) 68%);border-radius:16px}
+.recommendation h2 {margin-top:16px}
+.recommendation a:first-of-type {margin-block:18px;width:100%}
+.recommendation progress {display:block;accent-color:var(--primary);height:11px;width:100%;margin:14px 0 6px}
+.recommendation progress+p,.preferences,.tools p {font-size:14px}
+.recommendation .jump {display:none}
+.tools {grid-area:tools;scroll-margin-top:16px}
+.tools p {margin-bottom:10px}
+.tools section:first-child a {display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;min-height:48px;padding-block:6px;border-top:1px solid var(--line);font-size:15px;font-weight:550}
+.tools a:hover,.tools a svg:first-child,.active {color:var(--accent)}
+.tools a svg:last-child {color:var(--soft)}
+.catalog {grid-area:catalog;min-width:0;container-type:inline-size}
+.title,.filters,.results {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.title h2 {font-size:26px}
+.title>span,.results p,.meta,.count {color:var(--muted);font-size:14px}
+.filters {margin-top:16px}
+.filters label {position:relative;flex:1;min-width:0}
+.filters label svg {position:absolute;left:14px;align-self:center;pointer-events:none}
+.filters input[type="search"],.filters select {width:100%;background:var(--surface);border-radius:10px;min-height:48px}
+.filters input[type="search"] {padding-left:42px}
+.filters input::placeholder {color:var(--soft)}
+.filters select {width:auto}
+.results {min-height:48px}
+.results button {min-height:44px;border:none;background:transparent;padding:0;color:var(--accent);font-size:14px;font-weight:600}
+.results button:hover {text-decoration:underline}
+.empty {padding:24px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+.stage {border:1px solid var(--line);border-radius:14px;background:var(--surface);margin-bottom:10px;padding:0}
+.stage summary {list-style:none;display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:14px;padding:12px 18px;min-height:62px;line-height:1.3;border-radius:14px;font-size:17px;letter-spacing:-.02em}
+.stage summary::-webkit-details-marker {display:none}
+.stage summary:hover,.stage summary:hover svg {color:var(--accent)}
+.stage[open] summary {border-radius:14px 14px 0 0;background:color-mix(in srgb,var(--raised) 64%,var(--surface))}
+.stage[open] summary svg {transform:rotate(180deg)}
+.number {display:grid;place-items:center;font:600 13px var(--font-geist-mono);width:34px;height:34px;color:var(--accent);background:var(--raised);border-radius:9px}
+.stage[open] .number {color:white;background:var(--primary)}
+.count {font-family:var(--font-geist-mono);font-weight:500;font-size:13px}
+.stage ul {padding:0 12px;margin:0;list-style:none}
+.stage li {display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:4px}
+.stage li+li {border-top:1px solid var(--line)}
+.stage li a {border-radius:9px}
+.stage li a:hover {background:var(--raised);color:var(--accent)}
+.stage li a:first-child {display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;min-height:56px;padding:8px 10px;font-size:15px;font-weight:500;overflow-wrap:anywhere}
+.pending {color:var(--soft)}
+.meta {display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px;font-weight:450}
+.practice {display:grid;place-items:center;min-height:44px;color:var(--accent)}
+@media(max-width:850px) {
+  .layout {grid-template-columns:minmax(0,1fr);grid-template-areas:"next" "catalog" "tools";gap:26px}
+  .recommendation .jump {display:inline-flex;font-size:14px;margin-bottom:-10px}
+}
+@container(max-width:560px) {
+  .stage li a:first-child {grid-template-columns:auto 1fr;gap:2px 10px}
+  .meta {grid-column:2}
+  .stage summary {font-size:16px;padding:10px;gap:8px}
+  .count {font-size:12px}
+  .stage ul {padding-inline:6px}
+}
+@container(max-width:460px) {
+  .filters {display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .title h2 {font-size:22px}
+  .number {width:28px;height:28px}
+  .results {gap:4px}
+  .results button {flex:none}
+}
