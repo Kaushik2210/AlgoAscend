@@ -1,0 +1,35 @@
+import { expect, test } from "@playwright/test";
+
+test("lab experiments load real inputs and explain each change without leaving the trace", async ({page}) => {
+  await page.setViewportSize({width:375,height:850});
+  await page.goto("/lab");
+  const presets = page.getByRole("group",{name:"Try an example"});
+  const input = page.getByLabel("Array values");
+  const timeline = page.getByRole("slider",{name:"Timeline"});
+  const next = page.getByRole("button",{name:"Next step"});
+  const algorithm = page.getByRole("combobox",{name:"Algorithm",exact:true});
+  await presets.getByRole("button",{name:"Duplicates"}).click();
+  await expect(input).toHaveValue("2, 7, 7, 7, 9");
+  await next.click();
+  await next.click();
+  await expect(page.getByLabel("State changes")).toContainText("high");
+  await expect(page.getByLabel("State changes")).toContainText("4 → 1");
+  await timeline.press("End");
+  await expect(page.getByText("First match found at index 1.")).toBeVisible();
+  await presets.getByRole("button",{name:"Missing target"}).click();
+  await expect(timeline).toHaveValue("0");
+  await timeline.press("End");
+  await expect(page.getByText("The target is absent. Return −1.")).toBeVisible();
+  await algorithm.selectOption("bubble");
+  await presets.getByRole("button",{name:"Reverse order"}).click();
+  await next.click();
+  await next.click();
+  await expect(page.getByLabel("State changes")).toContainText("a[0]");
+  await algorithm.selectOption("accumulate");
+  await presets.getByRole("button",{name:"Cancel to zero"}).click();
+  await timeline.press("End");
+  await expect(page.getByText("Every value has been counted. The final total is 0.")).toBeVisible();
+  await input.fill("-999, -888, -777, -666, -555, -444, -333, -222, -111, -100, 500, 999");
+  await page.getByRole("button",{name:"Apply input"}).click();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+});
