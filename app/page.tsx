@@ -31,7 +31,13 @@ export default function Home() {
       <section className="shell loop-section" id="learning-loop">
         <div className="section-head"><h2>Take binary search further.</h2><Link className="text-link" href="/learn">Browse all lessons <ArrowRight size={17} aria-hidden="true"/></Link></div>
         <div className="feature-grid">
-          {features.map(({title, description, icon: Icon, href, label, color}) => <Link href={href} className="feature" key={title} aria-label={label}><div className={`feature-icon ${color}`}><Icon size={24} aria-hidden="true"/></div><h3>{title}</h3><p>{description}</p><span>{label} <ArrowUpRight size={16} aria-hidden="true"/></span></Link>)}
+          {features.map(({title, description, icon: Icon, href, label, color}) =>
+            <Link href={href} className="feature" key={title}>
+              <div className={`feature-icon ${color}`}><Icon size={24} aria-hidden="true"/></div>
+              <h3>{title}</h3>
+              <p>{description}</p>
+              <span>{label} <ArrowUpRight size={16} aria-hidden="true"/></span>
+            </Link>)}
         </div>
       </section>
       <section className="paths-band"><div className="shell paths-grid">

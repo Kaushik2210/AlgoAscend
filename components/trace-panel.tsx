@@ -95,7 +95,7 @@ export function TracePanel({ initial = "binary", battle = false }: { initial?: A
   return (
     <div className="trace-panel">
       <div className="trace-top">
-        <div className="trace-tab"><Braces size={18} aria-hidden="true"/> <span>Algorithm Explorer</span></div>
+        <h2 className="trace-tab"><Braces size={18} aria-hidden="true"/> Algorithm Explorer</h2>
         <span className="live-label"><CircleDot size={12} aria-hidden="true"/> LIVE TRACE</span>
       </div>
       <div className="trace-content">

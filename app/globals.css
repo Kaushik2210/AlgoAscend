@@ -79,7 +79,7 @@ nav a:hover,nav a[aria-current],.github-link:hover {color:var(--accent)}
 .trace-panel {position:relative;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 20px 48px var(--shadow);overflow:hidden;min-width:0;container-type:inline-size}
 .trace-top {display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:12px 18px;min-height:51px;background:var(--band)}
 .trace-tab,.live-label {display:flex;align-items:center;gap:8px}
-.trace-tab {font-size:14px;font-weight:650}
+.trace-top h2.trace-tab {font-size:14px;font-weight:650;letter-spacing:normal;line-height:1.5;margin:0}
 .trace-tab svg,.live-label {color:var(--cyan)}
 .live-label {font-size:10px;letter-spacing:.1em;white-space:nowrap}
 .trace-content {padding:20px}
