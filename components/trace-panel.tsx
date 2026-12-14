@@ -12,10 +12,10 @@ function makeFrames(algorithm: Algorithm): Frame[] {
   return bubbleTrace(traces.bubble.values);
 }
 
-export function TracePanel({ preview = false, initial = "binary", battle = false }: { preview?: boolean; initial?: Algorithm; battle?: boolean }) {
+export function TracePanel({ initial = "binary", battle = false }: { initial?: Algorithm; battle?: boolean }) {
   const [algorithm, setAlgorithm] = useState<Algorithm>(initial);
   const [frames, setFrames] = useState(() => makeFrames(initial));
-  const [index, setIndex] = useState(preview ? 1 : 0);
+  const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [input, setInput] = useState(traces[initial].values.join(", "));
@@ -43,7 +43,7 @@ export function TracePanel({ preview = false, initial = "binary", battle = false
   function selectAlgorithm(next: Algorithm) {
     setAlgorithm(next);
     setFrames(makeFrames(next));
-    setIndex(preview ? 1 : 0);
+    setIndex(0);
     setPlaying(false);
     setInput(traces[next].values.join(", "));
     setTarget(String(traces.binary.target));
@@ -68,20 +68,16 @@ export function TracePanel({ preview = false, initial = "binary", battle = false
   }
 
   return (
-    <div className={`trace-panel ${preview ? "trace-preview" : ""}`}>
+    <div className="trace-panel">
       <div className="trace-top">
         <div className="trace-tab"><Braces size={18} aria-hidden="true"/> <span>Algorithm Explorer</span></div>
         <span className="live-label"><CircleDot size={12} aria-hidden="true"/> LIVE TRACE</span>
       </div>
       <div className="trace-content">
-        {preview ? (
-          <div className="trace-heading"><div><strong>{title}</strong><span className="trace-subtitle">Find a target in a sorted array</span></div><span className="complexity">{traces[algorithm].complexity}</span></div>
-        ) : (
           <div className="trace-heading">
             <label className="select-wrap"><span className="sr-only">Algorithm</span><select value={algorithm} onChange={event => selectAlgorithm(event.target.value as Algorithm)}><option value="binary">Binary Search</option><option value="bubble">Bubble Sort</option><option value="accumulate">Running Total</option></select><ChevronDown size={15} aria-hidden="true"/></label>
             <span className="complexity">{traces[algorithm].complexity}</span>
           </div>
-        )}
         <div className="plot" role="img" aria-label={`${title} array. ${frame.values.join(", ")}. ${frame.message}`}>
           <div className="plot-key"><span><i/> {contrastingWindow}</span><span><i/> {activeLabel}</span></div>
           <div className={`bars ${algorithm === "accumulate" ? "array-tiles" : ""}`} aria-hidden="true">
@@ -105,7 +101,6 @@ export function TracePanel({ preview = false, initial = "binary", battle = false
           </div>
           <span className="step-counter">STEP {String(index + 1).padStart(2, "0")} / {String(frames.length).padStart(2, "0")}</span>
         </div>
-        {!preview && <>
           <label className="scrubber">Timeline <input type="range" min="0" max={frames.length - 1} value={index} aria-valuetext={`Step ${index + 1} of ${frames.length}`} onChange={event => { setPlaying(false); setIndex(Number(event.target.value)); }}/></label>
           <form className="trace-form" onSubmit={applyInput}>
             <label>Array values<input value={input} onChange={event => setInput(event.target.value)} aria-describedby={error ? "trace-error" : undefined}/></label>
@@ -119,7 +114,6 @@ export function TracePanel({ preview = false, initial = "binary", battle = false
             <label>Speed<select value={speed} onChange={event => setSpeed(Number(event.target.value))}><option value={0.5}>0.5×</option><option value={1}>1×</option><option value={2}>2×</option></select></label></div>
           </div>
           {battle && algorithm === "binary" && <SearchBattle values={final.values} target={appliedTarget} binaryCount={final.operations} match={final.result ?? -1}/> }
-        </>}
       </div>
     </div>
   );

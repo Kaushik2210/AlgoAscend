@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 
-export function useLabPlayback(length: number) {
-  const [step, setStep] = useState(0);
+export function useLabPlayback(length: number, {start = 0, interval = 800} = {}) {
+  const [step, setStep] = useState(start);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
   const last = step >= length - 1;
@@ -13,9 +13,9 @@ export function useLabPlayback(length: number) {
     const timer = window.setTimeout(() => {
       setStep(step + 1);
       if (step + 1 >= length - 1) setPlaying(false);
-    }, 800 / speed);
+    }, interval / speed);
     return () => window.clearTimeout(timer);
-  }, [playing, step, last, speed, length]);
+  }, [playing, step, last, speed, length, interval]);
 
   function seek(index: number) {
     setPlaying(false);
