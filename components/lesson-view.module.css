@@ -1,0 +1,65 @@
+.guide {
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  align-items:stretch;
+  gap:4px;
+  margin:22px 0;
+  padding:5px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  border-radius:14px;
+}
+.guide a {justify-content:center;gap:9px;font-weight:600;color:var(--text);border-radius:9px;padding:4px}
+.guide span {color:var(--accent);font:600 13px var(--font-geist-mono)}
+.guide a:hover,.guide a:focus-visible,.guide a[aria-current] {background:var(--raised);color:var(--accent)}
+.steps {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.steps>section,.trace {min-width:0;scroll-margin-top:18px;overflow-wrap:anywhere;border-radius:16px}
+.steps>:target {box-shadow:0 0 0 2px var(--accent)}
+.steps h2 {display:flex;align-items:center;gap:10px;font-size:23px;margin-bottom:18px;letter-spacing:-.035em}
+.steps h2 svg {color:var(--accent);flex:none}
+.steps p {line-height:1.65}
+.steps details {border-top:1px solid var(--line);padding:0;border-bottom:none}
+.steps summary {color:var(--accent);font-size:15px;min-height:48px}
+.idea .before {display:block;font-size:14px;line-height:1.55}
+.idea .analogy {margin:16px 0;padding:14px 16px;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:var(--raised);color:var(--text)}
+.steps .prediction {border-top:3px solid var(--primary)}
+.prediction fieldset {min-inline-size:0}
+.prediction legend {font-size:17px;padding:0;line-height:1.55}
+.prediction label {padding:9px 12px;min-height:48px;font-size:15px}
+.prediction label:hover {border-color:var(--accent)}
+.prediction label:has(input:checked) {color:var(--text)}
+.prediction input {width:17px;height:17px;flex:none;margin:0}
+.prediction label[data-result="correct"] {border-color:var(--green);background:color-mix(in srgb,var(--green) 8%,var(--surface))}
+.prediction label[data-result="retry"] {border-color:var(--amber);background:color-mix(in srgb,var(--amber) 8%,var(--surface))}
+.response {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.response a,.trace>a {font-size:15px}
+.feedback:not(:empty) {margin-top:16px;padding:14px;border-radius:10px;background:var(--band)}
+.feedback p {font-size:15px}
+.feedback strong {display:flex;align-items:center;gap:8px;color:var(--amber);margin-bottom:5px}
+.feedback[data-result="correct"] strong {color:var(--green)}
+.implementation pre {max-height:420px;padding:16px;font-size:14px}
+.implementation select {min-width:116px}
+.implementation label {margin:4px 0 12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.implementation dl {margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:15px}
+.implementation dt {font-weight:650;color:var(--text)}
+.implementation dd {margin:0;color:var(--muted)}
+.practice {background:linear-gradient(150deg,var(--surface),var(--hero-glow))}
+.practice p {display:flex;align-items:center;gap:8px}
+.practice p svg {flex:none}
+.practice>div {display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+.practice>div:last-child {border-top:1px solid var(--line);padding-top:8px;font-size:14px}
+@media(max-width:880px) {
+  .steps {grid-template-columns:minmax(0,1fr);gap:14px}
+  .guide {grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0}
+  .guide a {gap:5px}
+}
+@media(max-width:460px) {
+  .steps>section,.trace>section {padding:16px}
+  .steps h2 {font-size:21px}
+  .guide span {font-size:11px}
+  .prediction legend {font-size:16px}
+  .practice>div {gap:4px 14px}
+}
+@media(max-width:370px) {
+  .guide span {display:none}
+}

@@ -7,7 +7,6 @@
 .lesson-stack {display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
 .surface strong {color:var(--text)}
 .surface details {margin-top:12px}
-.code-language {max-width:200px;margin-top:15px}
 pre {margin:12px 0;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:12px;font-size:13px;line-height:1.6;overflow:auto;color:var(--text)}
 .quiz fieldset {border:0;padding:0;margin:0 0 12px}
 .quiz legend {font-weight:550;margin-bottom:10px}
@@ -15,12 +14,9 @@ pre {margin:12px 0;background:var(--bg);border:1px solid var(--line);border-radi
 .quiz label:has(input:checked) {border-color:var(--accent);background:var(--raised)}
 .quiz input {accent-color:var(--accent)}
 .success {color:var(--green)}
-.quiz-feedback p {margin-top:12px}
 .sum-form {display:flex;gap:8px;align-items:end;flex-wrap:wrap}
 .sum-form label {flex:1;min-width:100px}
 .sum-result {margin-top:10px}
-.next-action {display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.next-action p {display:inline-flex;gap:5px;align-items:center;flex-basis:100%}
 .challenge-card {display:flex;flex-direction:column}
 .challenge-card .text-link,.challenge-card>a {margin-top:auto}
 .workspace-top,.workspace-bar,.run-actions {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
