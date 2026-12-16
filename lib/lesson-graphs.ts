@@ -35,6 +35,26 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "safe-workflow-states":{
+    labels:["0","1","2","3","4"], points:fork, directed:true, metric:"Pending exits",
+    edges:[["0","1"],["1","2",undefined,"both"],["0","3"],["3","4"]],
+    frames:[
+      step("Only 4 has no outgoing edges. It is safe immediately.",["4"],[],{values:["2","1","1","1","0"]}),
+      step("The sole exit from 3 leads to 4. Put 3 in the queue.",["3"],[3],{values:["2","1","1","0","0"]}),
+      step("Remove 0 → 3 from the pending exits. Vertex 0 still depends on 1.",["0"],[2],{values:["1","1","1","0","0"]}),
+      step("Only 3 and 4 are safe. The upper branch can run forever.",["3","4"],[3],{rejected:[0,1],values:["1","1","1","0","0"]}),
+    ],
+  },
+  "alternating-color-route":{
+    labels:four, points:diamond, directed:true,
+    edges:[["0","1",0],["0","2",0],["2","1",1],["1","3",0]],
+    frames:[
+      step("The edge labels are colors. The first edge may have either color.",["0"],[]),
+      step("Both arrivals use color 0. The direct move from 1 to 3 repeats that color.",["1","2"],[0,1],{rejected:[3]}),
+      step("Via 2 we enter 1 on color 1. This is a new state at the same vertex.",["1"],[1,2]),
+      step("Colors 0, 1, 0 alternate. The shortest valid walk takes three edges.",["3"],[1,2,3]),
+    ],
+  },
   "graph-representations":{
     labels:three, points:triangle, edges:[["0","2"],["0","1"]],
     frames:[

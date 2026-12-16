@@ -4,7 +4,7 @@ import { lessons } from "../lib/curriculum.ts";
 import { lessonGraphs } from "../lib/lesson-graphs.ts";
 
 test("each graph step has consistent labels, targets and visible edges", () => {
-  for (const lesson of lessons.filter(item => item.stage === 6)) {
+  for (const lesson of lessons.filter(item => item.stage === 6 || lessonGraphs[item.id])) {
     const graph = lessonGraphs[lesson.id];
     assert.ok(graph,lesson.id);
     assert.equal(graph.frames.length,lesson.workedTrace?.length,lesson.id);
