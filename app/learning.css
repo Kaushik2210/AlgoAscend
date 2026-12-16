@@ -127,6 +127,17 @@ pre {margin:12px 0;background:var(--bg);border:1px solid var(--line);border-radi
 .rehearsal-clock {font-family:var(--font-geist-mono),monospace;font-size:clamp(2.25rem,8vw,4rem);font-variant-numeric:tabular-nums;line-height:1.2;margin:16px 0}
 .rehearsal-actions {display:flex;flex-wrap:wrap;gap:8px}
 .rehearsal-session [role="status"]:not(:empty) {margin-top:12px}
+.mock-clock {display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;padding:12px 16px;background:var(--band);border:1px solid var(--line);border-radius:12px;container-type:inline-size}
+.mock-clock strong {display:flex;align-items:center;gap:8px;color:var(--text);font-size:15px}
+.mock-clock strong svg {color:var(--accent)}
+.mock-clock .rehearsal-clock {color:var(--text);font-size:1.375rem;margin:0 auto 0 0}
+.mock-clock [role="status"]:not(:empty) {flex-basis:100%;font-weight:600}
+.mock-clock [role="status"]:empty {position:absolute}
+@container (max-width:470px) {
+  .mock-clock .rehearsal-actions {flex-basis:100%}
+  .mock-clock .rehearsal-actions .button {flex:1;padding-inline:8px;font-size:14px}
+  .mock-clock .rehearsal-clock {margin:0 0 0 auto}
+}
 .rehearsal-steps {padding-inline-start:22px;margin-block:12px}
 .rehearsal-steps li+li {margin-top:8px}
 .rehearsal-links {list-style:none;padding:0;margin:8px 0 0}

@@ -6,6 +6,7 @@ import { useState, useSyncExternalStore } from "react";
 import { ArrowLeft, CodeXml, Maximize2, Minimize2, Play, Send, Sparkles } from "lucide-react";
 import { languageNames } from "@/lib/curriculum";
 import type { Language } from "@/lib/curriculum";
+import { WorkspaceClock } from "./interview-clock";
 import { ChallengeEditorial } from "./challenge-editorial";
 import { MentorPanel } from "./mentor-panel";
 import { starter } from "@/lib/problems";
@@ -47,7 +48,7 @@ function subscribe(listener: () => void) {
   };
 }
 
-export function Workspace({problem, judgeAvailable, mentorAvailable, contestRoundId, sharedContestId, memoryMode = false}: {problem: Problem; judgeAvailable: boolean; mentorAvailable: boolean; contestRoundId?: string; sharedContestId?: string; memoryMode?: boolean}) {
+export function Workspace({problem, judgeAvailable, mentorAvailable, contestRoundId, sharedContestId, memoryMode = false, timedMock = false}: {problem: Problem; timedMock?: boolean; judgeAvailable: boolean; mentorAvailable: boolean; contestRoundId?: string; sharedContestId?: string; memoryMode?: boolean}) {
   const guest = useGuest();
   const contestMode = Boolean(contestRoundId || sharedContestId);
   const [language, setLanguage] = useState<Language | null>(null);
@@ -143,6 +144,7 @@ export function Workspace({problem, judgeAvailable, mentorAvailable, contestRoun
         <ChallengeEditorial problem={problem} onReveal={() => recordHelp()}/><MentorPanel available={mentorAvailable} problem={problem} language={current} verdict={result?.verdict} onHelp={recordHelp}/></>}<section className="surface"><h2>Submission history</h2><Link className="text-link" href="/review">Open mistake notebook</Link>{history ? <ul>{history.split("\n").map((entry,index) => <li key={index}>{entry}</li>)}</ul> : <p>Your submissions will appear here.</p>}</section>
       </div>}
       <div className="lesson-stack">
+        {timedMock && !contestMode && !memoryMode && <WorkspaceClock/>}
         <section className="surface workspace-editor"><div className="workspace-bar"><h2><CodeXml size={20}/> Source code</h2><label><span className="sr-only">Workspace language</span><select value={current} onChange={event => {setLanguage(event.target.value as Language);setResult(null);setError("");}} disabled={checking}>{Object.entries(languageNames).map(([id,name]) => <option key={id} value={id}>{name}</option>)}</select></label><details className="reset-control"><summary>Reset code</summary><button className="button secondary" type="button" onClick={event => {
           const reset = event.currentTarget.closest("details");
           edit(starterCode);
