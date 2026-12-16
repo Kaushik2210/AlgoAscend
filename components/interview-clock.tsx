@@ -62,7 +62,40 @@ function remaining({seconds,deadline}: Round) {
   return Math.min(seconds,Math.max(0, Math.ceil((deadline - Date.now()) / 1000)));
 }
 
-export function InterviewClock({round,update}: ReturnType<typeof useInterviewRound>) {
+const plans = {
+  coding: [
+    [4,"Clarify the task and work an example."],
+    [6,"Explain a baseline and choose an approach."],
+    [12,"Implement and explain your key decisions."],
+    [8,"Run edge cases and state the complexity."],
+  ],
+  technical: [
+    [5,"Clarify constraints and confirm an example."],
+    [10,"Explain a baseline and compare alternatives."],
+    [20,"Implement and explain the invariant."],
+    [10,"Test edge cases, defend the complexity and discuss larger inputs."],
+  ],
+} as const;
+
+function TimePlan({format,seconds,started}: {format: keyof typeof plans; seconds:number; started:boolean}) {
+  const elapsed = formats[format] - seconds;
+  const plan = plans[format];
+  return <div className="time-plan">
+    <h3>Suggested pace</h3>
+    <progress aria-label="Round elapsed" max={formats[format]} value={elapsed}/>
+    <ol className="rehearsal-steps">
+      {plan.map(([minutes,description],i)=>{
+        const from = plan.slice(0,i).reduce((sum,step)=>sum + step[0]*60,0);
+        const current = started && elapsed >= from && elapsed < from + minutes*60;
+        return <li key={description} aria-current={current ? "step" : undefined}>
+          <strong>{minutes} min</strong><span>{description}</span>
+        </li>;
+      })}
+    </ol>
+  </div>;
+}
+
+export function InterviewClock({round,update,showPlan}: ReturnType<typeof useInterviewRound> & {showPlan?:boolean}) {
   const {format,deadline} = round;
   const listen = useCallback((notify:()=>void)=>{
     if (deadline === null || deadline <= Date.now()) return () => {};
@@ -92,6 +125,7 @@ export function InterviewClock({round,update}: ReturnType<typeof useInterviewRou
       <button className="button secondary" type="button" onClick={()=>update(fresh(format))} disabled={seconds === formats[format] && !running}>Reset timer</button>
     </div>
     <div role="status">{seconds === 0 ? "Time is up. Review your response." : ""}</div>
+    {showPlan && format !== "behavioral" && <TimePlan format={format} seconds={seconds} started={running || seconds < formats[format]}/>}
   </>;
 }
 

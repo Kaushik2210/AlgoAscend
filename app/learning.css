@@ -124,6 +124,37 @@ pre {margin:12px 0;background:var(--bg);border:1px solid var(--line);border-radi
 .editorial ul {margin:8px 0 0;padding-left:22px;color:var(--muted)}
 
 .rehearsal-grid {margin-bottom:16px}
+.rehearsal-grid>.surface {min-width:0;container-type:inline-size}
+@media(min-width:920px) and (min-height:830px){
+  .rehearsal-session {position:sticky;top:16px}
+}
+.time-plan {margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.time-plan h3 {font-size:17px}
+.time-plan progress {width:100%;height:8px;accent-color:var(--primary);display:block;margin:12px 0}
+.time-plan .rehearsal-steps {padding:0;list-style:none;margin-bottom:0;font-size:15px}
+.time-plan li {display:grid;grid-template-columns:58px 1fr;gap:8px;padding:8px;line-height:1.45;color:var(--muted);border-inline-start:3px solid transparent;border-radius:6px}
+.time-plan li[aria-current] {background:var(--band);color:var(--text);border-inline-start-color:var(--accent);font-weight:600}
+.time-plan li[aria-current] strong {color:var(--accent)}
+.mock-filters {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:20px 0 4px}
+.mock-filters label,.mock-filters select,.mock-filters input {width:100%;min-width:0}
+.mock-count {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 8px;color:var(--muted);font-size:14px;min-height:44px}
+.mock-count button {background:none;border:0;padding:0}
+.mock-list li {border-top:1px solid var(--line);position:relative;line-height:1.45}
+.mock-list li>span {font-size:13px;color:var(--muted);position:absolute;left:8px;top:12px;pointer-events:none}
+.mock-list a {display:block;min-height:44px;padding:34px 38px 12px 8px}
+.mock-list a strong {display:block;font-size:16px;font-weight:600}
+.mock-list a strong::first-letter {text-transform:uppercase}
+.mock-list a svg {color:var(--accent);position:absolute;right:8px;top:calc(50% - 9px)}
+.mock-list li:is(:hover,:focus-within) {background:var(--band)}
+.mock-list a:is(:hover,:focus-visible) strong {text-decoration:underline;color:var(--accent)}
+@container (max-width:450px) {
+  .mock-filters {grid-template-columns:minmax(0,1fr)}
+  .rehearsal-session>label select {width:100%}
+}
+@container (max-width:300px) {
+  .time-plan li {grid-template-columns:1fr;gap:2px}
+  .rehearsal-actions .button {flex:1;padding-inline:8px;font-size:14px}
+}
 .rehearsal-clock {font-family:var(--font-geist-mono),monospace;font-size:clamp(2.25rem,8vw,4rem);font-variant-numeric:tabular-nums;line-height:1.2;margin:16px 0}
 .rehearsal-actions {display:flex;flex-wrap:wrap;gap:8px}
 .rehearsal-session [role="status"]:not(:empty) {margin-top:12px}

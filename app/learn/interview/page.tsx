@@ -5,10 +5,29 @@ import { lessons } from "@/lib/curriculum";
 
 export const metadata = { title: "Interview rehearsal" };
 
+const topics: Record<string,string> = {
+  "interview-unique-window":"Arrays and strings",
+  "interview-prefix-map":"Arrays and strings",
+  "interview-cycle-entry":"Linked structures",
+  "interview-grid-bfs":"Graphs",
+  "interview-lru-cache":"Linked structures",
+  "minimum-jumps-by-bfs-layers":"Graphs",
+  "median-of-two-sorted-streams":"Binary search",
+  "nearest-service-station-multi-source-bfs":"Graphs",
+  "interleaving-two-event-streams":"Dynamic programming",
+  "shortest-signed-subarray-threshold":"Arrays and strings",
+  "kth-value-in-row-sorted-grids":"Binary search",
+  "merge-records-by-shared-identifiers":"Graphs",
+  "safe-workflow-states":"Graphs",
+  "alternating-color-route":"Graphs",
+  "minimum-cut-order-cost":"Dynamic programming",
+  "two-courier-grid":"Dynamic programming",
+};
+
 export default function InterviewPage() {
   const mocks = lessons
     .filter(lesson => lesson.stage === 14 && lesson.minutes === 30)
-    .map(({id, title, problem}) => ({id, title, problem}));
+    .map(({id, title, problem}) => ({id, title, problem, topic: topics[id] ?? "Other"}));
   return <div className="shell inner-page">
     <div className="section-marker eyebrow"><Timer size={16} aria-hidden="true"/> INTERVIEW PREP</div>
     <h1>Rehearse your interview.</h1>

@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { ExternalLink } from "lucide-react";
+import { useRef, useState } from "react";
 import { InterviewClock, useInterviewRound, type Format } from "./interview-clock";
 
 const prompts = {
@@ -12,9 +13,17 @@ const prompts = {
 } as const;
 type Prompt = keyof typeof prompts;
 
-export function InterviewRehearsal({mocks}: {mocks: {id: string; title: string; problem: string}[]}) {
+export function InterviewRehearsal({mocks}: {mocks: {id: string; title: string; problem: string; topic:string}[]}) {
   const clock = useInterviewRound();
   const {format} = clock.round;
+  const [topic,setTopic] = useState("");
+  const [query,setQuery] = useState("");
+  const search = useRef<HTMLInputElement>(null);
+  const topics = Array.from(new Set(mocks.map(mock=>mock.topic))).sort();
+  const matches = mocks.filter(mock=>
+    (!topic || mock.topic === topic) &&
+    (mock.title + " " + mock.topic).toLowerCase().includes(query.trim().toLowerCase())
+  );
   const [prompt, setPrompt] = useState<Prompt>("setback");
   const [drafts, setDrafts] = useState<Partial<Record<Prompt, string>>>({});
 
@@ -28,31 +37,40 @@ export function InterviewRehearsal({mocks}: {mocks: {id: string; title: string; 
           <option value="behavioral">Behavioral answer · 2 minutes</option>
         </select>
       </label>
-      <InterviewClock {...clock}/>
+      <InterviewClock {...clock} showPlan/>
     </section>
     {format !== "behavioral" ? <section className="surface" aria-labelledby="coding-rehearsal-title">
       <h2 id="coding-rehearsal-title">{format === "technical" ? "Technical round" : "Coding mock"}</h2>
-      {format === "technical" ? <ol className="rehearsal-steps">
-        <li><strong>5 minutes.</strong> Clarify constraints and confirm expected behavior with an example.</li>
-        <li><strong>10 minutes.</strong> Explain a baseline, compare approaches, and choose one.</li>
-        <li><strong>20 minutes.</strong> Implement and explain the invariant as you go.</li>
-        <li><strong>10 minutes.</strong> Run edge cases, defend your complexity estimate, and explain what changes at a larger scale.</li>
-      </ol> : <ol className="rehearsal-steps">
-        <li><strong>4 minutes.</strong> Clarify the contract and work an example.</li>
-        <li><strong>6 minutes.</strong> Explain a baseline and choose an approach.</li>
-        <li><strong>12 minutes.</strong> Implement while explaining key decisions.</li>
-        <li><strong>8 minutes.</strong> Run edge cases and state complexity.</li>
-      </ol>}
-      <p>Open a challenge in a new tab. The timer stays in sync with the editor on this browser.</p>
-      <ul className="rehearsal-links">{mocks.map(mock => <li key={mock.id}>
-        <Link className="text-link" href={`/practice/${mock.problem}`} target="_blank" rel="noopener noreferrer">{mock.title}</Link>
+      <p>Choose a challenge and code in C, Python or Java. The editor opens in a new tab and shares this timer.</p>
+      <div className="mock-filters">
+        <label>Search challenges<input type="search" ref={search} value={query} onChange={event=>setQuery(event.target.value)}/></label>
+        <label>Challenge topic<select value={topic} onChange={event=>setTopic(event.target.value)}>
+          <option value="">All topics</option>
+          {topics.map(name=><option key={name}>{name}</option>)}
+        </select></label>
+      </div>
+      <div className="mock-count">
+        <span aria-live="polite" aria-atomic="true">{matches.length ? `${matches.length} of ${mocks.length} challenges` : "No challenges match these filters."}</span>
+        {(topic || query) && <button className="text-link" type="button" onClick={()=>{
+          setTopic("");
+          setQuery("");
+          search.current?.focus();
+        }}>Clear filters</button>}
+      </div>
+      {matches.length > 0 && <><ul className="rehearsal-links mock-list" aria-label="Interview challenges">{matches.map(mock => <li key={mock.id}>
+        <span>{mock.topic}</span>
+        <Link href={`/practice/${mock.problem}`} target="_blank" rel="noopener noreferrer">
+          <span className="sr-only">Coding mock: </span>
+          <strong>{mock.title.replace(/^Coding mock: /,"")}</strong>
+          <ExternalLink size={18} aria-hidden="true"/>
+        </Link>
       </li>)}</ul>
       <details>
         <summary>Review the worked solutions</summary>
-        <ul className="rehearsal-links">{mocks.map(mock => <li key={mock.id}>
+        <ul className="rehearsal-links">{matches.map(mock => <li key={mock.id}>
           <Link className="text-link" href={`/learn/${mock.id}`}>{mock.title}</Link>
         </li>)}</ul>
-      </details>
+      </details></>}
     </section> : <section className="surface rehearsal-answer" aria-labelledby="behavioral-rehearsal-title">
       <h2 id="behavioral-rehearsal-title">Behavioral answer</h2>
       <label>Behavioral prompt
