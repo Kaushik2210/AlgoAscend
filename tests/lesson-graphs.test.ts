@@ -3,6 +3,13 @@ import assert from "node:assert/strict";
 import { lessons } from "../lib/curriculum.ts";
 import { lessonGraphs } from "../lib/lesson-graphs.ts";
 
+test("the workflow branches keep the cycle above the path to the terminal",()=>{
+  const {points,labels} = lessonGraphs["safe-workflow-states"];
+  const y = (vertex:string)=>points[labels.indexOf(vertex)][1];
+  assert.ok(Math.max(y("1"),y("2")) < y("0"));
+  assert.ok(Math.min(y("3"),y("4")) > y("0"));
+});
+
 test("each graph step has consistent labels, targets and visible edges", () => {
   for (const lesson of lessons.filter(item => item.stage === 6 || lessonGraphs[item.id])) {
     const graph = lessonGraphs[lesson.id];

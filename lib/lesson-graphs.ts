@@ -36,7 +36,7 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 
 export const lessonGraphs: Record<string, LessonGraph> = {
   "safe-workflow-states":{
-    labels:["0","1","2","3","4"], points:fork, directed:true, metric:"Pending exits",
+    labels:["0","1","2","3","4"], points:[fork[0],fork[1],fork[3],fork[2],fork[4]], directed:true, metric:"Pending exits",
     edges:[["0","1"],["1","2",undefined,"both"],["0","3"],["3","4"]],
     frames:[
       step("Only 4 has no outgoing edges. It is safe immediately.",["4"],[],{values:["2","1","1","1","0"]}),

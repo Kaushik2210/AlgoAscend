@@ -1,6 +1,16 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+test("a pinned workflow state reports its outgoing transitions as the queue drains",async ({page})=>{
+  await page.goto("/learn/safe-workflow-states#trace");
+  const graph = page.getByRole("group",{name:"Interactive graph"});
+  await graph.getByRole("button",{name:"Inspect vertex 0"}).press("Enter");
+  await expect(graph).toContainText("Vertex 0 · Pending exits 2");
+  await page.getByRole("button",{name:"Go to step 4"}).click();
+  await expect(graph).toContainText("Vertex 0 · Pending exits 1");
+  await expect(graph).toContainText("0 → 1 (excluded)");
+});
+
 test("graph steps update distances, inspected edges and playback together", async ({page}) => {
   await page.setViewportSize({width:320,height:850});
   await page.goto("/learn/dijkstra-shortest-path#trace");
