@@ -1,9 +1,14 @@
 .example {container-type:inline-size}
 .example h2 {display:flex;align-items:center;gap:10px}
 .example h2 svg {color:var(--accent);flex:none}
-.timeline {display:flex;align-items:center;margin:14px 0 8px;gap:10px}
-.timeline span {font-size:14px;font-weight:600;color:var(--muted)}
-.timeline button {margin-left:auto;background:transparent;border:0;color:var(--accent);display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;min-height:44px}
+.timeline {display:flex;align-items:center;margin:8px 0;gap:8px;flex-wrap:wrap}
+.timeline span {font-size:14px;font-weight:600;color:var(--muted);margin-right:auto}
+.timeline button {background:transparent;border:0;color:var(--accent);display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600;min-height:44px;min-width:44px;padding-inline:4px;border-radius:6px}
+.timeline button:hover {background:var(--raised)}
+@container(max-width:290px) {
+  .timeline {gap:4px}
+  .timeline button svg {display:none}
+}
 .track {display:flex;gap:6px;align-items:center}
 .track button {
   flex:1;

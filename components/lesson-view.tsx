@@ -6,6 +6,7 @@ import { ArrowDown, ArrowRight, ArrowUp, Bug, CheckCircle2, CodeXml, Lightbulb, 
 import { languageNames } from "@/lib/curriculum";
 import type { Language, lessons } from "@/lib/curriculum";
 import { WorkedTrace } from "./worked-trace";
+import type { LessonGraph } from "@/lib/lesson-graphs";
 import { TracePanel } from "./trace-panel";
 import { recordMistake, recordReview } from "@/lib/revision";
 import { updateGuest, useGuest } from "@/lib/guest";
@@ -16,7 +17,7 @@ const sections = [
   ["implementation","Code"], ["debug","Debug"], ["practice","Practice"],
 ];
 
-export function LessonView({lesson}: {lesson: typeof lessons[number]}) {
+export function LessonView({lesson, graph}: {lesson: typeof lessons[number]; graph?:LessonGraph}) {
   const guest = useGuest();
   const [answer, setAnswer] = useState<number | null>(null);
   const [graded, setGraded] = useState<number | null>(null);
@@ -81,7 +82,7 @@ export function LessonView({lesson}: {lesson: typeof lessons[number]}) {
       </section>
 
       <div className={styles.trace} id="trace" tabIndex={-1} role="group" aria-label="Lesson trace">
-        {lesson.algorithm ? <TracePanel initial={lesson.algorithm}/> : lesson.workedTrace ? <WorkedTrace steps={lesson.workedTrace}/> :
+        {lesson.algorithm ? <TracePanel initial={lesson.algorithm}/> : lesson.workedTrace ? <WorkedTrace steps={lesson.workedTrace} graph={graph}/> :
           <section className="surface">
             <h2><Sigma size={22} aria-hidden="true"/>Trace the sum</h2>
             <form className="sum-form" onSubmit={event => { event.preventDefault(); setOutput(operandA + operandB); }}>

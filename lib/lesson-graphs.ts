@@ -1,0 +1,290 @@
+// Vertices keep the labels used by the worked trace. Edge numbers in a frame
+// index its edge list, so parallel edges can be highlighted independently.
+type Point = [number, number];
+type Edge = [string, string, (number | string)?, "both"?];
+type GraphStep = {
+  note: string;
+  focus: string[];
+  via: number[];
+  values?: string[];
+  count?: number;
+  rejected?: number[];
+  reverse?: boolean;
+};
+
+export type LessonGraph = {
+  points: Point[];
+  labels: string[];
+  directed?: boolean;
+  metric?: string;
+  edges: Edge[];
+  frames: GraphStep[];
+};
+
+const triangle: Point[] = [[53,151],[170,37],[287,151]];
+const diamond: Point[] = [[41,101],[170,35],[170,167],[299,101]];
+const square: Point[] = [[59,41],[281,41],[281,159],[59,159]];
+const line: Point[] = [[38,100],[126,100],[214,100],[302,100]];
+const tail: Point[] = [[40,155],[139,39],[233,155],[300,39]];
+const fork: Point[] = [[38,100],[155,38],[155,162],[285,38],[285,162]];
+const three = ["0","1","2"];
+const four = ["0","1","2","3"];
+
+function step(note:string, focus:string[], via:number[], extra:Partial<Omit<GraphStep,"note"|"focus"|"via">> = {}): GraphStep {
+  return {note,focus,via,...extra};
+}
+
+export const lessonGraphs: Record<string, LessonGraph> = {
+  "graph-representations":{
+    labels:three, points:triangle, edges:[["0","2"],["0","1"]],
+    frames:[
+      step("Two roads share vertex 0.",["0"],[0,1]),
+      step("Follow each road in both directions.",three,[0,1]),
+      step("Row 0 marks columns 1 and 2.",["0"],[0,1]),
+      step("Rows 1 and 2 each mark only column 0.",["1","2"],[0,1]),
+    ],
+  },
+  "breadth-first-search":{
+    labels:["1","2","3","4","5"], points:fork, edges:[["1","2"],["1","3"],["2","4"],["3","5"],["4","5"]],
+    metric:"Distance", frames:[
+      step("Start at vertex 1.",["1"],[],{values:["0","∞","∞","∞","∞"]}),
+      step("Enqueue both neighbors in layer 1.",["2","3"],[0,1],{values:["0","1","1","∞","∞"]}),
+      step("Both final vertices are two hops away.",["4","5"],[2,3],{values:["0","1","1","2","2"]}),
+    ],
+  },
+  "disjoint-set-union":{
+    labels:four, points:[[60,40],[280,40],[60,160],[280,160]], edges:[["0","2"],["1","3"],["2","3"]], metric:"Group",
+    frames:[
+      step("Four separate sets.",four,[],{count:0,values:["A","B","C","D"]}),
+      step("0 and 2 now belong to A.",["0","2"],[0],{count:1,values:["A","B","A","D"]}),
+      step("1 and 3 form a second pair.",["1","3"],[1],{count:2,values:["A","B","A","B"]}),
+      step("The last union connects both pairs.",four,[0,1,2],{values:["A","A","A","A"]}),
+    ],
+  },
+  "dijkstra-shortest-path":{
+    labels:["A","B","C","D"], points:diamond, directed:true, metric:"Distance",
+    edges:[["A","B",6],["A","C",2],["C","B",1],["C","D",8],["B","D",2]],
+    frames:[
+      step("Only the source has a finite distance.",["A"],[],{values:["0","∞","∞","∞"]}),
+      step("A offers 6 to B and 2 to C.",["A"],[0,1],{values:["0","6","2","∞"]}),
+      step("Via C, 2 + 1 beats 6 at B.",["C"],[2,3],{values:["0","3","2","10"]}),
+      step("Via B, 3 + 2 beats 10 at D.",["B"],[4],{values:["0","3","2","5"]}),
+      step("Shortest route A → C → B → D.",["D"],[1,2,4],{values:["0","3","2","5"]}),
+    ],
+  },
+  "dfs-connected-components":{
+    labels:["0","1","2","3","4"], points:[[42,46],[164,46],[103,155],[284,46],[284,155]],
+    edges:[["0","2"],["2","1"],["3","4"]],
+    frames:[
+      step("Begin the scan at 0.",["0"],[]),
+      step("A single traversal marks 0, 2 and 1.",["0","2","1"],[0,1]),
+      step("Both scanned vertices were already visited.",["1","2"],[0,1]),
+      step("3 and 4 belong to a separate component.",["3","4"],[2]),
+    ],
+  },
+  "topological-sorting":{
+    labels:four, points:[[46,42],[46,158],[170,100],[290,100]], directed:true, metric:"Indegree",
+    edges:[["1","2"],["0","2"],["2","3"]],
+    frames:[
+      step("Two tasks have no prerequisites.",["0","1"],[],{values:["0","0","2","1"]}),
+      step("Remove the dependency from 0.",["0"],[1],{values:["–","0","1","1"]}),
+      step("1 frees 2, then 2 frees 3.",["1","2"],[0,2],{values:["–","–","–","0"]}),
+      step("3 completes the ordering.",["3"],[],{values:["–","–","–","–"]}),
+    ],
+  },
+  "bipartite-graphs":{
+    labels:three, points:triangle, edges:[["0","1"],["1","2"],["2","0"]], metric:"Color",
+    frames:[
+      step("Try splitting the triangle into two groups.",[],[],{values:["?","?","?"]}),
+      step("Assign blue (B) to vertex 0.",["0"],[],{values:["B","?","?"]}),
+      step("Both neighbors must be gold (G).",["1","2"],[0,2],{values:["B","G","G"]}),
+      step("The dashed edge joins two gold vertices.",["1","2"],[],{values:["B","G","G"],rejected:[1]}),
+    ],
+  },
+  "bellman-ford":{
+    labels:three, points:triangle, directed:true, metric:"Distance", edges:[["1","2",-4],["0","1",3],["0","2",5]],
+    frames:[
+      step("The first edge starts at an unreachable vertex.",["0"],[],{values:["0","∞","∞"]}),
+      step("Direct edges reach 1 and 2.",["1","2"],[1,2],{values:["0","3","5"]}),
+      step("The negative edge lowers the cost to −1.",["2"],[0],{values:["0","3","−1"]}),
+      step("A further sweep keeps the same shortest path.",["2"],[1,0],{values:["0","3","−1"]}),
+    ],
+  },
+  "floyd-warshall":{
+    labels:three, points:triangle, directed:true, metric:"Cost from 0", edges:[["0","1",4],["1","2",-2],["0","2",7]],
+    frames:[
+      step("Watch row 0 of the distance matrix.",["0","2"],[2],{values:["0","4","7"]}),
+      step("Using 0 as a stop changes nothing.",["0"],[],{values:["0","4","7"]}),
+      step("The route through 1 costs only 4 − 2.",["1"],[0,1],{values:["0","4","2"]}),
+      step("2 has no outgoing edge to extend the path.",["2"],[0,1],{values:["0","4","2"]}),
+    ],
+  },
+  "zero-one-bfs":{
+    labels:three, points:triangle, directed:true, metric:"Distance", edges:[["0","1",1],["0","2",0],["2","1",0]],
+    frames:[
+      step("Start at 0 with no cost.",["0"],[],{values:["0","∞","∞"]}),
+      step("The free edge puts 2 first in the deque.",["2"],[1],{values:["0","1","0"]}),
+      step("Taking the second free edge improves 1.",["1"],[2],{values:["0","0","0"]}),
+      step("Two free hops beat the direct paid edge.",["1"],[1,2],{values:["0","0","0"]}),
+    ],
+  },
+  "kruskal-spanning-tree":{
+    labels:three, points:triangle, edges:[["0","1",3],["1","2",1],["0","2",2]],
+    frames:[
+      step("Compare edge weights before merging.",[],[]),
+      step("The lightest edge costs 1.",["1","2"],[1]),
+      step("The tree now costs 1 + 2.",["0"],[1,2]),
+      step("The dashed edge would close a cycle.",[],[1,2],{rejected:[0]}),
+    ],
+  },
+  "strongly-connected-components":{
+    labels:four, points:line, directed:true, edges:[["0","1",undefined,"both"],["1","2"],["2","3",undefined,"both"]],
+    frames:[
+      step("Only the middle edge is one-way.",["1","2"],[1]),
+      step("DFS exits 3 first and 0 last.",["3","0"],[0,1,2]),
+      step("Reverse the arrows. From 0, stop at 1.",["0","1"],[0],{reverse:true}),
+      step("The second component contains 2 and 3.",["2","3"],[2],{reverse:true}),
+    ],
+  },
+  "bridges-articulation-points":{
+    labels:four, points:tail, edges:[["0","1"],["1","2"],["2","0"],["1","3"]],
+    frames:[
+      step("Only one road enters the tail.",["3"],[3]),
+      step("A cycle offers a second route.",["0","1","2"],[0,1,2]),
+      step("Removing the dashed bridge isolates 3.",["3"],[],{rejected:[3]}),
+      step("Removing vertex 1 also cuts off 3.",["1"],[2],{rejected:[0,1,3]}),
+    ],
+  },
+  "prim-spanning-tree":{
+    labels:three, points:triangle, edges:[["0","1",5],["0","2",4],["1","2",1]], metric:"Key",
+    frames:[
+      step("The starting vertex costs zero to add.",["0"],[],{values:["0","∞","∞"]}),
+      step("The cheaper crossing edge reaches 2.",["0"],[1],{values:["0","5","4"]}),
+      step("2 offers a cheaper edge to 1.",["2"],[1,2],{values:["0","1","4"]}),
+      step("Two edges connect all vertices for 5.",["1"],[1,2],{values:["0","1","4"]}),
+    ],
+  },
+  "eulerian-trails":{
+    labels:four, points:tail, edges:[["0","1"],["1","2"],["2","0"],["1","3"]], metric:"Degree",
+    frames:[
+      step("Count incident roads.",[],[],{values:["2","3","2","1"]}),
+      step("All roads form a single component.",four,[0,1,2,3],{values:["2","3","2","1"]}),
+      step("Odd degrees determine the endpoints.",["1","3"],[],{values:["2","3","2","1"]}),
+      step("Use each road once, from 3 to 1.",["3","1"],[3,0,2,1],{values:["2","3","2","1"]}),
+    ],
+  },
+  "max-flow-min-cut":{
+    labels:["s","a","b","t"], points:diamond, directed:true, edges:[["s","a",3],["s","b",2],["a","t",2],["b","t",4]],
+    frames:[
+      step("Edge labels show capacity. Flow starts at 0.",["s"],[]),
+      step("The upper path carries 2 units.",["a"],[0,2]),
+      step("The lower path adds 2 more units.",["b"],[1,3]),
+      step("The cut crosses two saturated edges of capacity 2.",["s","a"],[1,2]),
+    ],
+  },
+  "bipartite-matching":{
+    labels:["A","B","X","Y"], points:[[55,39],[55,161],[285,39],[285,161]], edges:[["A","X"],["A","Y"],["B","X"]],
+    frames:[
+      step("B has only one possible partner.",["B"],[]),
+      step("A takes X first.",["A","X"],[0]),
+      step("B needs X. Can A move?",["B","X"],[0],{rejected:[2]}),
+      step("Reroute A to Y and give X to B.",["Y","X"],[1,2]),
+    ],
+  },
+  "undirected-cycle-detection":{
+    labels:three, points:triangle, edges:[["0","1"],["1","2"],["0","2"]],
+    frames:[
+      step("The first edge joins separate vertices.",["0","1"],[0],{count:1}),
+      step("All vertices now share a root.",["2"],[0,1],{count:2}),
+      step("The final endpoints were already connected.",["0","2"],[0,1],{rejected:[2]}),
+      step("Edge index 2 is the first cycle closer.",three,[0,1],{rejected:[2]}),
+    ],
+  },
+  "counting-unweighted-shortest-paths":{
+    labels:["0","1","2","3","4"], points:[[33,100],[123,37],[123,163],[215,100],[306,100]], directed:true, metric:"Paths",
+    edges:[["0","1"],["0","2"],["1","3"],["2","3"],["3","4"]],
+    frames:[
+      step("The empty path counts once.",["0"],[],{values:["1","0","0","0","0"]}),
+      step("Each neighbor inherits one path.",["1","2"],[0,1],{values:["1","1","1","0","0"]}),
+      step("Equal distances let us add both counts.",["3"],[2,3],{values:["1","1","1","2","0"]}),
+      step("Both paths continue along the final edge.",["4"],[4],{values:["1","1","1","2","2"]}),
+    ],
+  },
+  "functional-graphs-tails-and-cycles":{
+    labels:["0","1","2","3","4"], points:[[38,40],[126,100],[215,100],[303,100],[38,160]], directed:true,
+    edges:[["0","1"],["1","2"],["2","3",undefined,"both"],["4","1"]], metric:"Distinct visits",
+    frames:[
+      step("0 and 4 have no predecessors.",["0","4"],[],{values:["?","?","?","?","?"]}),
+      step("Peel the tails to expose the cycle.",["1"],[0,3,1],{values:["?","?","?","?","?"]}),
+      step("The two cycle vertices each visit two nodes.",["2","3"],[2],{values:["?","?","2","2","?"]}),
+      step("Each restored predecessor adds one visit.",["0","1","4"],[0,1,3],{values:["4","3","2","2","4"]}),
+    ],
+  },
+  "bottleneck-path-threshold-connectivity":{
+    labels:four, points:diamond, edges:[["0","1",4],["1","3",4],["0","3",7],["0","2",2],["2","3",9]],
+    frames:[
+      step("Find the smallest difficulty that connects 0 to 3.",["0","3"],[]),
+      step("Difficulty 2 only connects 0 and 2.",["0","2"],[3]),
+      step("At 4 the upper path reaches 3.",["0","3"],[0,1,3]),
+    ],
+  },
+  "difference-constraints":{
+    labels:["1","2","3"], points:triangle, directed:true, edges:[["1","2",-2],["2","3",4],["3","1",-3]],
+    frames:[
+      step("Edge weights bound how much x may increase.",["2"],[0],{count:2}),
+      step("The new edge forces x₁ down again.",["1"],[2]),
+      step("The dashed cycle has negative total weight.",["1","2","3"],[],{rejected:[0,1,2]}),
+    ],
+  },
+  "two-sat-implication-graphs":{
+    labels:["A","B","¬A","¬B"], points:square, directed:true, edges:[["¬A","B"],["¬B","A"],["A","B"],["¬B","¬A"],["B","¬B"]],
+    frames:[
+      step("One clause creates two implications.",["¬A","¬B"],[0,1],{count:2}),
+      step("Either value of A forces B.",["B"],[0,2],{count:4}),
+      step("B → ¬B → A → B forces a contradiction.",["B","¬B"],[],{rejected:[4,1,2]}),
+    ],
+  },
+  "dag-transitive-reduction":{
+    labels:["1","2","3","4"], points:square, directed:true, edges:[["1","2"],["2","3"],["3","4"],["1","4"]],
+    frames:[
+      step("Test whether the direct edge is necessary.",["1","4"],[3]),
+      step("1 can already reach 3 via 2.",["2"],[0,1]),
+      step("The longer route reaches 4.",["3"],[0,1,2]),
+      step("Drop the dashed shortcut without losing reachability.",["1","4"],[0,1,2],{rejected:[3]}),
+    ],
+  },
+  "cheapest-directed-cycle-through-each-vertex":{
+    labels:["1","2","3"], points:triangle, directed:true, edges:[["1","2",4],["2","1",6],["2","3",1],["3","1",2]],
+    frames:[
+      step("The direct round trip costs 4 + 6.",["1","2"],[0,1]),
+      step("Return through 3 for just 1 + 2.",["3"],[2,3]),
+      step("The full cycle costs 4 + 1 + 2.",["1","2","3"],[0,2,3]),
+    ],
+  },
+  "exact-length-walks-with-min-plus":{
+    labels:["1","2","3"], points:triangle, directed:true, edges:[["1","2",3],["2","3",4],["1","3",1]],
+    frames:[
+      step("The cheap shortcut uses just one move.",["1","3"],[2]),
+      step("Join two one-edge walks at vertex 2.",["2"],[0,1]),
+      step("Exactly two moves cost 7. The shortcut is ineligible.",["1","3"],[0,1],{rejected:[2]}),
+    ],
+  },
+  "incremental-bipartiteness-with-parity-dsu":{
+    labels:["1","2","3","4"], points:square, edges:[["1","2"],["2","3"],["3","4"],["4","1"],["1","3"]], metric:"Parity",
+    frames:[
+      step("Adjacent vertices need opposite parity.",["1","2"],[0],{count:1,values:["0","1","?","?"]}),
+      step("After two hops the parity is equal.",["1","3"],[1],{count:2,values:["0","1","0","?"]}),
+      step("The chain alternates across four vertices.",["4"],[2],{count:3,values:["0","1","0","1"]}),
+      step("4–1 is valid. The dashed diagonal joins equal parities.",["1","3"],[3],{rejected:[4],values:["0","1","0","1"]}),
+    ],
+  },
+  "minimum-seeds-with-scc-condensation":{
+    labels:["1","2","3","4","5"], points:[[40,42],[149,42],[279,100],[149,158],[40,158]], directed:true,
+    edges:[["1","2",undefined,"both"],["2","3"],["4","3"]],
+    frames:[
+      step("1 and 2 form a single component.",["1","2"],[0]),
+      step("Only 3 receives edges from other components.",["3"],[1,2]),
+      step("Start at 1, 4 and 5 to reach every vertex.",["1","4","5"],[0,1,2]),
+    ],
+  },
+};

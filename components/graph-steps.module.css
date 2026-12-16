@@ -1,0 +1,31 @@
+.graph {margin-top:14px}
+.stage {
+  position:relative;
+  width:100%;
+  background:radial-gradient(var(--grid) 1px,transparent 1px) 0 0 / 14px 14px,var(--bg);
+  border:1px solid var(--line);
+  border-radius:12px;
+}
+.stage svg {display:block;width:100%;max-width:460px;margin:auto}
+.stage button {position:absolute;transform:translate(-50%,-50%);width:max(44px,13.5%);aspect-ratio:1;cursor:pointer;background:transparent;border:none;border-radius:50%;padding:0}
+.stage button:hover {box-shadow:0 0 0 3px var(--accent)}
+.stage button:focus-visible {outline-offset:1px}
+.stage text {font:650 17px var(--font-geist-mono);fill:var(--text)}
+.stage text.metric {font-size:16px}
+.edge,.via,.rejected {fill:currentColor;transition:color .2s}
+.edge {color:var(--soft)}
+.via {color:var(--cyan)}
+.rejected {color:var(--danger)}
+.weight {fill:var(--surface);stroke:var(--line)}
+.vertex circle,.active circle {stroke-width:2;transition:fill .2s}
+.vertex circle {fill:var(--surface);stroke:var(--soft)}
+.active circle {fill:var(--primary);stroke:var(--primary)}
+.active text {fill:white}
+.stage circle.ring {fill:none;stroke:var(--cyan);stroke-width:3}
+.key {display:flex;flex-wrap:wrap;gap:4px 12px;margin-block:9px;font-size:13px;color:var(--muted)}
+.key span:first-child {color:var(--accent);font-weight:650}
+.graph .note {font-size:15px;color:var(--text);font-weight:600;line-height:1.45}
+.inspect {font-size:14px;margin-top:6px;color:var(--muted)}
+@container(min-width:460px) {
+  .stage {max-width:462px;margin-inline:auto}
+}

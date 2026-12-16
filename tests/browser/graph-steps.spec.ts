@@ -1,0 +1,37 @@
+import { expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+test("graph steps update distances, inspected edges and playback together", async ({page}) => {
+  await page.setViewportSize({width:320,height:850});
+  await page.goto("/learn/dijkstra-shortest-path#trace");
+  const trace = page.getByRole("group",{name:"Lesson trace"});
+  const graph = trace.getByRole("group",{name:"Interactive graph"});
+  await graph.getByRole("button",{name:"Inspect vertex B",exact:true}).press("Enter");
+  await expect(graph).toContainText("Distance to B is ∞");
+  await trace.getByRole("button",{name:"Go to step 3"}).click();
+  await expect(graph).toContainText("Distance to B is 3");
+  await expect(graph).toContainText("C → B (1)");
+  await trace.getByRole("button",{name:"Previous step"}).click();
+  await expect(graph).toContainText("Distance to B is 6");
+  await page.clock.install();
+  await trace.getByRole("button",{name:"Play example"}).press("Enter");
+  await page.clock.fastForward(3500);
+  await trace.getByRole("button",{name:"Pause example"}).press("Enter");
+  await expect(graph).toContainText("Distance to B is 3");
+  await trace.getByRole("button",{name:"Restart example"}).click();
+  await expect(graph).toContainText("Distance to B is ∞");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
+  expect((await new AxeBuilder({page}).include("#trace").analyze()).violations).toEqual([]);
+});
+
+test("SCC inspection distinguishes an isolated vertex and a source component",async ({page})=>{
+  await page.goto("/learn/minimum-seeds-with-scc-condensation#trace");
+  const diagram = page.getByRole("group",{name:"Interactive graph"});
+  await diagram.getByRole("button",{name:"Inspect vertex 5",exact:true}).click();
+  await expect(diagram).toContainText("No incident edges");
+  await page.getByRole("button",{name:"Go to step 3"}).click();
+  await expect(diagram).toContainText("1, 4 and 5");
+  await diagram.getByRole("button",{name:"Inspect vertex 2",exact:true}).click();
+  await expect(diagram).toContainText("1 ↔ 2");
+  await expect(diagram).toContainText("2 → 3");
+});
