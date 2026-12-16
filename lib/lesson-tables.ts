@@ -8,6 +8,24 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "minimum-cut-order-cost":{
+    title:"Cost by left and right endpoint",rows:["0","2","4","7"],columns:["2","4","7","10"],
+    frames:[
+      frame("0 · · ·  — 0 · ·  — — 0 ·  — — — 0",[0,5,10,15],"Adjacent marks have nothing left to cut."),
+      frame("0 4 · ·  — 0 5 ·  — — 0 6  — — — 0",[1,6,11],"One internal mark means paying the full length once.",[0,5,10,15]),
+      frame("0 4 11 ·  — 0 5 13  — — 0 6  — — — 0",[2,7],"For [0, 7] add 7 to min(5, 4). For [2, 10] add 8 to min(6, 5).",[1,6,11]),
+      frame("0 4 11 20  — 0 5 13  — — 0 6  — — — 0",[3],"First cut at 4. Its two pieces cost 4 and 6, so pay 10 + 4 + 6.",[1,11]),
+    ],
+  },
+  "two-courier-grid":{
+    title:"Best score by courier columns A and B",rows:["A0","A1","A2"],columns:["B0","B1","B2"],
+    frames:[
+      frame("· · 5  · · ·  · · ·",[2],"At row 0 the couriers must start in columns 0 and 2. Collect 2 + 3."),
+      frame("· 15 8  · 14 16  · · ·",[4],"Row 1 has four reachable pairs. At (1, 1) count the middle 9 only once."),
+      frame("· 15 8  · 14 16  · · ·",[5],"To finish in columns 0 and 2, look back at four possible pairs in row 1. The best is (1, 2).",[1,2,4]),
+      frame("22 23 29  22 16 22  27 23 22",[2],"Row 2 adds 7 + 6 to 16. Select (0, 2) to compare its score with row 1."),
+    ],
+  },
   "coin-change-dp":{
     title:"Fewest coins by amount",rows:["Coins"],columns:["0","1","2","3","4","5","6"],
     frames:[

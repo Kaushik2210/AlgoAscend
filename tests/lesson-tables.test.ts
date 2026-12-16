@@ -4,7 +4,7 @@ import {lessons} from "../lib/curriculum.ts";
 import {lessonTables} from "../lib/lesson-tables.ts";
 
 test("DP tables match their lesson timelines, dimensions and dependencies",()=>{
-  for(const lesson of lessons.filter(item=>item.stage===9)){
+  for(const lesson of lessons.filter(item=>item.stage===9 || lessonTables[item.id])){
     const table=lessonTables[lesson.id];
     assert.ok(table,lesson.id);
     assert.equal(table.frames.length,lesson.workedTrace?.length,lesson.id);
