@@ -1,0 +1,226 @@
+// Snapshots use row-major cell numbers, starting at zero. A dot means that
+// the example has not filled a cell yet. Zero is a computed value.
+type TableFrame = { cells:string[]; focus:number[]; sources:number[]; note:string };
+export type LessonTable = { title:string; rows:string[]; columns:string[]; frames:TableFrame[] };
+
+function frame(values:string, focus:number[], note:string, sources:number[] = []): TableFrame {
+  return {cells:values.split(/\s+/),focus,note,sources};
+}
+
+export const lessonTables: Record<string,LessonTable> = {
+  "coin-change-dp":{
+    title:"Fewest coins by amount",rows:["Coins"],columns:["0","1","2","3","4","5","6"],
+    frames:[
+      frame("0 · · · · · ·",[0],"An empty payment costs zero coins."),
+      frame("0 1 2 1 1 2 ·",[3,4,5],"3 and 4 each need one coin. A 4 and a 1 make 5.",[0,1]),
+      frame("0 1 2 1 1 2 2",[6],"Amount 3 plus another 3 gives the minimum.",[5,3,2]),
+    ],
+  },
+  "longest-common-subsequence":{
+    title:"Common subsequence length",rows:["∅","A","AB","ABC"],columns:["∅","A","AC"],
+    frames:[
+      frame("0 0 0  0 · ·  0 · ·  0 · ·",[0,1,2,3,6,9],"An empty prefix has no matches."),
+      frame("0 0 0  0 1 ·  0 · ·  0 · ·",[4],"Matching A extends the diagonal by 1.",[0]),
+      frame("0 0 0  0 1 1  0 1 1  0 · ·",[8],"B and C differ. Keep the better neighbor.",[5,7]),
+      frame("0 0 0  0 1 1  0 1 1  0 1 2",[11],"Both prefixes end in C. Add 1 to the diagonal.",[7]),
+    ],
+  },
+  "grid-path-dp":{
+    title:"Paths to each square",rows:["Top","Bottom"],columns:["0","1","2"],
+    frames:[
+      frame("· · ×  · · ·",[2],"The wall blocks the top right square."),
+      frame("1 1 0  · · ·",[0,1,2],"Walking right gives one path up to the wall."),
+      frame("1 1 0  1 2 ·",[4],"Top and left contribute one each.",[1,3]),
+      frame("1 1 0  1 2 2",[5],"Only the left neighbor contributes.",[2,4]),
+    ],
+  },
+  "zero-one-knapsack":{
+    title:"Best value by capacity",rows:["Best"],columns:["0","1","2","3","4"],
+    frames:[
+      frame("0 0 0 0 0",[0],"Start with no items."),
+      frame("0 0 3 3 3",[2,3,4],"One item fits at capacities 2, 3 and 4."),
+      frame("0 0 3 3 3",[4],"Read the old value at capacity 2 before adding 5.",[2]),
+      frame("0 0 5 5 8",[4],"The previous 3 plus 5 gives 8. Now smaller capacities can update."),
+    ],
+  },
+  "edit-distance":{
+    title:"Edits between prefixes",rows:["∅","c","ca","cat"],columns:["∅","c","cu","cut"],
+    frames:[
+      frame("0 1 2 3  1 · · ·  2 · · ·  3 · · ·",[0,1,2,3,4,8,12],"Each border counts insertions or deletions."),
+      frame("0 1 2 3  1 0 · ·  2 · · ·  3 · · ·",[5],"Matching c costs nothing.",[0]),
+      frame("0 1 2 3  1 0 1 2  2 1 1 ·  3 · · ·",[10],"Replacing a with u adds one edit.",[5]),
+      frame("0 1 2 3  1 0 1 2  2 1 1 2  3 2 2 1",[15],"The last t matches. Copy the diagonal.",[10]),
+    ],
+  },
+  "longest-increasing-subsequence":{
+    title:"Smallest tail by length",rows:["Tail"],columns:["1","2","3"],
+    frames:[
+      frame("4 · ·",[0],"4 ends the first singleton."),
+      frame("1 5 ·",[0,1],"Lower the first tail to 1 and extend with 5."),
+      frame("1 2 ·",[1],"The next 2 replaces the same entry.",[0]),
+      frame("1 2 3",[2],"3 is larger than the last tail.",[1]),
+    ],
+  },
+  "fibonacci-memoization":{
+    title:"Memoized Fibonacci values",rows:["F"],columns:["0","1","2","3","4"],
+    frames:[
+      frame("0 1 · · ·",[4],"The request for F(4) needs two unfinished values.",[2,3]),
+      frame("0 1 1 · ·",[2],"Store F(0) + F(1).",[0,1]),
+      frame("0 1 1 2 ·",[3],"Reuse the cached F(2).",[1,2]),
+      frame("0 1 1 2 3",[4],"The final addition reads two cached results.",[2,3]),
+    ],
+  },
+  "digit-dp":{
+    title:"Prefixes by sum remainder",rows:["Loose","Tight"],columns:["0","1","2"],
+    frames:[
+      frame("0 0 0  1 0 0",[3],"The empty prefix matches the bound."),
+      frame("1 1 0  0 0 1",[0,1,5],"Only prefix 2 still matches the bound.",[3]),
+      frame("8 8 7  0 0 1",[0,1,2,5],"There are 23 loose numbers and one tight number, 23."),
+      frame("8 8 7  0 0 1",[0,3],"Sum both states in remainder column 0 to get 8."),
+    ],
+  },
+  "bitmask-dp":{
+    title:"Lowest cost by used booths",rows:["Cost"],columns:["00","01","10","11"],
+    frames:[
+      frame("0 · · ·",[0],"Mask 00 has no assignments."),
+      frame("0 5 1 ·",[1,2],"Booth 1 is cheaper for the first worker.",[0]),
+      frame("0 5 1 3",[3],"Extend 10 by assigning booth 0 for 2.",[2]),
+      frame("0 5 1 3",[3],"The alternative costs 5 + 8. Keep the lower cost.",[1]),
+    ],
+  },
+  "tree-dp":{
+    title:"Independent set weight",rows:["0","1","2","3","4"],columns:["Take","Skip"],
+    frames:[
+      frame("· ·  · ·  · ·  · ·  · ·",[0,1],"Solve child subtrees before their parents."),
+      frame("· ·  · ·  2 0  5 0  4 0",[4,5,6,7,8,9],"A leaf contributes its weight or zero."),
+      frame("· ·  7 9  2 0  5 0  4 0",[2,3],"Skipping 1 allows both children 3 and 4.",[6,8]),
+      frame("12 11  7 9  2 0  5 0  4 0",[0,1],"Taking the root gives 3 + 9 + 0.",[3,5]),
+    ],
+  },
+  "probability-dp":{
+    title:"Outcome counts by successes",rows:["Start","Roll 1","Roll 2"],columns:["0","1","2"],
+    frames:[
+      frame("1 0 0  · · ·  · · ·",[0],"There is one empty outcome."),
+      frame("1 0 0  4 2 0  · · ·",[3,4],"Two faces succeed and four fail.",[0]),
+      frame("1 0 0  4 2 0  8 20 8",[7],"Four ways to fail then four to succeed, plus two times two.",[3,4]),
+      frame("1 0 0  4 2 0  8 20 8",[7],"20 favorable outcomes among 8 + 20 + 8 = 36.",[6,8]),
+    ],
+  },
+  "dag-dp":{
+    title:"Route counts by vertex",rows:["Ways"],columns:["0","1","2","3"],
+    frames:[
+      frame("1 0 0 0",[0],"Start with the single empty route."),
+      frame("1 1 1 0",[1,2],"Both successors inherit one route.",[0]),
+      frame("1 1 1 2",[3],"Two different final edges contribute.",[1,2]),
+      frame("1 1 1 2",[3],"Vertex 3 has no further successors."),
+    ],
+  },
+  "interval-dp":{
+    title:"Matrix chain cost by endpoints",rows:["A","B","C"],columns:["A","B","C"],
+    frames:[
+      frame("0 · ·  — 0 ·  — — 0",[0,4,8],"One matrix needs no multiplication."),
+      frame("0 1500 ·  — 0 ·  — — 0",[1],"A × B costs 10 × 30 × 5.",[0,4]),
+      frame("0 1500 ·  — 0 9000  — — 0",[5],"B × C costs 30 × 5 × 60.",[4,8]),
+      frame("0 1500 4500  — 0 9000  — — 0",[2],"Compare 1500 + 3000 with 9000 + 18000.",[1,5]),
+    ],
+  },
+  "knapsack-variants":{
+    title:"Best value by capacity",rows:["Best"],columns:["0","1","2","3","4","5","6","7"],
+    frames:[
+      frame("0 0 0 0 0 0 0 0",[0],"Start with an empty bag."),
+      frame("0 0 3 3 6 6 9 9",[2,4,6],"Ascending capacity allows repeated weight-2 items."),
+      frame("0 0 3 3 6 6 9 14",[7],"Descending capacity reads 6 at capacity 4 and adds 8.",[4]),
+      frame("0 0 3 8 8 11 11 14",[7],"Finish the descending pass. The best value stays 14."),
+    ],
+  },
+  "divide-and-conquer-dp":{
+    title:"Two-group cost by split",rows:["Left","Right","Total"],columns:["1","2","3"],
+    frames:[
+      frame("1 9 36  · · ·  · · ·",[0,1,2],"Square each eligible prefix sum."),
+      frame("1 9 36  81 49 16  82 58 52",[6,7,8],"Add the squared sum of the remaining suffix."),
+      frame("1 9 36  81 49 16  82 58 52",[8],"Split 3 has the lowest cost.",[2,5]),
+      frame("1 9 36  81 49 16  82 58 52",[8],"The groups sum to 6 and 4, so 36 + 16 = 52.",[2,5]),
+    ],
+  },
+  "convex-hull-trick":{
+    title:"Line values and jump costs",rows:["Line 0","Line 1","DP"],columns:["x=0","x=2","x=5"],
+    frames:[
+      frame("0 · ·  — — ·  0 · ·",[0,6],"The first line is constant at zero."),
+      frame("0 0 ·  — — ·  0 7 ·",[7],"At 2, add 2² + 3 to line 0.",[1]),
+      frame("0 0 0  — — -9  0 7 ·",[5],"At 5, −4 × 5 + 11 beats 0.",[2]),
+      frame("0 0 0  — — -9  0 7 19",[8],"Restore the common terms to get −9 + 25 + 3.",[5]),
+    ],
+  },
+  "knuth-optimization":{
+    title:"Merge candidates for piles 0–2",rows:["Subcost","Total"],columns:["Split 0","Split 1"],
+    frames:[
+      frame("5 3  · ·",[0,1],"Merging the right pair costs 5. The left pair costs 3."),
+      frame("5 3  · ·",[2,3],"Neighboring optima restrict the split to 0 or 1."),
+      frame("5 3  11 ·",[2],"Add the total pile weight of 6.",[0]),
+      frame("5 3  11 9",[3],"Split 1 is cheaper by 2.",[1,2]),
+    ],
+  },
+  "weighted-interval-scheduling-dp":{
+    title:"Best reward by finish time",rows:["Best"],columns:["0","2","4","6"],
+    frames:[
+      frame("0 · · ·",[0],"No completed jobs means zero reward."),
+      frame("0 4 · ·",[1],"Take the first short job.",[0]),
+      frame("0 4 10 ·",[2],"One long job beats two short jobs paying 8.",[0,1]),
+      frame("0 4 10 13",[3],"The final job starts at 4, so add 3 to 10.",[2]),
+    ],
+  },
+  "domino-frontier-dp":{
+    title:"Ways by column and outgoing mask",rows:["Start","1","2","3"],columns:["00","11"],
+    frames:[
+      frame("1 0  · ·  · ·  · ·",[0],"Start without any protruding tiles."),
+      frame("1 0  1 1  · ·  · ·",[2,3],"A vertical placement clears the mask. Two horizontal tiles fill it.",[0]),
+      frame("1 0  1 1  2 1  · ·",[4,5],"Both previous masks can reach 00.",[2,3]),
+      frame("1 0  1 1  2 1  3 —",[6],"Discard overhangs beyond the board.",[4,5]),
+    ],
+  },
+  "count-longest-increasing-subsequences":{
+    title:"Best length and count by last value",rows:["Length","Count"],columns:["1","2","3"],
+    frames:[
+      frame("1 · ·  1 · ·",[0,3],"The first 1 starts a singleton."),
+      frame("1 · ·  2 · ·",[3],"Another 1 adds an ending of the same length."),
+      frame("1 · 2  2 · 2",[2,5],"Either 1 extends to 3.",[0,3]),
+      frame("1 2 2  2 2 2",[1,4],"Either 1 extends to 2. The two best counts sum to 4.",[0,3]),
+    ],
+  },
+  "bit-parallel-subset-sum":{
+    title:"Reachable sums up to 11",rows:["0–5","6–11"],columns:["+0","+1","+2","+3","+4","+5"],
+    frames:[
+      frame("0 · · · · ·  · · · · · ·",[0],"Each filled position names a reachable sum."),
+      frame("0 · · 3 · ·  · · · · · ·",[3],"Shift the bit for 0 by three places.",[0]),
+      frame("0 · · 3 · 5  · · 8 · · ·",[5,8],"Add 5 to both old sums.",[0,3]),
+      frame("0 · · 3 · 5  6 · 8 9 · 11",[6,9,11],"Add 6 to the previous row of reachable sums. 5 + 6 hits 11.",[0,3,5]),
+    ],
+  },
+  "counting-topological-orders-with-subsets":{
+    title:"Valid prefixes by completed set",rows:["Count"],columns:["∅","1","2","12","123"],
+    frames:[
+      frame("1 · · · ·",[0],"One empty ordering."),
+      frame("1 1 1 · ·",[1,2],"Tasks 1 and 2 are both ready.",[0]),
+      frame("1 1 1 2 ·",[3],"Both orders reach the same set.",[1,2]),
+      frame("1 1 1 2 2",[4],"Only task 3 remains. Both prefixes extend.",[3]),
+    ],
+  },
+  "palindrome-insertions-interval-dp":{
+    title:"Insertions by substring endpoints",rows:["0 a","1 b","2 c","3 a"],columns:["0 a","1 b","2 c","3 a"],
+    frames:[
+      frame("0 · · ·  — 0 · ·  — — 0 1  — — — 0",[11],"The pair ca needs one insertion.",[10,15]),
+      frame("0 1 · ·  — 0 1 2  — — 0 1  — — — 0",[7],"For bca, add 1 to the cheaper of bc and ca.",[6,11]),
+      frame("0 1 2 ·  — 0 1 2  — — 0 1  — — — 0",[6],"The inner pair bc costs one insertion.",[5,10]),
+      frame("0 1 2 1  — 0 1 2  — — 0 1  — — — 0",[3],"The two a endpoints match. Copy dp[1][2].",[6]),
+    ],
+  },
+  "maximum-weight-matching-on-a-tree":{
+    title:"Best matching weight",rows:["1","2","3","4","5"],columns:["Blocked","Free"],
+    frames:[
+      frame("· ·  · ·  0 0  0 0  0 0",[4,5,6,7,8,9],"A leaf cannot match a child."),
+      frame("· ·  0 9  0 0  0 0  0 0",[2,3],"Vertex 2 can take edge 2–4 only when free.",[6,7,8,9]),
+      frame("9 ·  0 9  0 0  0 0  0 0",[0],"Leaving the root unmatched keeps both child optima.",[3,5]),
+      frame("9 13  0 9  0 0  0 0  0 0",[1],"Take edge 1–3 for 4 and keep 9 from subtree 2.",[3,4]),
+    ],
+  },
+};

@@ -4,11 +4,13 @@ import { useState } from "react";
 import { ArrowLeft, ArrowRight, GitCompareArrows, ListOrdered, Pause, Play, RotateCcw } from "lucide-react";
 import type { LessonGraph } from "@/lib/lesson-graphs";
 import { GraphSteps } from "./graph-steps";
+import type { LessonTable } from "@/lib/lesson-tables";
+import { DpSteps } from "./dp-steps";
 import { useLabPlayback } from "./lab-playback";
 import type { WorkedStep } from "@/lib/lessons/define";
 import styles from "./worked-trace.module.css";
 
-export function WorkedTrace({steps,graph}: {steps: WorkedStep[]; graph?:LessonGraph}) {
+export function WorkedTrace({steps,graph,table}: {steps: WorkedStep[]; graph?:LessonGraph; table?:LessonTable}) {
   const {step:index, playing, seek, toggle, last} = useLabPlayback(steps.length, {interval:3200});
   const [compare,setCompare] = useState(false);
   const step = steps[index];
@@ -36,6 +38,7 @@ export function WorkedTrace({steps,graph}: {steps: WorkedStep[]; graph?:LessonGr
         aria-label={`Go to step ${i+1}`} aria-current={i === index ? "step" : undefined} data-visited={i < index}>{i+1}</button>)}
     </div>
     {graph && <GraphSteps graph={graph} index={index}/>}
+    {table && <DpSteps table={table} index={index} move={move}/>}
     <div className={styles.state}>
       {compare && index > 0 && <><h3>Previous step · {index}</h3><pre className={styles.prior}>{steps[index-1].state}</pre></>}
       <h3>Current step · {index+1}</h3><pre>{step.state}</pre>

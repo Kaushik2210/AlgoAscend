@@ -7,6 +7,7 @@ import { languageNames } from "@/lib/curriculum";
 import type { Language, lessons } from "@/lib/curriculum";
 import { WorkedTrace } from "./worked-trace";
 import type { LessonGraph } from "@/lib/lesson-graphs";
+import type { LessonTable } from "@/lib/lesson-tables";
 import { TracePanel } from "./trace-panel";
 import { recordMistake, recordReview } from "@/lib/revision";
 import { updateGuest, useGuest } from "@/lib/guest";
@@ -17,7 +18,7 @@ const sections = [
   ["implementation","Code"], ["debug","Debug"], ["practice","Practice"],
 ];
 
-export function LessonView({lesson, graph}: {lesson: typeof lessons[number]; graph?:LessonGraph}) {
+export function LessonView({lesson, graph, table}: {lesson: typeof lessons[number]; graph?:LessonGraph; table?:LessonTable}) {
   const guest = useGuest();
   const [answer, setAnswer] = useState<number | null>(null);
   const [graded, setGraded] = useState<number | null>(null);
@@ -82,7 +83,7 @@ export function LessonView({lesson, graph}: {lesson: typeof lessons[number]; gra
       </section>
 
       <div className={styles.trace} id="trace" tabIndex={-1} role="group" aria-label="Lesson trace">
-        {lesson.algorithm ? <TracePanel initial={lesson.algorithm}/> : lesson.workedTrace ? <WorkedTrace steps={lesson.workedTrace} graph={graph}/> :
+        {lesson.algorithm ? <TracePanel initial={lesson.algorithm}/> : lesson.workedTrace ? <WorkedTrace steps={lesson.workedTrace} graph={graph} table={table}/> :
           <section className="surface">
             <h2><Sigma size={22} aria-hidden="true"/>Trace the sum</h2>
             <form className="sum-form" onSubmit={event => { event.preventDefault(); setOutput(operandA + operandB); }}>

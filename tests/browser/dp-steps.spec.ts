@@ -1,0 +1,38 @@
+import { expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+test("a wide table brings the new target into view on a narrow screen",async ({page})=>{
+  await page.setViewportSize({width:320,height:850});
+  await page.goto("/learn/bit-parallel-subset-sum#trace");
+  await page.getByRole("button",{name:"Go to step 4"}).click();
+  await page.locator("#trace").evaluate(el=>el.scrollIntoView({behavior:"instant"}));
+  await expect(page.getByRole("button",{name:/Row 6–11, column \+5, 11/})).toBeInViewport({ratio:0.95});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
+});
+
+test("pinning a DP cell follows the interval as the recurrence runs and rewinds",async ({page})=>{
+  await page.setViewportSize({width:320,height:850});
+  await page.goto("/learn/palindrome-insertions-interval-dp#trace");
+  const panel = page.getByRole("group",{name:"Interactive DP table"});
+  const cell = panel.getByRole("button",{name:/Row 0 a, column 3 a/i});
+  await cell.press("Enter");
+  await expect(panel).toContainText("Not filled yet");
+  await panel.getByRole("button",{name:"Jump to step 4"}).click();
+  await expect(cell).toHaveAttribute("aria-pressed","true");
+  await expect(cell).toHaveText("1");
+  await expect(panel).toContainText("dp[1][2]");
+  await page.getByRole("button",{name:"Previous step"}).click();
+  await expect(panel).toContainText("Not filled yet");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
+  expect((await new AxeBuilder({page}).include("#trace").analyze()).violations).toEqual([]);
+});
+
+test("tree matching keeps blocked and free states separate",async ({page})=>{
+  await page.goto("/learn/maximum-weight-matching-on-a-tree#trace");
+  const table = page.getByRole("table",{name:"Best matching weight"});
+  await page.getByRole("button",{name:"Go to step 4"}).click();
+  await expect(table.getByRole("button",{name:/Row 1, column Free/i})).toHaveText("13");
+  await expect(table.getByRole("button",{name:/Row 1, column Blocked/i})).toHaveText("9");
+  await page.getByRole("button",{name:"Restart example"}).click();
+  await expect(table.getByRole("button",{name:/Row 1, column Free/i})).toHaveText("·");
+});
