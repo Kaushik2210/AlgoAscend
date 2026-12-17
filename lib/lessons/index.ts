@@ -165,6 +165,7 @@ import { interviewRowSortedRank } from "./interviewRowSortedRank.ts";
 import { interviewSharedIdentifiers } from "./interviewSharedIdentifiers.ts";
 import { interviewGraphRounds } from "./interviewGraphRounds.ts";
 import { interviewDpRounds } from "./interviewDpRounds.ts";
+import { secondWalk } from "./secondWalk.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -247,4 +248,5 @@ export const publishedTopics = [
   ...interviewSharedIdentifiers,
   ...interviewGraphRounds,
   ...interviewDpRounds,
+  ...secondWalk,
 ];

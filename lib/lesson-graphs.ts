@@ -35,6 +35,17 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "second-distinct-walk":{
+    labels:four, points:diamond, directed:true, metric:"Last accepted cost",
+    edges:[["0","1",2],["0","2",1],["2","1",1],["1","3",2],["2","3",5]],
+    frames:[
+      step("Leave 0 with two candidate fares.",["0"],[0,1],{values:["0","–","–","–"]}),
+      step("At 2, add 1 to each outgoing edge cost.",["2"],[2,4],{values:["0","–","1","–"]}),
+      step("Both highlighted routes reach 1 at price 2. Expand that price once.",["1"],[0,1,2],{values:["0","2","1","–"]}),
+      step("The first fare to 3 is 4. Keep looking.",["3"],[0,3],{values:["0","2","1","4"]}),
+      step("The lower branch supplies the second distinct fare.",["3"],[1,4],{values:["0","2","1","6"]}),
+    ],
+  },
   "safe-workflow-states":{
     labels:["0","1","2","3","4"], points:[fork[0],fork[1],fork[3],fork[2],fork[4]], directed:true, metric:"Pending exits",
     edges:[["0","1"],["1","2",undefined,"both"],["0","3"],["3","4"]],
