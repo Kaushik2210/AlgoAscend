@@ -4,6 +4,7 @@ import { lessons, stages } from "@/lib/curriculum";
 import { LessonView } from "@/components/lesson-view";
 import { lessonGraphs } from "@/lib/lesson-graphs";
 import { lessonTables } from "@/lib/lesson-tables";
+import { traceQuestions } from "@/lib/trace-questions";
 
 export async function generateMetadata({params}: {params: Promise<{slug: string}>}) {
   const {slug} = await params;
@@ -23,6 +24,6 @@ export default async function LessonPage({params}: {params: Promise<{slug: strin
     <div className="section-marker eyebrow"><BookOpen size={16} aria-hidden="true"/> {stages[lesson.stage].toUpperCase()} · {lesson.minutes} MIN</div>
     <h1>{lesson.title}</h1>
     <p className="lede">{lesson.objective}</p>
-    <LessonView key={lesson.id} lesson={lesson} graph={lessonGraphs[lesson.id]} table={lessonTables[lesson.id]}/>
+    <LessonView key={lesson.id} lesson={lesson} graph={lessonGraphs[lesson.id]} table={lessonTables[lesson.id]} check={traceQuestions[lesson.id]}/>
   </div>;
 }
