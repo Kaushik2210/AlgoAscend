@@ -1,5 +1,21 @@
 // Supplementary judge fixtures, imported only by the server and tests.
 export const lessonCases: Record<string, {stdin: string; expected: string}[]> = {
+  "discounted-route-practice": [
+    {stdin:"1 0\n",expected:"0\n"},
+    {stdin:"2 1\n0 1 1\n",expected:"0\n"},
+    {stdin:"3 2\n0 1 2\n2 1 8\n",expected:"-1\n"},
+    {stdin:"3 3\n0 1 7\n0 1 9\n1 2 2\n",expected:"5\n"},
+    {stdin:"4 3\n0 1 1\n1 2 23\n2 3 3\n",expected:"15\n"},
+    {stdin:"3 3\n0 1 8\n1 0 1\n1 2 9\n",expected:"12\n"},
+  ],
+  "parallel-build-schedule-practice": [
+    {stdin:"1 0\n42\n",expected:"42\n"},
+    {stdin:"1 1\n5\n0 0\n",expected:"-1\n"},
+    {stdin:"3 0\n100 2 1\n",expected:"100\n"},
+    {stdin:"3 2\n1 2 3\n0 1\n1 0\n",expected:"-1\n"},
+    {stdin:"4 3\n2 10 1 1\n2 0\n1 0\n0 3\n",expected:"13\n"},
+    {stdin:"5 3\n10 4 1 6 2\n0 1\n2 3\n3 4\n",expected:"14\n"},
+  ],
   "optimal-endgame-dp-practice": [
     {stdin:"1\n-5\n",expected:"-5\n"},
     {stdin:"2\n-9 -3\n",expected:"6\n"},

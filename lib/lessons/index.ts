@@ -167,6 +167,7 @@ import { interviewGraphRounds } from "./interviewGraphRounds.ts";
 import { interviewDpRounds } from "./interviewDpRounds.ts";
 import { secondWalk } from "./secondWalk.ts";
 import { optimalEndgame } from "./optimalEndgame.ts";
+import { interviewRouting } from "./interviewRouting.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -251,4 +252,5 @@ export const publishedTopics = [
   ...interviewDpRounds,
   ...secondWalk,
   ...optimalEndgame,
+  ...interviewRouting,
 ];

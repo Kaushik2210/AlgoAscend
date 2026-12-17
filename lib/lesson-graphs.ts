@@ -35,6 +35,26 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "discounted-route":{
+    labels:four,points:diamond,directed:true,
+    edges:[["0","1",4],["1","3",4],["0","2",1],["2","3",9]],
+    frames:[
+      step("At full price the upper route wins, 8 against 10.",["0","3"],[0,1]),
+      step("Reverse every arrow to price the suffix from each vertex.",["3"],[1,3],{reverse:true}),
+      step("Try halving a 4 on the upper route. The total falls to 6.",["1"],[0,1]),
+      step("Halve the 9 on the lower route. The fare drops to 5.",["2","3"],[2,3]),
+    ],
+  },
+  "parallel-build-schedule":{
+    labels:four,points:diamond,directed:true,metric:"Earliest finish",
+    edges:[["0","1"],["0","2"],["1","3"],["2","3"]],
+    frames:[
+      step("Start the shared task at time zero.",["0"],[],{values:["2","–","–","–"]}),
+      step("The two modules can run at the same time.",["1","2"],[0,1],{values:["2","7","5","–"]}),
+      step("Packaging must wait for both incoming arrows.",["3"],[2,3],{values:["2","7","5","–"]}),
+      step("Follow the longer chain to find the total time.",["3"],[0,2],{values:["2","7","5","9"]}),
+    ],
+  },
   "second-distinct-walk":{
     labels:four, points:diamond, directed:true, metric:"Last accepted cost",
     edges:[["0","1",2],["0","2",1],["2","1",1],["1","3",2],["2","3",5]],
