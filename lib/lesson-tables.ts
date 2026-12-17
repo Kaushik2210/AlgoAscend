@@ -8,6 +8,24 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "palindrome-cut-budget":{
+    title:"Minimum pieces by prefix length",rows:["Pieces"],columns:["0","1","2","3","4","5"],
+    frames:[
+      frame("0 · · · · ·",[0],"The empty prefix uses no pieces."),
+      frame("0 1 1 · · ·",[1,2],"Both a and aa are complete palindromes.",[0]),
+      frame("0 1 1 2 3 ·",[3,4],"Append b and then c as separate pieces.",[2]),
+      frame("0 1 1 2 3 2",[5],"Use the prefix of length 2 followed by bcb. Two pieces mean one cut.",[2]),
+    ],
+  },
+  "target-sign-count":{
+    title:"Ways by prefix length and signed sum",rows:["0","1","2","3"],columns:["−2","−1","0","1","2"],
+    frames:[
+      frame("0 0 1 0 0  · · · · ·  · · · · ·  · · · · ·",[2],"Row 0 has one assignment at zero."),
+      frame("0 0 1 0 0  0 1 0 1 0  · · · · ·  · · · · ·",[6,8],"Move the count at zero one place left and right.",[2]),
+      frame("0 0 1 0 0  0 1 0 1 0  0 2 0 2 0  · · · · ·",[11,13],"Choosing the sign of zero doubles each count.",[6,8]),
+      frame("0 0 1 0 0  0 1 0 1 0  0 2 0 2 0  2 0 4 0 2",[17],"Two ways arrive from each neighbor. Their counts add to four.",[11,13]),
+    ],
+  },
   "optimal-endgame-dp":{
     title:"Best margin by first and last card index",rows:["0","1","2","3"],columns:["0","1","2","3"],
     frames:[

@@ -31,6 +31,8 @@ test("find a graph or DP round and follow the time plan without resetting the ti
   await expect(list.getByRole("link")).toHaveCount(mockCount);
   await page.getByLabel("Challenge topic").selectOption({label:"Dynamic programming"});
   await expect(list.getByRole("link",{name:/couriers/})).toBeVisible();
+  await expect(list.getByRole("link",{name:/palindrome cuts/i})).toBeVisible();
+  await expect(list.getByRole("link",{name:/target sign assignments/i})).toBeVisible();
   await expect(page.getByRole("button",{name:"Pause timer"})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
   expect((await new AxeBuilder({page}).include(".rehearsal-grid").analyze()).violations).toEqual([]);

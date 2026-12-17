@@ -1,5 +1,21 @@
 // Supplementary judge fixtures, imported only by the server and tests.
 export const lessonCases: Record<string, {stdin: string; expected: string}[]> = {
+  "palindrome-cut-budget-practice": [
+    {stdin:"x\n",expected:"0\n"},
+    {stdin:"abcde\n",expected:"4\n"},
+    {stdin:"abccba\n",expected:"0\n"},
+    {stdin:"aaba\n",expected:"1\n"},
+    {stdin:"banana\n",expected:"1\n"},
+    {stdin:"ababbbabbababa\n",expected:"3\n"},
+  ],
+  "target-sign-count-practice": [
+    {stdin:"1 0\n0\n",expected:"2\n"},
+    {stdin:"1 -3\n3\n",expected:"1\n"},
+    {stdin:"4 3\n1 1 1 1\n",expected:"0\n"},
+    {stdin:"5 3\n1 1 1 1 1\n",expected:"5\n"},
+    {stdin:"2 1000\n10 10\n",expected:"0\n"},
+    {stdin:"40 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n",expected:"1099511627776\n"},
+  ],
   "discounted-route-practice": [
     {stdin:"1 0\n",expected:"0\n"},
     {stdin:"2 1\n0 1 1\n",expected:"0\n"},
