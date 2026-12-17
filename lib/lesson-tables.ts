@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "optimal-endgame-dp":{
+    title:"Best margin by first and last card index",rows:["0","1","2","3"],columns:["0","1","2","3"],
+    frames:[
+      frame("8 · · ·  — 15 · ·  — — 3 ·  — — — 7",[0,5,10,15],"A one-card interval gives its entire value to the player about to move."),
+      frame("8 7 · ·  — 15 12 ·  — — 3 4  — — — 7",[1,6,11],"Compare the two ends of each pair. The difference is the margin.",[0,5,10,15]),
+      frame("8 7 −4 ·  — 15 12 11  — — 3 4  — — — 7",[2,7],"For cards 0 to 2, both 8 − 12 and 3 − 7 give −4.",[1,6,11]),
+      frame("8 7 −4 11  — 15 12 11  — — 3 4  — — — 7",[3],"Taking 7 leaves the opponent with −4. Your final margin is 11.",[2,7]),
+    ],
+  },
   "minimum-cut-order-cost":{
     title:"Cost by left and right endpoint",rows:["0","2","4","7"],columns:["2","4","7","10"],
     frames:[
