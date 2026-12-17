@@ -169,6 +169,7 @@ import { secondWalk } from "./secondWalk.ts";
 import { optimalEndgame } from "./optimalEndgame.ts";
 import { interviewRouting } from "./interviewRouting.ts";
 import { interviewPartitions } from "./interviewPartitions.ts";
+import { virtualWater } from "./virtualWater.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -255,4 +256,5 @@ export const publishedTopics = [
   ...optimalEndgame,
   ...interviewRouting,
   ...interviewPartitions,
+  ...virtualWater,
 ];

@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "virtual-source-mst":ask(2,"Town 2 has water. Which purchase should come next?",["Well at 1","Pipe 2–1","Pipe 2–3"],"Pipe 2–1","Compare all offers that leave the supplied set.","The pipe to 1 costs just 1, the smallest available price."),
   "coin-change-dp":ask(2,"Using coins 1, 3 and 4, how few coins can make 6?",["3","2","1"],"2",
     "Try two copies of the same coin.","Two 3s make 6. No single available coin does."),
   "longest-common-subsequence":ask(3,"The final C matches in both strings. What length goes in the last cell?",["2","1","3"],"2",

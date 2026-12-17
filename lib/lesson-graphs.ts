@@ -35,6 +35,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "virtual-source-mst":{
+    labels:["S","1","2","3"],points:[[170,34],[40,162],[170,162],[300,162]],
+    edges:[["S","1",5],["S","2",4],["S","3",6],["1","2",1],["2","3",2]],
+    frames:[
+      step("Edges from S buy wells. Horizontal edges buy pipes.",["S"],[]),
+      step("Town 2 joins first. Its well opens two new pipe offers.",["2"],[1]),
+      step("Supply 1 through 2. Its own well would cost 5.",["1"],[1,3],{rejected:[0]}),
+      step("One well and two pipes supply all three towns.",["3"],[1,3,4],{rejected:[0,2]}),
+    ],
+  },
   "discounted-route":{
     labels:four,points:diamond,directed:true,
     edges:[["0","1",4],["1","3",4],["0","2",1],["2","3",9]],
