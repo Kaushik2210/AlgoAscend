@@ -2,9 +2,11 @@ import {test} from "node:test";
 import assert from "node:assert/strict";
 import {lessons} from "../lib/curriculum.ts";
 import {traceQuestions} from "../lib/trace-questions.ts";
+import {lessonTables} from "../lib/lesson-tables.ts";
 import {lessonGraphs} from "../lib/lesson-graphs.ts";
 
 test("each prediction is attached to a step with a real next state",()=>{
+  for(const id of Object.keys(lessonTables))assert.ok(traceQuestions[id],id);
   for(const id of Object.keys(lessonGraphs))assert.ok(traceQuestions[id],id);
   for(const [id,check] of Object.entries(traceQuestions)){
     const lesson=lessons.find(l=>l.id===id);
