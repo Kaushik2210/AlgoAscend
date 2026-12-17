@@ -1,6 +1,25 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+test("tabbing backwards reveals a DP cell hidden behind the sticky row heading",async ({page})=>{
+  await page.setViewportSize({width:375,height:850});
+  await page.goto("/learn/palindrome-cut-budget#trace");
+  await page.getByRole("button",{name:"Go to step 3"}).click();
+  const table=page.getByRole("table",{name:"Minimum pieces by prefix length"});
+  const cells=table.getByRole("button");
+  await table.scrollIntoViewIfNeeded();
+  await expect.poll(()=>table.evaluate(t=>t.parentElement!.scrollLeft)).toBeGreaterThan(30);
+  await cells.nth(1).press("Shift+Tab");
+  await expect(cells.first()).toBeFocused();
+  await expect.poll(()=>table.evaluate(t=>{
+    const cell=t.querySelector("button")!.getBoundingClientRect();
+    const label=t.querySelector("tbody th")!.getBoundingClientRect();
+    return cell.left >= label.right && document.elementFromPoint(cell.left+22,cell.top+22)===document.activeElement;
+  })).toBe(true);
+  await cells.first().press("Enter");
+  await expect(cells.first()).toHaveAttribute("aria-pressed","true");
+});
+
 test("a wide table brings the new target into view on a narrow screen",async ({page})=>{
   await page.setViewportSize({width:320,height:850});
   await page.goto("/learn/bit-parallel-subset-sum#trace");

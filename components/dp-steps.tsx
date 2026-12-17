@@ -4,6 +4,19 @@ import { useEffect, useRef, useState } from "react";
 import type { LessonTable } from "@/lib/lesson-tables";
 import styles from "./dp-steps.module.css";
 
+// The browser considers a cell behind the sticky row heading to be in view.
+// Measure the unobstructed part of the table before scrolling horizontally.
+function revealCell(area:HTMLDivElement, cell:HTMLButtonElement) {
+  const bounds=area.getBoundingClientRect();
+  const heading=cell.closest("tr")?.querySelector("th");
+  const left=(heading?.getBoundingClientRect().right ?? bounds.left) + 3;
+  const right=bounds.right - 3;
+  const rect=cell.getBoundingClientRect();
+  if(rect.left < left || rect.right > right) {
+    area.scrollLeft += (rect.left + rect.right - left - right)/2;
+  }
+}
+
 export function DpSteps({table,index,move}: {table:LessonTable; index:number; move:(to:number)=>void}) {
   const [selected,setSelected] = useState<number | null>(null);
   const pinned = useRef<HTMLButtonElement>(null);
@@ -23,11 +36,9 @@ export function DpSteps({table,index,move}: {table:LessonTable; index:number; mo
       const scrollable = area.scrollWidth > area.clientWidth;
       setOverflow(scrollable);
       if (!scrollable) return;
-      const target = pinned.current ?? Array.from(area.querySelectorAll<HTMLButtonElement>('[data-state="focus"]')).at(-1);
-      if (target) {
-        const rect = target.getBoundingClientRect();
-        area.scrollLeft += rect.left - area.getBoundingClientRect().left - (area.clientWidth - rect.width)/2;
-      }
+      const target = area.querySelector<HTMLButtonElement>("button:focus-visible") ?? pinned.current ??
+        Array.from(area.querySelectorAll<HTMLButtonElement>('[data-state="focus"]')).at(-1);
+      if (target) revealCell(area,target);
     });
     observer.observe(area);
     return ()=>observer.disconnect();
@@ -36,7 +47,10 @@ export function DpSteps({table,index,move}: {table:LessonTable; index:number; mo
   return <div className={styles.wrap} role="group" aria-label="Interactive DP table">
     <h3>{table.title}</h3>
     {overflow && <div className={styles.watch}>Scroll sideways for more columns.</div>}
-    <div className={styles.scroll} ref={viewport}>
+    <div className={styles.scroll} ref={viewport} onFocus={event=>{
+      const cell=event.target;
+      if(cell instanceof HTMLButtonElement && cell.matches(":focus-visible")) revealCell(event.currentTarget,cell);
+    }}>
       <table aria-label={table.title}>
         <thead><tr><td/>{columns.map(label=><th key={label} scope="col">{label}</th>)}</tr></thead>
         <tbody>{rows.map((row,r)=><tr key={row}>

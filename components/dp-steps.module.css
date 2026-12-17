@@ -3,7 +3,7 @@
 .scroll {overflow-x:auto;scrollbar-width:thin;padding:4px 0;scroll-padding-inline:6px}
 .scroll table {border-spacing:5px;width:100%;font:600 14px var(--font-geist-mono);text-align:center}
 .scroll th {font-weight:500;font-size:13px;line-height:1.35;color:var(--muted);padding:4px;white-space:nowrap}
-.scroll th[scope="row"] {width:1%;text-align:left;position:sticky;left:0;z-index:1;background:var(--surface)}
+.scroll th[scope="row"],.scroll thead td {width:1%;text-align:left;position:sticky;left:0;z-index:1;background:var(--surface)}
 .scroll td {padding:0;color:var(--soft)}
 .scroll button {width:100%;min-width:44px;min-height:44px;padding:6px;border-radius:9px;border:1px solid var(--line);background:var(--band);color:var(--text);transition:color .18s,background .18s}
 .scroll button[data-empty=true] {border-style:dashed}
