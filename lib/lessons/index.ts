@@ -173,6 +173,7 @@ import { virtualWater } from "./virtualWater.ts";
 import { eggCoverage } from "./eggCoverage.ts";
 import { johnsonPaths } from "./johnsonPaths.ts";
 import { dequeJumps } from "./dequeJumps.ts";
+import { timetableRoute } from "./timetableRoute.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -263,4 +264,5 @@ export const publishedTopics = [
   ...eggCoverage,
   ...johnsonPaths,
   ...dequeJumps,
+  ...timetableRoute,
 ];

@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "timetable-route":ask(2,"At station 2 at minute 4, what arrival can a one-minute ride every four minutes offer?",["5","7","9"],"5","You may board at the exact departure time.","Minute 4 is a multiple of 4. Ride for one minute and replace the previous arrival of 7 with 5."),
   "monotone-deque-jumps":ask(3,"Which score is at the front after expiry, just before landing on tile 3?",["6","3","1"],"3","A jump can cross at most two positions. Check which candidate has just gone out of range.","Tile 0 expires and tile 1 was already dominated. Tile 2 supplies 3 points before we add 4."),
   "johnson-reweighting":ask(2,"What reduced weight will edge 1 → 2 have?",["−6","0","3"],"0","Add the start potential and subtract the end potential.","The reduced cost is −3 + 0 − (−3) = 0."),
   "egg-drop-coverage":ask(4,"With four drops and two eggs, how many floors can you resolve?",["9","10","12"],"10","Use both adjacent entries from the previous row and include the test floor.","A break covers 3 lower floors and survival covers 6 above. Add the test itself for 10."),

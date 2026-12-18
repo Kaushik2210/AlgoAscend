@@ -36,6 +36,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "timetable-route":{
+    labels:four,points:diamond,directed:true,metric:"Arrival",
+    edges:[["0","1",1],["1","3",5],["0","2",1],["2","3",4]],
+    frames:[
+      step("Edge labels show departure periods. Both trains leave at minute 0.",["0"],[0,2],{values:["0","3","4","∞"]}),
+      step("From station 1, wait two minutes and then ride for two.",["1"],[1],{values:["0","3","4","7"]}),
+      step("At station 2, catch the minute 4 departure immediately.",["2"],[3],{values:["0","3","4","5"]}),
+      step("The route through 2 wins even though we reached station 1 first.",["3"],[2,3],{values:["0","3","4","5"]}),
+    ],
+  },
   "johnson-reweighting":{
     labels:four,points:diamond,directed:true,metric:"Potential",
     edges:[["0","1",4],["0","2",5],["1","2",-3],["1","3",6],["2","3",2]],
