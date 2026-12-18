@@ -178,6 +178,7 @@ import { ticketItinerary } from "./ticketItinerary.ts";
 import { startEnergy } from "./startEnergy.ts";
 import { subsequenceEmbeddings } from "./subsequenceEmbeddings.ts";
 import { reverseEdges } from "./reverseEdges.ts";
+import { wildcardDP } from "./wildcardDP.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -273,4 +274,5 @@ export const publishedTopics = [
   ...startEnergy,
   ...subsequenceEmbeddings,
   ...reverseEdges,
+  ...wildcardDP,
 ];

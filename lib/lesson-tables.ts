@@ -8,6 +8,16 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "wildcard-prefix-dp":{
+    title:"Text prefixes against pattern prefixes",rows:["Empty","a","ab","aba","abac"],columns:["Empty","a","a*","a*c"],
+    frames:[
+      frame("1 0 0 0  · · · ·  · · · ·  · · · ·  · · · ·",[0],"Only the empty pattern matches the empty text here."),
+      frame("1 0 0 0  0 1 1 0  · · · ·  · · · ·  · · · ·",[6],"The star borrows the match to its left.",[5,2]),
+      frame("1 0 0 0  0 1 1 0  0 0 1 0  · · · ·  · · · ·",[10],"The star consumes b using the cell above.",[9,6]),
+      frame("1 0 0 0  0 1 1 0  0 0 1 0  0 0 1 0  · · · ·",[14],"The star now covers ba.",[13,10]),
+      frame("1 0 0 0  0 1 1 0  0 0 1 0  0 0 1 0  0 0 1 1",[19],"The final literal c uses the diagonal match.",[14]),
+    ],
+  },
   "subsequence-embeddings":{
     title:"Ways to form each target prefix",rows:["Empty","bab","babg","babgba","babgbag"],columns:["Empty","b","ba","bag"],
     frames:[

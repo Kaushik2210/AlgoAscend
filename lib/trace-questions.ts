@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "wildcard-prefix-dp":ask(4,"To match the final c, which text prefix must already match a*?",["ab","aba","abac"],"aba","A literal consumes one letter and one pattern symbol together.","Drop the final c on both sides. The diagonal cell for aba and a* is 1."),
   "reverse-edge-deletions":ask(3,"How many groups remain after reopening 2–0?",["0","1","2"],"1","Trace the open roads from vertex 2 to vertex 0.","The path through 1 already connects the endpoints. The extra road closes a cycle and leaves one group."),
   "subsequence-embeddings":ask(4,"After the last g, how many index sequences spell bag?",["1","4","5"],"5","Include both ways to finish. Some matches skip the last letter and others use it.","Keep the one earlier bag and extend each of the four ba pairs to get five embeddings."),
   "minimum-start-energy":ask(4,"The starting cell costs 3. How much energy must you bring?",["4","6","7"],"6","Compare the requirements directly below and to the right before covering the loss.","The lower neighbor needs 3 and the right neighbor needs 4. The cheaper route needs 3 + 3 = 6."),

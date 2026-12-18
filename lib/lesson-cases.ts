@@ -1,5 +1,13 @@
 // Supplementary judge fixtures, imported only by the server and tests.
 export const lessonCases: Record<string, {stdin: string; expected: string}[]> = {
+  "wildcard-prefix-dp-practice": [
+    {stdin:"ac\na*c\n",expected:"YES\n"},
+    {stdin:"abbc\na?c\n",expected:"NO\n"},
+    {stdin:"abc\n**?b*\n",expected:"YES\n"},
+    {stdin:"ba\n*a?\n",expected:"NO\n"},
+    {stdin:"abcd\nbc\n",expected:"NO\n"},
+    {stdin:"xyzz\n?*?z\n",expected:"YES\n"},
+  ],
   "reverse-edge-deletions-practice": [
     {stdin:"2 1 1\n0 1\n0\n",expected:"2\n"},
     {stdin:"3 3 3\n0 1\n1 2\n2 0\n0 1 2\n",expected:"1 2 3\n"},
