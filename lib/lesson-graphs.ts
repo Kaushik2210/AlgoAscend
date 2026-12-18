@@ -36,6 +36,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "graph-dominators":{
+    labels:["0","1","2","3","4"],points:[[34,100],[119,36],[119,164],[206,100],[305,100]],directed:true,metric:"Candidates",
+    edges:[["0","1"],["0","2"],["1","3"],["2","3"],["3","4"],["4","3"]],
+    frames:[
+      step("Only the entry starts with a known set. Counts show possible dominators.",["0"],[],{values:["1","5","5","5","5"]}),
+      step("The two branches now have just two candidates each.",["1","2"],[0,1],{values:["1","2","2","5","5"]}),
+      step("The intersection at 3 rules out both optional branches.",["3"],[2,3,5],{values:["1","2","2","2","5"]}),
+      step("Every route to 4 goes through 0, 3 and 4.",["0","3","4"],[4],{values:["1","2","2","2","3"]}),
+    ],
+  },
   "reverse-edge-deletions":{
     labels:four,points:tail,metric:"Group",
     edges:[["0","1"],["1","2"],["2","3"],["2","0"]],

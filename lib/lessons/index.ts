@@ -179,6 +179,7 @@ import { startEnergy } from "./startEnergy.ts";
 import { subsequenceEmbeddings } from "./subsequenceEmbeddings.ts";
 import { reverseEdges } from "./reverseEdges.ts";
 import { wildcardDP } from "./wildcardDP.ts";
+import { graphDominators } from "./graphDominators.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -275,4 +276,5 @@ export const publishedTopics = [
   ...subsequenceEmbeddings,
   ...reverseEdges,
   ...wildcardDP,
+  ...graphDominators,
 ];
