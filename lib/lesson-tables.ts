@@ -8,6 +8,16 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "monotone-deque-jumps":{
+    title:"Best score and previous tile",rows:["Score","From"],columns:["0","1","2","3","4","5"],
+    frames:[
+      frame("6 · · · · ·  — · · · · ·",[0],"Start with tile 0 at the front of the deque."),
+      frame("6 1 · · · ·  — 0 · · · ·",[1,7],"Tile 1 has only one predecessor.",[0]),
+      frame("6 1 3 · · ·  — 0 0 · · ·",[2,8],"Tile 2 replaces the weaker tile 1 at the back.",[0]),
+      frame("6 1 3 7 · ·  — 0 0 2 · ·",[3,9],"Tile 0 expires. The front moves to tile 2.",[2]),
+      frame("6 1 3 7 5 9  — 0 0 2 3 3",[5,11],"Skip tile 4 and collect 2 on the last tile.",[3]),
+    ],
+  },
   "egg-drop-coverage":{
     title:"Floors covered by moves and eggs",rows:["0","1","2","3","4"],columns:["0 eggs","1 egg","2 eggs"],
     frames:[

@@ -172,6 +172,7 @@ import { interviewPartitions } from "./interviewPartitions.ts";
 import { virtualWater } from "./virtualWater.ts";
 import { eggCoverage } from "./eggCoverage.ts";
 import { johnsonPaths } from "./johnsonPaths.ts";
+import { dequeJumps } from "./dequeJumps.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -261,4 +262,5 @@ export const publishedTopics = [
   ...virtualWater,
   ...eggCoverage,
   ...johnsonPaths,
+  ...dequeJumps,
 ];
