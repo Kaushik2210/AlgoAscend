@@ -175,6 +175,7 @@ import { johnsonPaths } from "./johnsonPaths.ts";
 import { dequeJumps } from "./dequeJumps.ts";
 import { timetableRoute } from "./timetableRoute.ts";
 import { ticketItinerary } from "./ticketItinerary.ts";
+import { startEnergy } from "./startEnergy.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -267,4 +268,5 @@ export const publishedTopics = [
   ...dequeJumps,
   ...timetableRoute,
   ...ticketItinerary,
+  ...startEnergy,
 ];

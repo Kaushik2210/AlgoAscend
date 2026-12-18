@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "minimum-start-energy":ask(4,"The starting cell costs 3. How much energy must you bring?",["4","6","7"],"6","Compare the requirements directly below and to the right before covering the loss.","The lower neighbor needs 3 and the right neighbor needs 4. The cheaper route needs 3 + 3 = 6."),
   "ticket-itinerary":ask(2,"Where must city 1 appear in the finished route?",["Second","Third","Last"],"Last","Check the number of unused exits from city 1.","Once you enter city 1 you cannot leave. The loop through city 2 has to come first."),
   "timetable-route":ask(2,"At station 2 at minute 4, what arrival can a one-minute ride every four minutes offer?",["5","7","9"],"5","You may board at the exact departure time.","Minute 4 is a multiple of 4. Ride for one minute and replace the previous arrival of 7 with 5."),
   "monotone-deque-jumps":ask(3,"Which score is at the front after expiry, just before landing on tile 3?",["6","3","1"],"3","A jump can cross at most two positions. Check which candidate has just gone out of range.","Tile 0 expires and tile 1 was already dominated. Tile 2 supplies 3 points before we add 4."),

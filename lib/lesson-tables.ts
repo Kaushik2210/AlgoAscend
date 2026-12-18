@@ -8,6 +8,16 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "minimum-start-energy":{
+    title:"Energy needed before each cell",rows:["Top","Middle","Bottom"],columns:["Left","Center","Right"],
+    frames:[
+      frame("· · ·  · · ·  · · 2",[8],"A final loss of 1 requires 2 on entry."),
+      frame("· · ·  · · ·  1 4 2",[6,7],"Backtrack along the only available direction.",[8]),
+      frame("· · ·  3 6 1  1 4 2",[3,4,5],"At the center, going right is cheaper than going down.",[6,7,8]),
+      frame("· 4 7  3 6 1  1 4 2",[1,2],"The top middle bonus reduces a requirement of 6 to 4.",[4,5]),
+      frame("6 4 7  3 6 1  1 4 2",[0],"Choose the smaller neighbor and compensate for the first loss.",[1,3]),
+    ],
+  },
   "monotone-deque-jumps":{
     title:"Best score and previous tile",rows:["Score","From"],columns:["0","1","2","3","4","5"],
     frames:[
