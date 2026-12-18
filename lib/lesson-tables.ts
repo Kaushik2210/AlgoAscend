@@ -8,6 +8,16 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "egg-drop-coverage":{
+    title:"Floors covered by moves and eggs",rows:["0","1","2","3","4"],columns:["0 eggs","1 egg","2 eggs"],
+    frames:[
+      frame("0 0 0  0 · ·  0 · ·  0 · ·  0 · ·",[0,1,2],"The top row and left column have no testing capacity."),
+      frame("0 0 0  0 1 1  0 · ·  0 · ·  0 · ·",[4,5],"The first test adds one floor.",[0,1,2]),
+      frame("0 0 0  0 1 1  0 2 3  0 · ·  0 · ·",[8],"One lower floor and one upper floor surround the test.",[4,5]),
+      frame("0 0 0  0 1 1  0 2 3  0 3 6  0 · ·",[11],"Two floors below and three above make 2 + 1 + 3.",[7,8]),
+      frame("0 0 0  0 1 1  0 2 3  0 3 6  0 4 10",[14],"Three floors below and six above cover the ten-floor building.",[10,11]),
+    ],
+  },
   "palindrome-cut-budget":{
     title:"Minimum pieces by prefix length",rows:["Pieces"],columns:["0","1","2","3","4","5"],
     frames:[

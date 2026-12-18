@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "egg-drop-coverage":ask(4,"With four drops and two eggs, how many floors can you resolve?",["9","10","12"],"10","Use both adjacent entries from the previous row and include the test floor.","A break covers 3 lower floors and survival covers 6 above. Add the test itself for 10."),
   "virtual-source-mst":ask(2,"Town 2 has water. Which purchase should come next?",["Well at 1","Pipe 2–1","Pipe 2–3"],"Pipe 2–1","Compare all offers that leave the supplied set.","The pipe to 1 costs just 1, the smallest available price."),
   "coin-change-dp":ask(2,"Using coins 1, 3 and 4, how few coins can make 6?",["3","2","1"],"2",
     "Try two copies of the same coin.","Two 3s make 6. No single available coin does."),
