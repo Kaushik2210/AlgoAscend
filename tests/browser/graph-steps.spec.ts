@@ -1,6 +1,20 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+test("Johnson's reduced costs appear together in the graph and the pinned edge list",async ({page})=>{
+  await page.setViewportSize({width:320,height:850});
+  await page.goto("/learn/johnson-reweighting#trace");
+  const graph=page.getByRole("group",{name:"Interactive graph"});
+  await graph.getByRole("button",{name:"Inspect vertex 1"}).press("Enter");
+  await expect(graph).toContainText("1 → 2 (-3)");
+  await page.getByRole("button",{name:"Go to step 3"}).click();
+  await expect(graph.getByRole("img")).toHaveAccessibleName(/1 → 2 \(0\)/);
+  await expect(graph).toContainText("1 → 2 (0)");
+  await page.getByRole("button",{name:"Go to step 5"}).click();
+  await expect(graph).toContainText("1 → 2 (-3)");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
+});
+
 test("a pinned workflow state reports its outgoing transitions as the queue drains",async ({page})=>{
   await page.goto("/learn/safe-workflow-states#trace");
   const graph = page.getByRole("group",{name:"Interactive graph"});

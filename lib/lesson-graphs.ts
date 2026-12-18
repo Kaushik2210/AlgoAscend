@@ -7,6 +7,7 @@ type GraphStep = {
   focus: string[];
   via: number[];
   values?: string[];
+  weights?: number[];
   count?: number;
   rejected?: number[];
   reverse?: boolean;
@@ -35,6 +36,17 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "johnson-reweighting":{
+    labels:four,points:diamond,directed:true,metric:"Potential",
+    edges:[["0","1",4],["0","2",5],["1","2",-3],["1","3",6],["2","3",2]],
+    frames:[
+      step("The negative edge is highlighted. Start with zero potentials.",["1","2"],[2],{values:["0","0","0","0"]}),
+      step("Bellman–Ford lowers the potentials at 2 and 3.",["2","3"],[2,4],{values:["0","0","-3","-1"]}),
+      step("Read the new edge labels. Both highlighted edges now cost zero.",["1","2","3"],[2,4],{values:["0","0","-3","-1"],weights:[4,8,0,7,0]}),
+      step("The highlighted route has reduced cost 4.",["3"],[0,2,4],{values:["0","0","-3","-1"],weights:[4,8,0,7,0]}),
+      step("Original labels restored. The same route costs 3.",["0","3"],[0,2,4],{values:["0","0","-3","-1"]}),
+    ],
+  },
   "virtual-source-mst":{
     labels:["S","1","2","3"],points:[[170,34],[40,162],[170,162],[300,162]],
     edges:[["S","1",5],["S","2",4],["S","3",6],["1","2",1],["2","3",2]],

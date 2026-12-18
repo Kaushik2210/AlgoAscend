@@ -7,7 +7,8 @@ import styles from "./graph-steps.module.css";
 export function GraphSteps({graph, index}: {graph: LessonGraph; index:number}) {
   const [selected, select] = useState<string | null>(null);
   const frame = graph.frames[index];
-  const edges = graph.edges.slice(0, frame.count ?? graph.edges.length).map(([a,b,weight,both], i) => {
+  const edges = graph.edges.slice(0, frame.count ?? graph.edges.length).map(([a,b,original,both], i) => {
+    const weight = frame.weights?.[i] ?? original;
     const [from,to] = frame.reverse ? [b,a] : [a,b];
     const rejected = frame.rejected?.includes(i);
     const highlighted = frame.via.includes(i);

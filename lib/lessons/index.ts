@@ -171,6 +171,7 @@ import { interviewRouting } from "./interviewRouting.ts";
 import { interviewPartitions } from "./interviewPartitions.ts";
 import { virtualWater } from "./virtualWater.ts";
 import { eggCoverage } from "./eggCoverage.ts";
+import { johnsonPaths } from "./johnsonPaths.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -259,4 +260,5 @@ export const publishedTopics = [
   ...interviewPartitions,
   ...virtualWater,
   ...eggCoverage,
+  ...johnsonPaths,
 ];
