@@ -36,6 +36,17 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "keys-and-doors":{
+    labels:four,points:[[34,114],[154,114],[207,35],[302,152]],metric:"Steps",
+    edges:[["0","1"],["1","2"],["1","3","K"]],
+    frames:[
+      step("Start without the key. K marks the locked corridor.",["0"],[],{values:["0","·","·","·"],rejected:[2]}),
+      step("At room 1 the locked door blocks the direct exit.",["1"],[0],{values:["0","1","·","·"],rejected:[2]}),
+      step("Collect the key at 2. Labels now show visits with the key.",["2"],[1],{values:["·","·","2","·"]}),
+      step("Revisit 1 with the key. This is a new BFS state.",["1"],[1],{values:["·","3","2","·"]}),
+      step("Both 0 and the exit are reachable in four steps with the key.",["3"],[2],{values:["4","3","2","4"]}),
+    ],
+  },
   "shared-delivery-route":{
     labels:four,points:[[36,35],[36,165],[157,100],[305,100]],directed:true,metric:"Cost",
     edges:[["0","2",3],["1","2",2],["2","3",4],["0","3",6],["1","3",7]],

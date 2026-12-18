@@ -182,6 +182,7 @@ import { wildcardDP } from "./wildcardDP.ts";
 import { graphDominators } from "./graphDominators.ts";
 import { optimalSearchTree } from "./optimalSearchTree.ts";
 import { sharedDelivery } from "./sharedDelivery.ts";
+import { keyDoorRoute } from "./keyDoorRoute.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -281,4 +282,5 @@ export const publishedTopics = [
   ...graphDominators,
   ...optimalSearchTree,
   ...sharedDelivery,
+  ...keyDoorRoute,
 ];
