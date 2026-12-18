@@ -36,6 +36,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "ticket-itinerary":{
+    labels:three,points:triangle,directed:true,metric:"Unused exits",
+    edges:[["0","1"],["0","2"],["2","0"]],
+    frames:[
+      step("City 0 has a choice of two exits.",["0"],[0,1],{values:["2","0","1"]}),
+      step("The smallest destination has no exit.",["1"],[0],{values:["1","0","1"]}),
+      step("Reserve 1 for the end and use both tickets on the return trip.",["0","2"],[1,2],{values:["0","0","0"]}),
+      step("The loop comes first and the one-way ticket comes last.",["0","1"],[1,2,0],{values:["0","0","0"]}),
+    ],
+  },
   "timetable-route":{
     labels:four,points:diamond,directed:true,metric:"Arrival",
     edges:[["0","1",1],["1","3",5],["0","2",1],["2","3",4]],

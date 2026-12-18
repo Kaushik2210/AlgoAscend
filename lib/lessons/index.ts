@@ -174,6 +174,7 @@ import { eggCoverage } from "./eggCoverage.ts";
 import { johnsonPaths } from "./johnsonPaths.ts";
 import { dequeJumps } from "./dequeJumps.ts";
 import { timetableRoute } from "./timetableRoute.ts";
+import { ticketItinerary } from "./ticketItinerary.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -265,4 +266,5 @@ export const publishedTopics = [
   ...johnsonPaths,
   ...dequeJumps,
   ...timetableRoute,
+  ...ticketItinerary,
 ];
