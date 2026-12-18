@@ -36,6 +36,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "reverse-edge-deletions":{
+    labels:four,points:tail,metric:"Group",
+    edges:[["0","1"],["1","2"],["2","3"],["2","0"]],
+    frames:[
+      step("One road survives. Group labels use the smallest vertex in each group.",["0","1"],[0],{count:1,values:["0","0","2","3"]}),
+      step("Join 2 to the group containing 0 and 1.",["1","2"],[1],{count:2,values:["0","0","0","3"]}),
+      step("The bridge to 3 joins the last two groups.",["2","3"],[2],{count:3,values:["0","0","0","0"]}),
+      step("The triangle closes without a change of group.",["2","0"],[3],{count:4,values:["0","0","0","0"]}),
+    ],
+  },
   "ticket-itinerary":{
     labels:three,points:triangle,directed:true,metric:"Unused exits",
     edges:[["0","1"],["0","2"],["2","0"]],

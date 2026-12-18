@@ -177,6 +177,7 @@ import { timetableRoute } from "./timetableRoute.ts";
 import { ticketItinerary } from "./ticketItinerary.ts";
 import { startEnergy } from "./startEnergy.ts";
 import { subsequenceEmbeddings } from "./subsequenceEmbeddings.ts";
+import { reverseEdges } from "./reverseEdges.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -271,4 +272,5 @@ export const publishedTopics = [
   ...ticketItinerary,
   ...startEnergy,
   ...subsequenceEmbeddings,
+  ...reverseEdges,
 ];
