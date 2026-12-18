@@ -36,6 +36,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "shared-delivery-route":{
+    labels:four,points:[[36,35],[36,165],[157,100],[305,100]],directed:true,metric:"Cost",
+    edges:[["0","2",3],["1","2",2],["2","3",4],["0","3",6],["1","3",7]],
+    frames:[
+      step("Minimum cost from depot 0 to each vertex.",["0"],[0,3],{values:["0","∞","3","6"]}),
+      step("From depot 1 the two-edge route to 3 beats the direct road.",["1"],[1,2],{values:["∞","0","2","6"]}),
+      step("Reverse all arrows and start at 3 to price the shared tail.",["3"],[3,2,1],{reverse:true,values:["6","6","4","0"]}),
+      step("Compare total costs for meeting at 2 or 3. A dash means the depots cannot both get there.",["2"],[0,1,2],{values:["—","—","9","12"]}),
+    ],
+  },
   "graph-dominators":{
     labels:["0","1","2","3","4"],points:[[34,100],[119,36],[119,164],[206,100],[305,100]],directed:true,metric:"Candidates",
     edges:[["0","1"],["0","2"],["1","3"],["2","3"],["3","4"],["4","3"]],
