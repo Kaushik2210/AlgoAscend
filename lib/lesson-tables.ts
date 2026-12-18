@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "shift-partition":{
+    title:"Minimum total by shifts and jobs finished",rows:["1 shift","2 shifts"],columns:["1","2","3","4","5"],
+    frames:[
+      frame("6 6 6 7 7  — · · · ·",[0,1,2,3,4],"With one shift, track the largest load in each prefix."),
+      frame("6 6 6 7 7  — 8 10 · ·",[6,7],"Split the first three jobs after job 1 or job 2. Both cost 10.",[0,1]),
+      frame("6 6 6 7 7  — 8 10 13 ·",[8],"Every legal second shift ending at job 4 includes the 7.",[0,1,2]),
+      frame("6 6 6 7 7  — 8 10 13 10",[9],"End the first shift after job 4 and pay just 3 for the second shift.",[3]),
+    ],
+  },
   "burst-balloons":{
     title:"Best reward by first and last balloon",rows:["A","B","C"],columns:["A","B","C"],
     frames:[

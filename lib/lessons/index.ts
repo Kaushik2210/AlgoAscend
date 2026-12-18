@@ -184,6 +184,7 @@ import { optimalSearchTree } from "./optimalSearchTree.ts";
 import { sharedDelivery } from "./sharedDelivery.ts";
 import { keyDoorRoute } from "./keyDoorRoute.ts";
 import { burstBalloons } from "./burstBalloons.ts";
+import { shiftPartition } from "./shiftPartition.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -285,4 +286,5 @@ export const publishedTopics = [
   ...sharedDelivery,
   ...keyDoorRoute,
   ...burstBalloons,
+  ...shiftPartition,
 ];
