@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "burst-balloons":{
+    title:"Best reward by first and last balloon",rows:["A","B","C"],columns:["A","B","C"],
+    frames:[
+      frame("3 · ·  — 15 ·  — — 5",[0,4,8],"Single removals use the two original neighbors."),
+      frame("3 30 ·  — 15 ·  — — 5",[1],"Leave A until last in A through B. C remains outside.",[4]),
+      frame("3 30 ·  — 15 30  — — 5",[5],"Leave C until last in B through C. A remains outside.",[4]),
+      frame("3 30 35  — 15 30  — — 5",[2],"Remove A and B optimally, then collect 5 for C.",[1]),
+    ],
+  },
   "optimal-search-tree":{
     title:"Minimum search cost by first and last key",rows:["A","B","C"],columns:["A","B","C"],
     frames:[

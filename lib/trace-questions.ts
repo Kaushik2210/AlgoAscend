@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "burst-balloons":ask(3,"Which balloon should be last in the full interval?",["A (3)","B (1)","C (5)"],"C (5)","The final balloon has virtual neighbors of 1. Add its value to the two completed sides.","Finishing with A earns 30 + 3. B gives 3 + 5 + 1. C gives 30 + 5, the largest total."),
   "keys-and-doors":ask(3,"After picking up the key at 2, which room should enter the queue next?",["Room 0","Room 1","Room 3"],"Room 1","Room 2 has only one neighbor. Think about what changed since the previous visit.","The earlier visit to 1 was without the key. Reaching 1 with the key unlocks a new exit."),
   "shared-delivery-route":ask(3,"If the two deliveries meet at 2, what is the total bill?",["9","12","13"],"9","Add the two depot-to-2 distances and pay for 2 → 3 once.","The two approaches cost 3 and 2. Sharing the final road adds 4 once, giving 9."),
   "optimal-search-tree":ask(3,"All three keys get 12 searches in total. Which root gives the smallest cost?",["A","B","C"],"C","Compare the costs of the subtrees left over when each key is removed.","Choosing A leaves 10. Choosing B leaves 4 + 6. Choosing C leaves 8, so its total is 12 + 8 = 20."),
