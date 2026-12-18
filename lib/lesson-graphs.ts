@@ -7,6 +7,7 @@ type GraphStep = {
   focus: string[];
   via: number[];
   values?: string[];
+  metric?: string;
   weights?: number[];
   count?: number;
   rejected?: number[];
@@ -37,24 +38,24 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 
 export const lessonGraphs: Record<string, LessonGraph> = {
   "keys-and-doors":{
-    labels:four,points:[[34,114],[154,114],[207,35],[302,152]],metric:"Steps",
+    labels:four,points:[[34,114],[154,114],[207,35],[302,152]],metric:"Steps without key",
     edges:[["0","1"],["1","2"],["1","3","K"]],
     frames:[
       step("Start without the key. K marks the locked corridor.",["0"],[],{values:["0","·","·","·"],rejected:[2]}),
       step("At room 1 the locked door blocks the direct exit.",["1"],[0],{values:["0","1","·","·"],rejected:[2]}),
-      step("Collect the key at 2. Labels now show visits with the key.",["2"],[1],{values:["·","·","2","·"]}),
-      step("Revisit 1 with the key. This is a new BFS state.",["1"],[1],{values:["·","3","2","·"]}),
-      step("Both 0 and the exit are reachable in four steps with the key.",["3"],[2],{values:["4","3","2","4"]}),
+      step("Collect the key at 2. Labels now show visits with the key.",["2"],[1],{metric:"Steps with key",values:["·","·","2","·"]}),
+      step("Revisit 1 with the key. This is a new BFS state.",["1"],[1],{metric:"Steps with key",values:["·","3","2","·"]}),
+      step("Both 0 and the exit are reachable in four steps with the key.",["3"],[2],{metric:"Steps with key",values:["4","3","2","4"]}),
     ],
   },
   "shared-delivery-route":{
     labels:four,points:[[36,35],[36,165],[157,100],[305,100]],directed:true,metric:"Cost",
     edges:[["0","2",3],["1","2",2],["2","3",4],["0","3",6],["1","3",7]],
     frames:[
-      step("Minimum cost from depot 0 to each vertex.",["0"],[0,3],{values:["0","∞","3","6"]}),
-      step("From depot 1 the two-edge route to 3 beats the direct road.",["1"],[1,2],{values:["∞","0","2","6"]}),
-      step("Reverse all arrows and start at 3 to price the shared tail.",["3"],[3,2,1],{reverse:true,values:["6","6","4","0"]}),
-      step("Compare total costs for meeting at 2 or 3. A dash means the depots cannot both get there.",["2"],[0,1,2],{values:["—","—","9","12"]}),
+      step("Minimum cost from depot 0 to each vertex.",["0"],[0,3],{metric:"Cost from 0",values:["0","∞","3","6"]}),
+      step("From depot 1 the two-edge route to 3 beats the direct road.",["1"],[1,2],{metric:"Cost from 1",values:["∞","0","2","6"]}),
+      step("Reverse all arrows and start at 3 to price the shared tail.",["3"],[3,2,1],{reverse:true,metric:"Cost to 3",values:["6","6","4","0"]}),
+      step("Compare total costs for meeting at 2 or 3. A dash means the depots cannot both get there.",["2"],[0,1,2],{metric:"Trip total",values:["—","—","9","12"]}),
     ],
   },
   "graph-dominators":{

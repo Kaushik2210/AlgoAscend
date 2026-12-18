@@ -18,7 +18,9 @@ export function GraphSteps({graph, index}: {graph: LessonGraph; index:number}) {
   });
   const incident = edges.filter(edge => edge.from === selected || edge.to === selected);
   const value = selected !== null ? frame.values?.[graph.labels.indexOf(selected)] : undefined;
-  const destination = graph.metric === "Distance" || graph.metric?.startsWith("Cost from ");
+  const metric = frame.metric ?? graph.metric;
+  const destination = metric === "Distance" || metric?.startsWith("Cost from ");
+  const reading = value === "·" ? "not reached" : value === "—" ? "unavailable" : value;
   return <div className={styles.graph} role="group" aria-label="Interactive graph">
     <div className={styles.stage}>
       <svg viewBox="0 0 340 200" role="img" aria-label={`${frame.note} Edges: ${edges.map(e=>e.label).join(", ") || "none"}.`}>
@@ -66,14 +68,15 @@ export function GraphSteps({graph, index}: {graph: LessonGraph; index:number}) {
     </div>
     <div className={styles.key}>
       <span>Focus{frame.focus.length ? ` · ${frame.focus.join(", ")}` : " · entire graph"}</span>
-      {graph.metric && <span>{graph.metric} below vertex</span>}
+      {metric && <span>{metric} below vertex</span>}
       {frame.rejected?.length && <span>Dashed · excluded</span>}
     </div>
     <p className={styles.note}>{frame.note}</p>
     <div className={styles.inspect} aria-live="polite" aria-atomic="true">
       {selected === null ? "Select a vertex to inspect its connections." :
         <><strong>{value === undefined ? `Vertex ${selected}` : destination ?
-          `${graph.metric} to ${selected} is ${value}` : `Vertex ${selected} · ${graph.metric} ${value}`}</strong>
+          `${metric} to ${selected} is ${reading}` : metric?.startsWith("Cost to ") ?
+          `${metric} from ${selected} is ${reading}` : `Vertex ${selected} · ${metric} ${reading}`}</strong>
           <div>{incident.length ? incident.map(edge => edge.label + (edge.rejected ? " (excluded)" : "")).join(" · ") : "No incident edges"}</div>
         </>}
     </div>

@@ -1,6 +1,35 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+test("pinned vertices explain changes in the distance being tracked",async ({page})=>{
+  await page.setViewportSize({width:320,height:850});
+  const graph=page.getByRole("group",{name:"Interactive graph"});
+  const details=graph.locator('[aria-live="polite"]');
+  const step=(n:number)=>page.getByRole("button",{name:"Go to step "+n,exact:true}).click();
+  await page.goto("/learn/keys-and-doors#trace");
+  await graph.getByRole("button",{name:"Inspect vertex 1"}).press("Enter");
+  await step(2);
+  await expect(details).toContainText("Steps without key 1");
+  await step(3);
+  await expect(graph).toContainText("Steps with key below vertex");
+  await expect(details).toContainText("Steps with key not reached");
+  await step(4);
+  await expect(details).toContainText("Steps with key 3");
+  await page.goto("/learn/shared-delivery-route#trace");
+  await graph.getByRole("button",{name:"Inspect vertex 2"}).press("Enter");
+  await expect(details).toContainText("Cost from 0 to 2 is 3");
+  await step(2);
+  await expect(details).toContainText("Cost from 1 to 2 is 2");
+  await step(3);
+  await expect(details).toContainText("Cost to 3 from 2 is 4");
+  await expect(details).toContainText("3 → 2");
+  await step(4);
+  await expect(details).toContainText("Trip total 9");
+  await graph.getByRole("button",{name:"Inspect vertex 0"}).press("Enter");
+  await expect(details).toContainText("Trip total unavailable");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
+});
+
 test("Johnson's reduced costs appear together in the graph and the pinned edge list",async ({page})=>{
   await page.setViewportSize({width:320,height:850});
   await page.goto("/learn/johnson-reweighting#trace");

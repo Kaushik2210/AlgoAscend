@@ -24,7 +24,7 @@ export const keyDoorRoute = defineTopics([{
   edgeCases:["Starting at the exit needs no moves.","There may be an unlocked route that skips the key entirely.","A key behind its own locked door cannot be collected from outside."],
   revision:"Explain the two different states at room 1 in the example and list their legal exits.",
   further:"Replace the flag with a bit mask for several keys and derive the new state count.",
-  quiz:{question:"With one reusable key and n rooms, how many distinct states can the queue ever receive?",answers:["At most n","At most 2n","At most n squared for every n"],correct:1,feedback:"Each room has two possible key flags. Marking pairs on discovery bounds all enqueues by 2n."},
+  quiz:{question:"With one reusable key and n rooms, how many slots hold one distance per room and key flag?",answers:["n","2n","3n"],correct:1,feedback:"Each room has two possible key flags. Marking pairs on discovery bounds all enqueues by 2n."},
   practice:{
     title:"Escape through locked corridors",
     description:"Start in room 0 and reach room n−1 in the fewest corridor crossings. Each undirected corridor is open or locked. Picking up the key in room k is automatic, including at the start. It opens every locked corridor and stays with you. You may revisit rooms.",
