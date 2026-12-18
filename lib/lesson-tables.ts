@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "optimal-search-tree":{
+    title:"Minimum search cost by first and last key",rows:["A","B","C"],columns:["A","B","C"],
+    frames:[
+      frame("4 · ·  — 2 ·  — — 6",[0,4,8],"A single key needs one comparison per search."),
+      frame("4 8 ·  — 2 ·  — — 6",[1],"Place A above B to charge only B twice.",[0,4]),
+      frame("4 8 ·  — 2 10  — — 6",[5],"Place C above B in the second pair.",[4,8]),
+      frame("4 8 20  — 2 10  — — 6",[2],"Choose C as root and reuse the A through B interval.",[1]),
+    ],
+  },
   "wildcard-prefix-dp":{
     title:"Text prefixes against pattern prefixes",rows:["Empty","a","ab","aba","abac"],columns:["Empty","a","a*","a*c"],
     frames:[
