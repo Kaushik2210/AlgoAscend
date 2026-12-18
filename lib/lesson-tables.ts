@@ -8,6 +8,16 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "subsequence-embeddings":{
+    title:"Ways to form each target prefix",rows:["Empty","bab","babg","babgba","babgbag"],columns:["Empty","b","ba","bag"],
+    frames:[
+      frame("1 0 0 0  · · · ·  · · · ·  · · · ·  · · · ·",[0],"The empty selection contributes one way."),
+      frame("1 0 0 0  1 2 1 0  · · · ·  · · · ·  · · · ·",[5,6],"Two starting indices give just one ordered pair.",[0]),
+      frame("1 0 0 0  1 2 1 0  1 2 1 1  · · · ·  · · · ·",[11],"Append g to the one existing pair.",[6,7]),
+      frame("1 0 0 0  1 2 1 0  1 2 1 1  1 3 4 1  · · · ·",[13,14],"A new b makes three starts. The new a extends all three.",[9,10]),
+      frame("1 0 0 0  1 2 1 0  1 2 1 1  1 3 4 1  1 3 4 5",[19],"One earlier match plus four that use the final g.",[14,15]),
+    ],
+  },
   "minimum-start-energy":{
     title:"Energy needed before each cell",rows:["Top","Middle","Bottom"],columns:["Left","Center","Right"],
     frames:[

@@ -176,6 +176,7 @@ import { dequeJumps } from "./dequeJumps.ts";
 import { timetableRoute } from "./timetableRoute.ts";
 import { ticketItinerary } from "./ticketItinerary.ts";
 import { startEnergy } from "./startEnergy.ts";
+import { subsequenceEmbeddings } from "./subsequenceEmbeddings.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -269,4 +270,5 @@ export const publishedTopics = [
   ...timetableRoute,
   ...ticketItinerary,
   ...startEnergy,
+  ...subsequenceEmbeddings,
 ];
