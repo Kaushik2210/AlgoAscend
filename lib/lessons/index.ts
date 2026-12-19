@@ -190,6 +190,7 @@ import { booleanGroups } from "./booleanGroups.ts";
 import { graphGirth } from "./graphGirth.ts";
 import { arithmeticCount } from "./arithmeticCount.ts";
 import { reverseRoute } from "./reverseRoute.ts";
+import { allStations } from "./allStations.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -297,4 +298,5 @@ export const publishedTopics = [
   ...graphGirth,
   ...arithmeticCount,
   ...reverseRoute,
+  ...allStations,
 ];

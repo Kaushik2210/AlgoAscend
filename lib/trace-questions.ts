@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "visit-every-station":ask(3,"After reaching 2, which station must this walk visit next?",["0","1","3"],"1","Inspect the neighbors of 2. You can revisit a station with a new set of visited vertices.","The only way out is through 1. Returning with 2 marked gives a different state at the hub."),
   "reverse-road-route":ask(2,"What flip count does the route through 1 give vertex 3?",["0","1","2"],"1","Read the arrow from 1 toward 3. Its price is added to the current cost at 1.","The edge 0 → 1 is free. The original road 3 → 1 needs exactly one flip."),
   "arithmetic-subsequences":ask(3,"How many new sequences of length at least three end at 8?",["1","2","3"],"2","Look at the difference +2 count ending at 6. Each existing sequence can take one more step.","Extend 4, 6 and 2, 4, 6. The new pair 6, 8 is too short to score yet."),
   "undirected-girth":ask(3,"From root 1, what length does the extra edge 2–3 produce?",["2","3","5"],"3","Count one edge for the connection itself and add the two distances from 1.","Both vertices are one step from 1. Closing the gap gives 1 + 1 + 1 = 3."),

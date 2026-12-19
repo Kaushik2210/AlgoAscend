@@ -37,6 +37,17 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "visit-every-station":{
+    labels:four,points:[[35,102],[165,102],[294,36],[294,164]],metric:"Visited",
+    edges:[["0","1"],["1","2"],["1","3"]],
+    frames:[
+      step("Start at 0. A 1 means the station has already been visited on this walk.",["0"],[],{values:["1","0","0","0"]}),
+      step("Travel to the central station 1.",["1"],[0],{values:["1","1","0","0"]}),
+      step("Follow one shortest branch to 2. The other leaf still needs a visit.",["2"],[1],{values:["1","1","1","0"]}),
+      step("Return to the hub with an extra station in the visited set.",["1"],[1],{values:["1","1","1","0"]}),
+      step("Finish at 3 after four crossings. Every station is marked.",["3"],[2],{values:["1","1","1","1"]}),
+    ],
+  },
   "reverse-road-route":{
     labels:four,points:diamond,directed:true,metric:"Flips",
     edges:[["0","1",0],["3","1",0],["2","0",0],["3","2",0],["1","0",1],["1","3",1],["0","2",1],["2","3",1]],
