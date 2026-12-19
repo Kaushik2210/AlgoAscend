@@ -39,6 +39,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "route-before-deadline":{
+    labels:four,points:diamond,directed:true,metric:"Best fee",
+    edges:[["0","1",6],["0","2",1],["2","1",1],["1","3",1],["2","3",9]],
+    frames:[
+      step("Arrows show fees. Start with four minutes available.",["0"],[],{values:["0","∞","∞","∞"]}),
+      step("By minute 2 the fast arrival at 1 and the cheap arrival at 2 are both available.",["1","2"],[0,1],{values:["0","6","1","∞"]}),
+      step("By minute 3 the fast path has delivered for 7. A cheaper arrival at 1 is now possible.",["1","3"],[2,3],{values:["0","2","1","7"]}),
+      step("The later arrival at 1 misses the deadline. Trace the earlier route that costs 7.",["0","1","3"],[0,3],{values:["0","2","1","7"]}),
+    ],
+  },
   "two-way-bridges":{
     labels:four,points:tail,edges:[["0","1"],["1","2"],["2","0"],["2","3"]],
     frames:[
