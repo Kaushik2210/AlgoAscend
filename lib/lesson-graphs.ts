@@ -37,6 +37,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "reverse-road-route":{
+    labels:four,points:diamond,directed:true,metric:"Flips",
+    edges:[["0","1",0],["3","1",0],["2","0",0],["3","2",0],["1","0",1],["1","3",1],["0","2",1],["2","3",1]],
+    frames:[
+      step("Each input arrow is free. The opposite arrow costs one reversal.",["0"],[],{values:["0","∞","∞","∞"]}),
+      step("Going to 1 is free. Reaching 2 requires a reversal.",["0"],[0,6],{values:["0","0","1","∞"]}),
+      step("Use the paid direction from 1 to 3 to reach the target.",["1"],[5],{values:["0","0","1","1"]}),
+      step("The two roads through 2 would both need flipping. Keep the route through 1.",["3"],[0,5],{values:["0","0","1","1"]}),
+    ],
+  },
   "undirected-girth":{
     labels:four,points:[[34,101],[124,101],[275,36],[275,164]],metric:"Distance",
     edges:[["0","1"],["1","2"],["1","3"],["2","3"]],

@@ -189,6 +189,7 @@ import { dagCover } from "./dagCover.ts";
 import { booleanGroups } from "./booleanGroups.ts";
 import { graphGirth } from "./graphGirth.ts";
 import { arithmeticCount } from "./arithmeticCount.ts";
+import { reverseRoute } from "./reverseRoute.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -295,4 +296,5 @@ export const publishedTopics = [
   ...booleanGroups,
   ...graphGirth,
   ...arithmeticCount,
+  ...reverseRoute,
 ];
