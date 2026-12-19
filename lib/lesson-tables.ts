@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "one-mismatch-window":{
+    title:"Suffix lengths along the main diagonal",rows:["Exact","≤1 error"],columns:["1 a=a","2 b≠x","3 c=c","4 a=a"],
+    frames:[
+      frame("1 · · ·  1 · · ·",[0,4],"The first pair matches, so both suffixes reach length one."),
+      frame("1 0 · ·  1 2 · ·",[1,5],"Spend the mismatch on b and x. Only the earlier exact run may extend.",[0]),
+      frame("1 0 1 ·  1 2 3 ·",[2,6],"Matching c extends the two lengths independently.",[1,5]),
+      frame("1 0 1 2  1 2 3 4",[3,7],"The final a grows the exact run to two and the tolerant run to four.",[2,6]),
+    ],
+  },
   "arithmetic-subsequences":{
     title:"Sequences by difference and ending value",rows:["+2","+4","+6","Total"],columns:["2","4","6","8"],
     frames:[
