@@ -192,6 +192,7 @@ import { arithmeticCount } from "./arithmeticCount.ts";
 import { reverseRoute } from "./reverseRoute.ts";
 import { allStations } from "./allStations.ts";
 import { oneMismatch } from "./oneMismatch.ts";
+import { tradeLimit } from "./tradeLimit.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -301,4 +302,5 @@ export const publishedTopics = [
   ...reverseRoute,
   ...allStations,
   ...oneMismatch,
+  ...tradeLimit,
 ];

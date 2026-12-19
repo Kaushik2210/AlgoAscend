@@ -8,6 +8,16 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "limited-trades":{
+    title:"Best balance after each day",rows:["Hold 1","Sell 1","Hold 2","Sell 2"],columns:["D1","D2","D3","D4","D5"],
+    frames:[
+      frame("-2 · · · ·  0 · · · ·  -2 · · · ·  0 · · · ·",[0,10],"The first purchase costs 2. A sale is optional, so resting still pays zero."),
+      frame("-2 -2 · · ·  0 4 · · ·  -2 -2 · · ·  0 4 · · ·",[6,16],"Both budgets allow a sale at 6 after buying at 2.",[0,10]),
+      frame("-2 -2 -1 · ·  0 4 4 · ·  -2 -2 3 · ·  0 4 4 · ·",[2,12],"After taking 4 profit, pay 1 to hold another token.",[6]),
+      frame("-2 -2 -1 -1 ·  0 4 4 4 ·  -2 -2 3 3 ·  0 4 4 6 ·",[18],"Selling at 3 raises the two-trade profit to 6.",[12]),
+      frame("-2 -2 -1 -1 -1  0 4 4 4 5  -2 -2 3 3 3  0 4 4 6 9",[19],"Wait for 6 and the previous holding balance of 3 becomes 9.",[13,18]),
+    ],
+  },
   "one-mismatch-window":{
     title:"Suffix lengths along the main diagonal",rows:["Exact","≤1 error"],columns:["1 a=a","2 b≠x","3 c=c","4 a=a"],
     frames:[
