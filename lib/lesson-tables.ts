@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "shortest-common-supersequence":{
+    title:"Shortest length for the two remaining suffixes",rows:["ab","b","∅"],columns:["ac","c","∅"],
+    frames:[
+      frame("· · 2  · · 1  2 1 0",[2,5,6,7,8],"An empty suffix leaves exactly the other suffix to copy."),
+      frame("· · 2  · 2 1  2 1 0",[4],"For b and c, either first letter gives length two.",[5,7]),
+      frame("· 3 2  3 2 1  2 1 0",[1,3],"Both off-diagonal subproblems need three characters.",[2,4,6]),
+      frame("3 3 2  3 2 1  2 1 0",[0],"Share the initial a and follow the diagonal. Break the next tie with b.",[4]),
+    ],
+  },
   "distinct-subsequence-strings":{
     title:"Counts after each prefix",rows:["Removed","All","Nonempty"],columns:["∅","a","ab","abc","abca"],
     frames:[

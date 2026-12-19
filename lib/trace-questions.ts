@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "shortest-common-supersequence":ask(3,"Both suffixes begin with a. Which cell gives the remaining length after emitting it?",["b and c","ab and c","b and ac"],"b and c","A single output letter can consume the leading a in both inputs.","Both suffixes advance. The cell for b and c needs two more letters, giving total length three."),
   "two-way-bridges":ask(3,"Which direction on the remaining triangle edge lets every vertex in the triangle reach 0?",["0 → 2","2 → 0","Either"],"2 → 0","Start at 1 and follow the existing arrows. Which way lets you finish the trip?","Only 2 → 0 completes the directed cycle 0 → 1 → 2 → 0."),
   "distinct-subsequence-strings":ask(3,"After the final a, how many distinct nonempty strings remain?",["14","15","16"],"14","Double the count including the empty string. Remove the repeated a and exclude the empty string.","Twice 8 gives 16. The single-letter a appears in both groups. Subtract that duplicate and the empty string to get 14."),
   "unique-spanning-tree":ask(3,"After omitting 2–3, what is the cheapest complete tree cost?",["3","6","9"],"6","Vertex 3 is still outside the tree. Add the price of its remaining connection.","The two earlier choices cost 3 together. Road 0–3 adds 3 more, tying the original cost."),

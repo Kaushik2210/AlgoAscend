@@ -196,6 +196,7 @@ import { tradeLimit } from "./tradeLimit.ts";
 import { uniqueTree } from "./uniqueTree.ts";
 import { distinctStrings } from "./distinctStrings.ts";
 import { twoWayBridges } from "./twoWayBridges.ts";
+import { commonSupersequence } from "./commonSupersequence.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -309,4 +310,5 @@ export const publishedTopics = [
   ...uniqueTree,
   ...distinctStrings,
   ...twoWayBridges,
+  ...commonSupersequence,
 ];
