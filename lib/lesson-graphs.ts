@@ -6,6 +6,8 @@ type GraphStep = {
   note: string;
   focus: string[];
   via: number[];
+  // In a mixed network, these edges point from their first endpoint to their second.
+  oneWay?: number[];
   values?: string[];
   metric?: string;
   weights?: number[];
@@ -37,6 +39,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "two-way-bridges":{
+    labels:four,points:tail,edges:[["0","1"],["1","2"],["2","0"],["2","3"]],
+    frames:[
+      step("All four roads start open in both directions.",["0"],[],{oneWay:[]}),
+      step("Follow 0 to 1. Turn this tree edge away from the root.",["0","1"],[0],{oneWay:[0]}),
+      step("Continue to 2. Look for a return route to 0.",["1","2"],[1],{oneWay:[0,1]}),
+      step("Close the cycle by pointing the third road back to 0.",["2","0"],[2],{oneWay:[0,1,2]}),
+      step("Road 2–3 is a bridge. It must remain open both ways.",["2","3"],[3],{oneWay:[0,1,2]}),
+    ],
+  },
   "unique-spanning-tree":{
     labels:four,points:square,edges:[["0","1",1],["1","2",2],["2","3",3],["0","3",3],["0","2",6]],
     frames:[

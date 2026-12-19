@@ -1,6 +1,29 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+test("one-way road arrows and pinned connections follow the bridge walkthrough",async ({page})=>{
+  await page.setViewportSize({width:320,height:900});
+  await page.goto("/learn/two-way-bridges#trace");
+  const graph=page.getByRole("group",{name:"Interactive graph"});
+  const details=graph.locator('[aria-live="polite"]');
+  const diagram=graph.getByRole("img");
+  await graph.getByRole("button",{name:"Inspect vertex 2"}).press("Enter");
+  await expect(diagram.locator("path")).toHaveCount(0);
+  await expect(details).toContainText("1 – 2");
+  await page.getByRole("button",{name:"Go to step 3"}).click();
+  await expect(diagram.locator("path")).toHaveCount(2);
+  await expect(details).toContainText("1 → 2");
+  await expect(details).toContainText("2 – 0");
+  await page.getByRole("button",{name:"Go to step 5"}).click();
+  await expect(diagram.locator("path")).toHaveCount(3);
+  await expect(diagram).toHaveAccessibleName(/2 → 0, 2 – 3/);
+  await expect(details).toContainText("2 – 3");
+  await page.getByRole("button",{name:"Restart example"}).click();
+  await expect(diagram.locator("path")).toHaveCount(0);
+  await expect(details).toContainText("2 – 0");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
+});
+
 test("pinned vertices explain changes in the distance being tracked",async ({page})=>{
   await page.setViewportSize({width:320,height:850});
   const graph=page.getByRole("group",{name:"Interactive graph"});

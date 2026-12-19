@@ -195,6 +195,7 @@ import { oneMismatch } from "./oneMismatch.ts";
 import { tradeLimit } from "./tradeLimit.ts";
 import { uniqueTree } from "./uniqueTree.ts";
 import { distinctStrings } from "./distinctStrings.ts";
+import { twoWayBridges } from "./twoWayBridges.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -307,4 +308,5 @@ export const publishedTopics = [
   ...tradeLimit,
   ...uniqueTree,
   ...distinctStrings,
+  ...twoWayBridges,
 ];

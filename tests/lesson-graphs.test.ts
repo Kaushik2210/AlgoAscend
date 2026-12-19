@@ -22,7 +22,7 @@ test("each graph step has consistent labels, targets and visible edges", () => {
     for (const frame of graph.frames) {
       const length = frame.count ?? graph.edges.length;
       assert.ok(length <= graph.edges.length,lesson.id);
-      for (const edge of [...frame.via,...(frame.rejected ?? [])]) assert.ok(edge >= 0 && edge < length,lesson.id);
+      for (const edge of [...frame.via,...(frame.rejected ?? []),...(frame.oneWay ?? [])]) assert.ok(edge >= 0 && edge < length,lesson.id);
       for (const vertex of frame.focus) assert.ok(graph.labels.includes(vertex),lesson.id);
       if (graph.metric) assert.equal(frame.values?.length,graph.labels.length,lesson.id);
     }

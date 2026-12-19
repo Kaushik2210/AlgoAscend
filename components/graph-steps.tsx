@@ -12,9 +12,10 @@ export function GraphSteps({graph, index}: {graph: LessonGraph; index:number}) {
     const [from,to] = frame.reverse ? [b,a] : [a,b];
     const rejected = frame.rejected?.includes(i);
     const highlighted = frame.via.includes(i);
-    const symbol = both ? "↔" : graph.directed ? "→" : "–";
+    const directed = frame.oneWay?.includes(i) ?? graph.directed;
+    const symbol = both ? "↔" : directed ? "→" : "–";
     const label = `${from} ${symbol} ${to}${weight === undefined ? "" : ` (${weight})`}`;
-    return {from,to,both,weight,label,rejected,highlighted};
+    return {from,to,both,directed,weight,label,rejected,highlighted};
   });
   const incident = edges.filter(edge => edge.from === selected || edge.to === selected);
   const value = selected !== null ? frame.values?.[graph.labels.indexOf(selected)] : undefined;
@@ -24,7 +25,7 @@ export function GraphSteps({graph, index}: {graph: LessonGraph; index:number}) {
   return <div className={styles.graph} role="group" aria-label="Interactive graph">
     <div className={styles.stage}>
       <svg viewBox="0 0 340 200" role="img" aria-label={`${frame.note} Edges: ${edges.map(e=>e.label).join(", ") || "none"}.`}>
-        {edges.map(({from,to,both,highlighted,rejected},i) => {
+        {edges.map(({from,to,both,directed,highlighted,rejected},i) => {
           const [x1,y1] = graph.points[graph.labels.indexOf(from)];
           const [x2,y2] = graph.points[graph.labels.indexOf(to)];
           const length = Math.hypot(x2-x1,y2-y1);
@@ -36,7 +37,7 @@ export function GraphSteps({graph, index}: {graph: LessonGraph; index:number}) {
           return <g key={i} className={rejected ? styles.rejected : highlighted ? styles.via : styles.edge}>
             <g transform={`translate(${x1} ${y1}) rotate(${angle}) translate(0 ${offset})`}>
               <line x1={inset} x2={length-inset} stroke="currentColor" strokeWidth={highlighted || rejected ? 4 : 2} strokeDasharray={rejected ? "6 4" : undefined}/>
-              {graph.directed && <path d={arrow} transform={`translate(${length-inset} 0)`}/>}
+              {directed && <path d={arrow} transform={`translate(${length-inset} 0)`}/>}
               {both && <path d={arrow} transform={`translate(${inset} 0) rotate(180)`}/>}
             </g>
           </g>;
@@ -69,6 +70,7 @@ export function GraphSteps({graph, index}: {graph: LessonGraph; index:number}) {
     <div className={styles.key}>
       <span>Focus{frame.focus.length ? ` · ${frame.focus.join(", ")}` : " · entire graph"}</span>
       {metric && <span>{metric} below vertex</span>}
+      {frame.oneWay && <span>Arrows mark one-way roads</span>}
       {frame.rejected?.length && <span>Dashed · excluded</span>}
     </div>
     <p className={styles.note}>{frame.note}</p>
@@ -77,7 +79,8 @@ export function GraphSteps({graph, index}: {graph: LessonGraph; index:number}) {
         <><strong>{value === undefined ? `Vertex ${selected}` : destination ?
           `${metric} to ${selected} is ${reading}` : metric?.startsWith("Cost to ") ?
           `${metric} from ${selected} is ${reading}` : `Vertex ${selected} · ${metric} ${reading}`}</strong>
-          <div>{incident.length ? incident.map(edge => edge.label + (edge.rejected ? " (excluded)" : "")).join(" · ") : "No incident edges"}</div>
+          <div>{incident.length ? incident.map(edge => edge.label + (edge.rejected ? " (excluded)" :
+            frame.oneWay && !edge.directed ? " (two-way)" : "")).join(" · ") : "No incident edges"}</div>
         </>}
     </div>
   </div>;
