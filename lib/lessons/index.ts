@@ -188,6 +188,7 @@ import { shiftPartition } from "./shiftPartition.ts";
 import { dagCover } from "./dagCover.ts";
 import { booleanGroups } from "./booleanGroups.ts";
 import { graphGirth } from "./graphGirth.ts";
+import { arithmeticCount } from "./arithmeticCount.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -293,4 +294,5 @@ export const publishedTopics = [
   ...dagCover,
   ...booleanGroups,
   ...graphGirth,
+  ...arithmeticCount,
 ];

@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "arithmetic-subsequences":{
+    title:"Sequences by difference and ending value",rows:["+2","+4","+6","Total"],columns:["2","4","6","8"],
+    frames:[
+      frame("0 · · ·  0 · · ·  0 · · ·  0 · · ·",[0,4,8,12],"Difference rows count lengths of at least two. Total counts all lengths of at least three so far."),
+      frame("0 1 · ·  0 0 · ·  0 0 · ·  0 0 · ·",[1,13],"Store the first pair for later. The answer stays zero.",[0,12]),
+      frame("0 1 2 ·  0 0 1 ·  0 0 0 ·  0 0 1 ·",[2,6,14],"One extension and a new pair give two entries for difference 2.",[1,13]),
+      frame("0 1 2 3  0 0 1 1  0 0 0 1  0 0 1 3",[3,7,11,15],"Two extensions raise the cumulative answer from one to three.",[2,14]),
+    ],
+  },
   "boolean-parenthesization":{
     title:"True / false counts by first and last operand",rows:["A","B","C","D"],columns:["A","B","C","D"],
     frames:[
