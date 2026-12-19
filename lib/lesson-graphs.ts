@@ -37,6 +37,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "undirected-girth":{
+    labels:four,points:[[34,101],[124,101],[275,36],[275,164]],metric:"Distance",
+    edges:[["0","1"],["1","2"],["1","3"],["2","3"]],
+    frames:[
+      step("Search from vertex 0. Its only neighbor is 1.",["0","1"],[0],{values:["0","1","·","·"]}),
+      step("Both branches share the first edge. The closed walk has length 5.",["2","3"],[0,1,2,3],{values:["0","1","2","2"]}),
+      step("Restart at 1. Vertices 2 and 3 now lie one step away.",["1"],[0,1,2],{values:["1","0","1","1"]}),
+      step("The three highlighted edges form a shortest cycle.",["1","2","3"],[1,3,2],{values:["1","0","1","1"]}),
+    ],
+  },
   "dag-path-cover":{
     labels:four,points:[[50,40],[50,160],[290,160],[290,40]],directed:true,
     edges:[["0","2"],["0","3"],["1","2"]],

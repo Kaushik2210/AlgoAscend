@@ -187,6 +187,7 @@ import { burstBalloons } from "./burstBalloons.ts";
 import { shiftPartition } from "./shiftPartition.ts";
 import { dagCover } from "./dagCover.ts";
 import { booleanGroups } from "./booleanGroups.ts";
+import { graphGirth } from "./graphGirth.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -291,4 +292,5 @@ export const publishedTopics = [
   ...shiftPartition,
   ...dagCover,
   ...booleanGroups,
+  ...graphGirth,
 ];

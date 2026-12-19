@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "undirected-girth":ask(3,"From root 1, what length does the extra edge 2–3 produce?",["2","3","5"],"3","Count one edge for the connection itself and add the two distances from 1.","Both vertices are one step from 1. Closing the gap gives 1 + 1 + 1 = 3."),
   "boolean-parenthesization":ask(3,"If XOR is the last operation, how many true results does that split contribute?",["0","1","2"],"0","The left side is 1. Inspect the B through D cell for possible right results.","Both groupings on the right give 1. XOR of equal bits gives 0 each time."),
   "dag-path-cover":ask(2,"Where can task 0 move so task 1 gets a successor?",["Task 1","Task 2","Task 3"],"Task 3","Find the other outgoing edge from 0 and check whether its destination is free.","Moving 0 to 3 frees incoming slot 2 for task 1."),
   "shift-partition":ask(3,"If only job 5 goes in the second shift, what is the total cost?",["8","10","13"],"10","Look at the cost of a single shift for the first four jobs and add the last load of 3.","The first shift peaks at 7 and the second at 3. Their sum is 10."),
