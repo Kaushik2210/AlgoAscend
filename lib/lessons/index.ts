@@ -193,6 +193,7 @@ import { reverseRoute } from "./reverseRoute.ts";
 import { allStations } from "./allStations.ts";
 import { oneMismatch } from "./oneMismatch.ts";
 import { tradeLimit } from "./tradeLimit.ts";
+import { uniqueTree } from "./uniqueTree.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -303,4 +304,5 @@ export const publishedTopics = [
   ...allStations,
   ...oneMismatch,
   ...tradeLimit,
+  ...uniqueTree,
 ];

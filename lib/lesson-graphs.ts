@@ -37,6 +37,15 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "unique-spanning-tree":{
+    labels:four,points:square,edges:[["0","1",1],["1","2",2],["2","3",3],["0","3",3],["0","2",6]],
+    frames:[
+      step("The cheapest two roads leave vertex 3 outside.",["0","1","2"],[0,1]),
+      step("The first tree reaches 3 along the bottom edge.",["3"],[0,1,2]),
+      step("Omit 2–3 for this trial. Find another way into 3.",["3"],[0,1],{rejected:[2]}),
+      step("A different set of edges achieves the same price.",["0","3"],[0,1,3],{rejected:[2]}),
+    ],
+  },
   "visit-every-station":{
     labels:four,points:[[35,102],[165,102],[294,36],[294,164]],metric:"Visited",
     edges:[["0","1"],["1","2"],["1","3"]],

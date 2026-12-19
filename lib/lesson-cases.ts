@@ -1,5 +1,13 @@
 // Supplementary judge fixtures, imported only by the server and tests.
 export const lessonCases: Record<string, {stdin: string; expected: string}[]> = {
+  "unique-spanning-tree-practice": [
+    {stdin:"1 0\n",expected:"UNIQUE\n"},
+    {stdin:"3 1\n1 2 0\n",expected:"IMPOSSIBLE\n"},
+    {stdin:"3 2\n0 1 5\n1 2 5\n",expected:"UNIQUE\n"},
+    {stdin:"2 2\n0 1 0\n0 1 0\n",expected:"MULTIPLE\n"},
+    {stdin:"3 3\n0 1 1\n0 2 3\n1 2 2\n",expected:"UNIQUE\n"},
+    {stdin:"4 4\n0 1 1\n1 2 1\n2 0 1\n2 3 4\n",expected:"MULTIPLE\n"},
+  ],
   "limited-trades-practice": [
     {stdin:"1 1\n8\n",expected:"0\n"},
     {stdin:"4 0\n2 8 4 10\n",expected:"0\n"},
