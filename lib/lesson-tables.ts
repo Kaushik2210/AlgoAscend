@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "line-break-cost":{
+    title:"Minimum penalty starting at each word",rows:["Cost"],columns:["1","2","3","4","End"],
+    frames:[
+      frame("· · · · 0",[4],"No words remain after the paragraph."),
+      frame("· · 16 0 0",[2,3],"Word 4 can stand alone for free. Word 3 needs its own earlier line.",[4]),
+      frame("· 1 16 0 0",[1],"Putting words 2 and 3 together leaves one blank. Word 4 finishes the paragraph for free.",[2,3]),
+      frame("10 1 16 0 0",[0],"Break after word 1. Pay 9 on that line and 1 for the remaining words.",[1,2]),
+    ],
+  },
   "shortest-common-supersequence":{
     title:"Shortest length for the two remaining suffixes",rows:["ab","b","∅"],columns:["ac","c","∅"],
     frames:[
