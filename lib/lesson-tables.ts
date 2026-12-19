@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "boolean-parenthesization":{
+    title:"True / false counts by first and last operand",rows:["A","B","C","D"],columns:["A","B","C","D"],
+    frames:[
+      frame("1/0 · · ·  — 0/1 · ·  — — 1/0 ·  — — — 1/0",[0,5,10,15],"Each single digit has just one outcome."),
+      frame("1/0 1/0 · ·  — 0/1 1/0 ·  — — 1/0 1/0  — — — 1/0",[1,6,11],"Each neighboring pair happens to evaluate to true.",[0,5,10,15]),
+      frame("1/0 1/0 1/1 ·  — 0/1 1/0 2/0  — — 1/0 1/0  — — — 1/0",[2,7],"The first triple can go either way. The other triple is always true.",[0,1,5,6,10,11,15]),
+      frame("1/0 1/0 1/1 2/3  — 0/1 1/0 2/0  — — 1/0 1/0  — — — 1/0",[3],"Two groupings are true and three are false.",[0,7,1,11,2,15]),
+    ],
+  },
   "shift-partition":{
     title:"Minimum total by shifts and jobs finished",rows:["1 shift","2 shifts"],columns:["1","2","3","4","5"],
     frames:[

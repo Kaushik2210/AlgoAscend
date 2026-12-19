@@ -186,6 +186,7 @@ import { keyDoorRoute } from "./keyDoorRoute.ts";
 import { burstBalloons } from "./burstBalloons.ts";
 import { shiftPartition } from "./shiftPartition.ts";
 import { dagCover } from "./dagCover.ts";
+import { booleanGroups } from "./booleanGroups.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -289,4 +290,5 @@ export const publishedTopics = [
   ...burstBalloons,
   ...shiftPartition,
   ...dagCover,
+  ...booleanGroups,
 ];
