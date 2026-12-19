@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "distinct-subsequence-strings":ask(3,"After the final a, how many distinct nonempty strings remain?",["14","15","16"],"14","Double the count including the empty string. Remove the repeated a and exclude the empty string.","Twice 8 gives 16. The single-letter a appears in both groups. Subtract that duplicate and the empty string to get 14."),
   "unique-spanning-tree":ask(3,"After omitting 2–3, what is the cheapest complete tree cost?",["3","6","9"],"6","Vertex 3 is still outside the tree. Add the price of its remaining connection.","The two earlier choices cost 3 together. Road 0–3 adds 3 more, tying the original cost."),
   "limited-trades":ask(4,"If the final price is 6, what is the best profit with at most two trades?",["6","8","9"],"9","Compare yesterday’s best completed profit with the holding balance plus the sale price.","Keeping yesterday’s 6 is legal. Selling from the holding balance of 3 adds 6 and gives 9."),
   "one-mismatch-window":ask(3,"The next pair is a and a. How long can the suffix with at most one mismatch become?",["2","3","4"],"4","The letters agree, so extend the previous tolerant run directly.","The previous length was 3. Matching the last pair gives 4 while keeping b versus x as the only mismatch."),

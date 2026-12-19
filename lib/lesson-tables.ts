@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "distinct-subsequence-strings":{
+    title:"Counts after each prefix",rows:["Removed","All","Nonempty"],columns:["∅","a","ab","abc","abca"],
+    frames:[
+      frame("0 · · · ·  1 · · · ·  0 · · · ·",[5,10],"Start with the empty string. Exclude it from the answer."),
+      frame("0 0 0 · ·  1 2 4 · ·  0 1 3 · ·",[6,7,12],"The first two letters each double the number of strings.",[5]),
+      frame("0 0 0 0 ·  1 2 4 8 ·  0 1 3 7 ·",[8,13],"A new letter creates eight strings including the empty one.",[7]),
+      frame("0 0 0 0 1  1 2 4 8 15  0 1 3 7 14",[14,9,4],"Remove one repeated string and then exclude the empty string.",[8,5]),
+    ],
+  },
   "limited-trades":{
     title:"Best balance after each day",rows:["Hold 1","Sell 1","Hold 2","Sell 2"],columns:["D1","D2","D3","D4","D5"],
     frames:[
