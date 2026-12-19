@@ -39,6 +39,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "bus-transfers":{
+    labels:four,points:[[38,100],[146,100],[290,38],[290,162]],metric:"Buses",
+    edges:[["0","1",4],["1","2",7],["1","3",7],["2","3",7]],
+    frames:[
+      step("Each vertex is a bus line. An edge names a shared stop.",["0"],[],{values:["1","·","·","·"]}),
+      step("Transfer at stop 4. Line 1 needs a second boarding.",["1"],[0],{values:["1","2","·","·"]}),
+      step("At stop 7 we discover two lines in the same BFS layer.",["2","3"],[1,2],{values:["1","2","3","3"]}),
+      step("Line 3 serves the goal. The winning route uses three buses.",["0","1","3"],[0,2],{values:["1","2","3","3"]}),
+    ],
+  },
   "route-before-deadline":{
     labels:four,points:diamond,directed:true,metric:"Best fee",
     edges:[["0","1",6],["0","2",1],["2","1",1],["1","3",1],["2","3",9]],

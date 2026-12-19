@@ -198,6 +198,7 @@ import { distinctStrings } from "./distinctStrings.ts";
 import { twoWayBridges } from "./twoWayBridges.ts";
 import { commonSupersequence } from "./commonSupersequence.ts";
 import { deadlineRoute } from "./deadlineRoute.ts";
+import { busTransfers } from "./busTransfers.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -313,4 +314,5 @@ export const publishedTopics = [
   ...twoWayBridges,
   ...commonSupersequence,
   ...deadlineRoute,
+  ...busTransfers,
 ];

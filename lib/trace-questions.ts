@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "bus-transfers":ask(2,"What boarding count reaches line 3 via stop 7?",["2","3","4"],"3","Line 1 took two boardings. One transfer adds one more bus.","Stop 7 is shared with line 3, so the third boarding reaches the line serving stop 12."),
   "route-before-deadline":ask(3,"A cheaper path arrives at 1 in minute 3. The last leg takes two minutes. What fee wins by minute 4?",["3","7","10"],"7","Compare arrival times as well as costs. The cheapest arrival at 1 leaves only one minute.","The fee-3 route takes five minutes. The earlier arrival at 1 gives a valid fee of 7, beating 10."),
   "shortest-common-supersequence":ask(3,"Both suffixes begin with a. Which cell gives the remaining length after emitting it?",["b and c","ab and c","b and ac"],"b and c","A single output letter can consume the leading a in both inputs.","Both suffixes advance. The cell for b and c needs two more letters, giving total length three."),
   "two-way-bridges":ask(3,"Which direction on the remaining triangle edge lets every vertex in the triangle reach 0?",["0 → 2","2 → 0","Either"],"2 → 0","Start at 1 and follow the existing arrows. Which way lets you finish the trip?","Only 2 → 0 completes the directed cycle 0 → 1 → 2 → 0."),
