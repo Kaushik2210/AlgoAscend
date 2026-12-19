@@ -200,6 +200,7 @@ import { commonSupersequence } from "./commonSupersequence.ts";
 import { deadlineRoute } from "./deadlineRoute.ts";
 import { busTransfers } from "./busTransfers.ts";
 import { lineBreaks } from "./lineBreaks.ts";
+import { disjointSegments } from "./disjointSegments.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -317,4 +318,5 @@ export const publishedTopics = [
   ...deadlineRoute,
   ...busTransfers,
   ...lineBreaks,
+  ...disjointSegments,
 ];

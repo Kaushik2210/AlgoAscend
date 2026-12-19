@@ -8,6 +8,16 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "disjoint-segment-sum":{
+    title:"Exact segment totals by prefix length",rows:["End 1","Best 1","End 2","Best 2"],columns:["1","2","3","4","5","6"],
+    frames:[
+      frame("4 · · · · ·  4 · · · · ·  — · · · · ·  — · · · · ·",[0,6],"A single item can start one segment. Two are impossible."),
+      frame("4 -1 · · · ·  4 4 · · · ·  — -1 · · · ·  — -1 · · · ·",[13,19],"With two items, two segments must use both.",[6]),
+      frame("4 -1 3 5 · ·  4 4 4 5 · ·  — -1 7 9 · ·  — -1 7 9 · ·",[14,15,21],"Start a new segment at 3, then extend it with 2.",[7,13]),
+      frame("4 -1 3 5 4 ·  4 4 4 5 5 ·  — -1 7 9 8 ·  — -1 7 9 9 ·",[16,22],"The best total ending here drops to 8. The prefix best stays 9.",[9,15,21]),
+      frame("4 -1 3 5 4 8  4 4 4 5 5 8  — -1 7 9 8 12  — -1 7 9 9 12",[23,17],"Extending the segment through the small loss beats starting fresh.",[10,16,22]),
+    ],
+  },
   "line-break-cost":{
     title:"Minimum penalty starting at each word",rows:["Cost"],columns:["1","2","3","4","End"],
     frames:[
