@@ -185,6 +185,7 @@ import { sharedDelivery } from "./sharedDelivery.ts";
 import { keyDoorRoute } from "./keyDoorRoute.ts";
 import { burstBalloons } from "./burstBalloons.ts";
 import { shiftPartition } from "./shiftPartition.ts";
+import { dagCover } from "./dagCover.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -287,4 +288,5 @@ export const publishedTopics = [
   ...keyDoorRoute,
   ...burstBalloons,
   ...shiftPartition,
+  ...dagCover,
 ];

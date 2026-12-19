@@ -37,6 +37,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "dag-path-cover":{
+    labels:four,points:[[50,40],[50,160],[290,160],[290,40]],directed:true,
+    edges:[["0","2"],["0","3"],["1","2"]],
+    frames:[
+      step("All four tasks begin as separate paths.",four,[]),
+      step("Task 0 takes the only destination available to 1.",["0","2"],[0]),
+      step("Reassign 0 to 3. The dashed link has been released.",["0","3"],[1],{rejected:[0]}),
+      step("Task 1 takes 2. The highlighted paths cover all four tasks.",["1","2"],[1,2]),
+    ],
+  },
   "keys-and-doors":{
     labels:four,points:[[34,114],[154,114],[207,35],[302,152]],metric:"Steps without key",
     edges:[["0","1"],["1","2"],["1","3","K"]],
