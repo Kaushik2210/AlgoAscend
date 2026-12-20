@@ -40,6 +40,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "alternating-vertex-cover":{
+    labels:["L0","L1","L2","R0","R1"],points:[[62,35],[62,100],[62,165],[275,61],[275,159]],directed:true,
+    edges:[["R0","L0"],["L1","R0"],["L2","R0"],["R1","L2"]],
+    frames:[
+      step("Leftward arrows mark the matching. Start at free vertex L1.",["L1"],[]),
+      step("Follow the unmatched edge to R0. Only one arrow leaves R0.",["L1","R0"],[1]),
+      step("The reached vertices are L1, R0 and L0. No other arrow leads out.",["L1","R0","L0"],[1,0]),
+      step("The selected endpoints L2 and R0 cover every link.",["L2","R0"],[0,1,2,3]),
+    ],
+  },
   "shortest-route-edges":{
     labels:four,points:diamond,directed:true,metric:"Cost from 0",
     edges:[["0","1",1],["1","3",3],["0","2",2],["2","3",2],["1","2",2]],
