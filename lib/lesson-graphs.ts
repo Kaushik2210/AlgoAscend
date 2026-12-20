@@ -40,6 +40,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "shortest-route-edges":{
+    labels:four,points:diamond,directed:true,metric:"Cost from 0",
+    edges:[["0","1",1],["1","3",3],["0","2",2],["2","3",2],["1","2",2]],
+    frames:[
+      step("Start at 0. Compare the two branches and the cross road.",["0"],[],{values:["0","·","·","·"]}),
+      step("Both outer branches reach town 3 at cost four.",["3"],[0,1,2,3],{values:["0","1","2","4"]}),
+      step("Reverse every road to price the remaining trip to 3.",["2"],[3],{reverse:true,metric:"Cost to 3",values:["4","3","2","0"]}),
+      step("Restore the roads. Only the dashed cross road misses the optimum.",["0","3"],[0,1,2,3],{values:["0","1","2","4"],rejected:[4]}),
+    ],
+  },
   "color-path-score":{
     labels:["0","1","2","3","4"],points:[[35,100],[123,38],[123,162],[215,100],[305,100]],directed:true,metric:"Count of a",
     edges:[["0","1"],["0","2"],["1","3"],["2","3"],["3","4"]],

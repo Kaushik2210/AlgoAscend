@@ -209,6 +209,7 @@ import { safeCrossing } from "./safeCrossing.ts";
 import { colorPaths } from "./colorPaths.ts";
 import { profitablePlans } from "./profitablePlans.ts";
 import { colorRuns } from "./colorRuns.ts";
+import { shortestEdges } from "./shortestEdges.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -335,4 +336,5 @@ export const publishedTopics = [
   ...colorPaths,
   ...profitablePlans,
   ...colorRuns,
+  ...shortestEdges,
 ];

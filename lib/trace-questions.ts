@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "shortest-route-edges":ask(3,"For the original road 1 → 2, what is the cheapest full trip using it?",["4","5","3"],"5","Use the original prefix price of 1, then the road price and the suffix below vertex 2.","The trip costs 1 + 2 + 2 = 5. The outer routes cost 4, so this road is excluded."),
   "exact-color-runs":ask(3,"Panel 4 costs 2 in blue. What is the cheapest two-run ending in blue?",["6","3","5"],"5","Compare continuing the two-run blue ending with switching from the one-run red ending. Pay for panel 4 in either case.","Continuing costs 3 + 2 = 5. Switching costs 4 + 2 = 6. Staying blue saves one."),
   "profitable-plans":ask(3,"C costs 3 and earns 5. How many qualifying subsets now fit?",["2","1","3"],"2","C can only be taken alone. Keep every plan that skipped C as well.","C alone and A+B each spend 3 and earn at least 2. Both land in the same cell, so its count rises to 2."),
   "color-path-score":ask(3,"Town 4 is a. What is the highest a count after entering it?",["3","4","2"],"3","Use just one incoming branch at 3. Then count the final a.","Town 3 holds two occurrences from the lower branch. The final a raises that to three."),
