@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "profitable-plans":{
+    title:"Plan counts by spending and capped profit",rows:["Cost 0","Cost 1","Cost 2","Cost 3"],columns:["0","1","2+"],
+    frames:[
+      frame("1 0 0  0 0 0  0 0 0  0 0 0",[0],"The empty plan has zero cost and zero profit."),
+      frame("1 0 0  0 1 0  0 0 0  0 0 0",[4],"Taking A creates a second plan. Skipping A keeps the empty one.",[0]),
+      frame("1 0 0  0 1 0  0 1 0  0 0 1",[7,11],"B alone falls short. A and B together meet the target.",[0,4]),
+      frame("1 0 0  0 1 0  0 1 0  0 0 2",[11],"C alone and A plus B share the same capped profit cell.",[0]),
+    ],
+  },
   "bounded-distributions":{
     title:"Ways to distribute each total",rows:["None","A","A+B","A+B+C"],columns:["0","1","2","3"],
     frames:[
