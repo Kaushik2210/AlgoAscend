@@ -39,6 +39,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "safest-crossing":{
+    labels:["0","1","2","3","4"],points:[[38,123],[169,100],[169,166],[169,34],[302,123]],metric:"Clearance",
+    edges:[["0","1"],["1","4"],["0","2"],["2","4"],["1","3"]],
+    frames:[
+      step("BFS spreads from the hazard at 3 to its neighbor 1.",["3","1"],[4],{values:["·","1","·","0","·"]}),
+      step("Town 2 is three roads from danger. Both endpoints are two away.",["2"],[0,1,2,3],{values:["2","1","3","0","2"]}),
+      step("Route scores begin at 0. The lower branch preserves the starting clearance.",["1","2"],[0,2],{metric:"Route score",values:["2","1","2","·","·"]}),
+      step("The lower route keeps a minimum clearance of two.",["0","2","4"],[2,3],{metric:"Route score",values:["2","1","2","·","2"]}),
+    ],
+  },
   "directed-tree-roots":{
     labels:four,points:[[39,100],[153,100],[287,39],[287,161]],directed:true,metric:"Reversals",
     edges:[["0","1"],["2","1"],["1","3"]],

@@ -205,6 +205,7 @@ import { corePeeling } from "./corePeeling.ts";
 import { palindromeCount } from "./palindromeCount.ts";
 import { directedRoots } from "./directedRoots.ts";
 import { boundedShares } from "./boundedShares.ts";
+import { safeCrossing } from "./safeCrossing.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -327,4 +328,5 @@ export const publishedTopics = [
   ...palindromeCount,
   ...directedRoots,
   ...boundedShares,
+  ...safeCrossing,
 ];
