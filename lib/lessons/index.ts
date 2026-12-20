@@ -204,6 +204,7 @@ import { disjointSegments } from "./disjointSegments.ts";
 import { corePeeling } from "./corePeeling.ts";
 import { palindromeCount } from "./palindromeCount.ts";
 import { directedRoots } from "./directedRoots.ts";
+import { boundedShares } from "./boundedShares.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -325,4 +326,5 @@ export const publishedTopics = [
   ...corePeeling,
   ...palindromeCount,
   ...directedRoots,
+  ...boundedShares,
 ];

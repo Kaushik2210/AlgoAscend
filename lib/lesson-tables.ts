@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "bounded-distributions":{
+    title:"Ways to distribute each total",rows:["None","A","A+B","A+B+C"],columns:["0","1","2","3"],
+    frames:[
+      frame("1 0 0 0  1 1 0 0  · · · ·  · · · ·",[4,5],"A can take at most one pass.",[0]),
+      frame("1 0 0 0  1 1 0 0  1 2 2 1  · · · ·",[10],"Add the counts for earlier totals zero through two.",[4,5,6]),
+      frame("1 0 0 0  1 1 0 0  1 2 2 1  1 3 5 ·",[14],"At total two, the three source columns start at zero.",[8,9,10]),
+      frame("1 0 0 0  1 1 0 0  1 2 2 1  1 3 5 5",[15],"Slide right. One way leaves and one way enters.",[9,10,11]),
+    ],
+  },
   "palindromic-index-sets":{
     title:"Palindromes by first and last allowed position",rows:["1a","2b","3b","4a"],columns:["1a","2b","3b","4a"],
     frames:[
