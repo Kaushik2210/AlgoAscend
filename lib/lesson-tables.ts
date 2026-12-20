@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "exact-color-runs":{
+    title:"Minimum cost by runs and ending color",rows:["1 R","1 B","2 R","2 B"],columns:["1","2","3","4"],
+    frames:[
+      frame("1 · · ·  7 · · ·  — · · ·  — · · ·",[0,4],"Panel one always starts a single run."),
+      frame("1 2 · ·  7 13 · ·  — 8 · ·  — 7 · ·",[9,13],"Only a switch can create the second run.",[0,4]),
+      frame("1 2 4 ·  7 13 14 ·  — 8 10 ·  — 7 3 ·",[14],"The first blue panel is cheapest after two reds. Blue costs 2 on panel 4.",[1,13]),
+      frame("1 2 4 10  7 13 14 16  — 8 10 16  — 7 3 5",[15],"Extend blue for five. Switching here costs six.",[2,14]),
+    ],
+  },
   "profitable-plans":{
     title:"Plan counts by spending and capped profit",rows:["Cost 0","Cost 1","Cost 2","Cost 3"],columns:["0","1","2+"],
     frames:[

@@ -208,6 +208,7 @@ import { boundedShares } from "./boundedShares.ts";
 import { safeCrossing } from "./safeCrossing.ts";
 import { colorPaths } from "./colorPaths.ts";
 import { profitablePlans } from "./profitablePlans.ts";
+import { colorRuns } from "./colorRuns.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -333,4 +334,5 @@ export const publishedTopics = [
   ...safeCrossing,
   ...colorPaths,
   ...profitablePlans,
+  ...colorRuns,
 ];

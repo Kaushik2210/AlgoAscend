@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "exact-color-runs":ask(3,"Panel 4 costs 2 in blue. What is the cheapest two-run ending in blue?",["6","3","5"],"5","Compare continuing the two-run blue ending with switching from the one-run red ending. Pay for panel 4 in either case.","Continuing costs 3 + 2 = 5. Switching costs 4 + 2 = 6. Staying blue saves one."),
   "profitable-plans":ask(3,"C costs 3 and earns 5. How many qualifying subsets now fit?",["2","1","3"],"2","C can only be taken alone. Keep every plan that skipped C as well.","C alone and A+B each spend 3 and earn at least 2. Both land in the same cell, so its count rises to 2."),
   "color-path-score":ask(3,"Town 4 is a. What is the highest a count after entering it?",["3","4","2"],"3","Use just one incoming branch at 3. Then count the final a.","Town 3 holds two occurrences from the lower branch. The final a raises that to three."),
   "safest-crossing":ask(3,"What route score can town 2 offer the goal, whose clearance is 2?",["3","1","2"],"2","Take the smaller of the route score at town 2 and the clearance of town 4.","Both values are 2. The starting town already limits any route to 2, so this offer is optimal."),
