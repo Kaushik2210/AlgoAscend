@@ -210,6 +210,7 @@ import { colorPaths } from "./colorPaths.ts";
 import { profitablePlans } from "./profitablePlans.ts";
 import { colorRuns } from "./colorRuns.ts";
 import { shortestEdges } from "./shortestEdges.ts";
+import { overprinting } from "./overprinting.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -337,4 +338,5 @@ export const publishedTopics = [
   ...profitablePlans,
   ...colorRuns,
   ...shortestEdges,
+  ...overprinting,
 ];

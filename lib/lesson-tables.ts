@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "interval-overprinting":{
+    title:"Strokes by first and last position",rows:["1a","2b","3c","4a"],columns:["1a","2b","3c","4a"],
+    frames:[
+      frame("1 · · ·  — 1 · ·  — — 1 ·  — — — 1",[0,5,10,15],"One letter fits in one stroke."),
+      frame("1 2 · ·  — 1 2 ·  — — 1 2  — — — 1",[1,6,11],"Every pair needs two strokes.",[5,10,15]),
+      frame("1 2 3 ·  — 1 2 3  — — 1 2  — — — 1",[2,7],"Each triple costs three. Now look for a match across the whole word.",[6,11]),
+      frame("1 2 3 3  — 1 2 3  — — 1 2  — — — 1",[3],"Share the final a stroke with the first a and repaint bc.",[6,15]),
+    ],
+  },
   "exact-color-runs":{
     title:"Minimum cost by runs and ending color",rows:["1 R","1 B","2 R","2 B"],columns:["1","2","3","4"],
     frames:[
