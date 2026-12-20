@@ -7,6 +7,7 @@ import styles from "./graph-steps.module.css";
 export function GraphSteps({graph, index}: {graph: LessonGraph; index:number}) {
   const [selected, select] = useState<string | null>(null);
   const frame = graph.frames[index];
+  const dashedLabel = graph.dashedLabel ?? "excluded";
   const edges = graph.edges.slice(0, frame.count ?? graph.edges.length).map(([a,b,original,both], i) => {
     const weight = frame.weights?.[i] ?? original;
     const [from,to] = frame.reverse ? [b,a] : [a,b];
@@ -14,7 +15,8 @@ export function GraphSteps({graph, index}: {graph: LessonGraph; index:number}) {
     const highlighted = frame.via.includes(i);
     const directed = frame.oneWay?.includes(i) ?? graph.directed;
     const symbol = both ? "↔" : directed ? "→" : "–";
-    const label = `${from} ${symbol} ${to}${weight === undefined ? "" : ` (${weight})`}`;
+    const status = rejected ? ` (${dashedLabel})` : "";
+    const label = `${from} ${symbol} ${to}${weight === undefined ? "" : ` (${weight})`}${status}`;
     return {from,to,both,directed,weight,label,rejected,highlighted};
   });
   const incident = edges.filter(edge => edge.from === selected || edge.to === selected);
@@ -71,7 +73,7 @@ export function GraphSteps({graph, index}: {graph: LessonGraph; index:number}) {
       <span>Focus{frame.focus.length ? ` · ${frame.focus.join(", ")}` : " · entire graph"}</span>
       {metric && <span>{metric} below vertex</span>}
       {frame.oneWay && <span>Arrows mark one-way roads</span>}
-      {frame.rejected?.length && <span>Dashed · excluded</span>}
+      {!!frame.rejected?.length && <span>Dashed · {dashedLabel}</span>}
     </div>
     <p className={styles.note}>{frame.note}</p>
     <div className={styles.inspect} aria-live="polite" aria-atomic="true">
@@ -79,8 +81,8 @@ export function GraphSteps({graph, index}: {graph: LessonGraph; index:number}) {
         <><strong>{value === undefined ? `Vertex ${selected}` : destination ?
           `${metric} to ${selected} is ${reading}` : metric?.startsWith("Cost to ") ?
           `${metric} from ${selected} is ${reading}` : `Vertex ${selected} · ${metric} ${reading}`}</strong>
-          <div>{incident.length ? incident.map(edge => edge.label + (edge.rejected ? " (excluded)" :
-            frame.oneWay && !edge.directed ? " (two-way)" : "")).join(" · ") : "No incident edges"}</div>
+          <div>{incident.length ? incident.map(edge => edge.label +
+            (frame.oneWay && !edge.directed && !edge.rejected ? " (two-way)" : "")).join(" · ") : "No incident edges"}</div>
         </>}
     </div>
   </div>;

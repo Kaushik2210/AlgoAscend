@@ -20,6 +20,7 @@ export type LessonGraph = {
   points: Point[];
   labels: string[];
   directed?: boolean;
+  dashedLabel?: string;
   metric?: string;
   edges: Edge[];
   frames: GraphStep[];
@@ -55,11 +56,12 @@ export const lessonGraphs: Record<string, LessonGraph> = {
     frames:[
       step("BFS spreads from the hazard at 3 to its neighbor 1.",["3","1"],[4],{values:["·","1","·","0","·"]}),
       step("Town 2 is three roads from danger. Both endpoints are two away.",["2"],[0,1,2,3],{values:["2","1","3","0","2"]}),
-      step("Route scores begin at 0. The lower branch preserves the starting clearance.",["1","2"],[0,2],{metric:"Route score",values:["2","1","2","·","·"]}),
+      step("Town 0 starts with a score of two. The lower branch keeps both points.",["1","2"],[0,2],{metric:"Route score",values:["2","1","2","·","·"]}),
       step("The lower route keeps a minimum clearance of two.",["0","2","4"],[2,3],{metric:"Route score",values:["2","1","2","·","2"]}),
     ],
   },
   "directed-tree-roots":{
+    dashedLabel:"needs reversal",
     labels:four,points:[[39,100],[153,100],[287,39],[287,161]],directed:true,metric:"Reversals",
     edges:[["0","1"],["2","1"],["1","3"]],
     frames:[

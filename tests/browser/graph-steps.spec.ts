@@ -1,6 +1,28 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+test("a dashed road explains whether to reverse it or exclude it",async ({page})=>{
+  await page.setViewportSize({width:320,height:900});
+  const graph=page.getByRole("group",{name:"Interactive graph"});
+  const details=graph.locator('[aria-live="polite"]');
+  const diagram=graph.getByRole("img");
+  await page.goto("/learn/directed-tree-roots#trace");
+  await graph.getByRole("button",{name:"Inspect vertex 1",exact:true}).press("Enter");
+  await expect(graph).toContainText("Dashed · needs reversal");
+  await expect(diagram).toHaveAccessibleName(/2 → 1 \(needs reversal\)/);
+  await expect(details).toContainText("2 → 1 (needs reversal)");
+  await page.getByRole("button",{name:"Go to step 3",exact:true}).click();
+  await expect(details).toContainText("0 → 1 (needs reversal)");
+  await expect(details).not.toContainText("2 → 1 (needs reversal)");
+  await expect(diagram).not.toHaveAccessibleName(/2 → 1 \(needs reversal\)/);
+  await page.goto("/learn/k-core-peeling#trace");
+  await page.getByRole("button",{name:"Go to step 2",exact:true}).click();
+  await graph.getByRole("button",{name:"Inspect vertex 3",exact:true}).press("Enter");
+  await expect(graph).toContainText("Dashed · excluded");
+  await expect(details).toContainText("3 – 4 (excluded)");
+  await expect(diagram).toHaveAccessibleName(/3 – 4 \(excluded\)/);
+});
+
 test("one-way road arrows and pinned connections follow the bridge walkthrough",async ({page})=>{
   await page.setViewportSize({width:320,height:900});
   await page.goto("/learn/two-way-bridges#trace");
