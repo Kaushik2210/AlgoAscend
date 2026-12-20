@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "color-path-score":ask(3,"Town 4 is a. What is the highest a count after entering it?",["3","4","2"],"3","Use just one incoming branch at 3. Then count the final a.","Town 3 holds two occurrences from the lower branch. The final a raises that to three."),
   "safest-crossing":ask(3,"What route score can town 2 offer the goal, whose clearance is 2?",["3","1","2"],"2","Take the smaller of the route score at town 2 and the clearance of town 4.","Both values are 2. The starting town already limits any route to 2, so this offer is optimal."),
   "bounded-distributions":ask(3,"As C’s window moves from total 2 to 3, what is the new count?",["4","6","5"],"5","Move the three source columns one place right. Drop the first value and add the last.","The old window sums to 5. Subtract 1 at column 0 and add 1 at column 3. The count stays 5."),
   "directed-tree-roots":ask(2,"Move the depot from 1 to 2. How many reversals are needed now?",["2","3","1"],"1","The arrow from 2 to 1 will point away from the new depot.","Starting at 2 saves one reversal. Only the original arrow from 0 to 1 still needs to flip."),

@@ -39,6 +39,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "color-path-score":{
+    labels:["0","1","2","3","4"],points:[[35,100],[123,38],[123,162],[215,100],[305,100]],directed:true,metric:"Count of a",
+    edges:[["0","1"],["0","2"],["1","3"],["2","3"],["3","4"]],
+    frames:[
+      step("Colors in order are a, b, a, c, a. Start at the only source.",["0"],[],{values:["1","·","·","·","·"]}),
+      step("Through b at 1 we keep one a. Through a at 2 we reach two.",["1","2"],[0,1],{values:["1","1","2","·","·"]}),
+      step("The c at 3 inherits the stronger branch. Vertex 4 is a.",["3"],[3],{values:["1","1","2","2","·"]}),
+      step("The winning path spells aaca. Its a count reaches three.",["0","2","3","4"],[1,3,4],{values:["1","1","2","2","3"]}),
+    ],
+  },
   "safest-crossing":{
     labels:["0","1","2","3","4"],points:[[38,123],[169,100],[169,166],[169,34],[302,123]],metric:"Clearance",
     edges:[["0","1"],["1","4"],["0","2"],["2","4"],["1","3"]],

@@ -206,6 +206,7 @@ import { palindromeCount } from "./palindromeCount.ts";
 import { directedRoots } from "./directedRoots.ts";
 import { boundedShares } from "./boundedShares.ts";
 import { safeCrossing } from "./safeCrossing.ts";
+import { colorPaths } from "./colorPaths.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -329,4 +330,5 @@ export const publishedTopics = [
   ...directedRoots,
   ...boundedShares,
   ...safeCrossing,
+  ...colorPaths,
 ];
