@@ -39,6 +39,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "k-core-peeling":{
+    labels:["0","1","2","3","4"],points:[[39,39],[39,161],[136,100],[220,100],[303,100]],metric:"Degree",
+    edges:[["0","1"],["1","2"],["2","0"],["2","3"],["3","4"]],
+    frames:[
+      step("Only the leaf at 4 starts below two neighbors.",["4"],[4],{values:["2","2","3","2","1"]}),
+      step("Losing 4 sends 3 below the threshold. It leaves next.",["3"],[3],{values:["2","2","3","1","—"],rejected:[4]}),
+      step("Vertex 2 loses a neighbor but still meets the threshold.",["2"],[1,2],{values:["2","2","2","—","—"],rejected:[3,4]}),
+      step("The highlighted triangle is the entire 2-core.",["0","1","2"],[0,1,2],{values:["2","2","2","—","—"],rejected:[3,4]}),
+    ],
+  },
   "bus-transfers":{
     labels:four,points:[[38,100],[146,100],[290,38],[290,162]],metric:"Buses",
     edges:[["0","1",4],["1","2",7],["1","3",7],["2","3",7]],

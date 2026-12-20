@@ -201,6 +201,7 @@ import { deadlineRoute } from "./deadlineRoute.ts";
 import { busTransfers } from "./busTransfers.ts";
 import { lineBreaks } from "./lineBreaks.ts";
 import { disjointSegments } from "./disjointSegments.ts";
+import { corePeeling } from "./corePeeling.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -319,4 +320,5 @@ export const publishedTopics = [
   ...busTransfers,
   ...lineBreaks,
   ...disjointSegments,
+  ...corePeeling,
 ];
