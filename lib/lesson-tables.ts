@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "inversion-distribution":{
+    title:"Permutations by size and inversion count",rows:["n=1","n=2","n=3","n=4"],columns:["0","1","2"],
+    frames:[
+      frame("1 0 0  · · ·  · · ·  · · ·",[0],"The one-element arrangement is sorted."),
+      frame("1 0 0  1 1 0  · · ·  · · ·",[3,4],"Inserting 2 creates zero or one new pair.",[0]),
+      frame("1 0 0  1 1 0  1 2 2  · · ·",[8],"Two permutations of size three have exactly two inversions.",[3,4,5]),
+      frame("1 0 0  1 1 0  1 2 2  1 3 5",[11],"The previous three counts combine to give five.",[6,7,8]),
+    ],
+  },
   "interval-overprinting":{
     title:"Strokes by first and last position",rows:["1a","2b","3c","4a"],columns:["1a","2b","3c","4a"],
     frames:[

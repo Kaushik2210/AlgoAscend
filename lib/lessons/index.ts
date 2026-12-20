@@ -212,6 +212,7 @@ import { colorRuns } from "./colorRuns.ts";
 import { shortestEdges } from "./shortestEdges.ts";
 import { overprinting } from "./overprinting.ts";
 import { alternatingCover } from "./alternatingCover.ts";
+import { inversionDistribution } from "./inversionDistribution.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -341,4 +342,5 @@ export const publishedTopics = [
   ...shortestEdges,
   ...overprinting,
   ...alternatingCover,
+  ...inversionDistribution,
 ];
