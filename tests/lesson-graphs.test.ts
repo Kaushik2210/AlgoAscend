@@ -3,6 +3,16 @@ import assert from "node:assert/strict";
 import { lessons } from "../lib/curriculum.ts";
 import { lessonGraphs } from "../lib/lesson-graphs.ts";
 
+test("a pinned vertex has room for its full inspection ring",()=>{
+  // The graph uses a 340 by 200 viewBox with a radius 29 ring and a 3-unit stroke.
+  const margin=29+3/2;
+  for(const [id,graph] of Object.entries(lessonGraphs)){
+    for(const [x,y] of graph.points){
+      assert.ok(Math.min(x,y,340-x,200-y)>=margin,id+" at "+[x,y]);
+    }
+  }
+});
+
 test("the workflow branches keep the cycle above the path to the terminal",()=>{
   const {points,labels} = lessonGraphs["safe-workflow-states"];
   const y = (vertex:string)=>points[labels.indexOf(vertex)][1];
