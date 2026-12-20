@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "palindromic-index-sets":{
+    title:"Palindromes by first and last allowed position",rows:["1a","2b","3b","4a"],columns:["1a","2b","3b","4a"],
+    frames:[
+      frame("1 · · ·  — 1 · ·  — — 1 ·  — — — 1",[0,5,10,15],"Each diagonal cell counts one singleton."),
+      frame("1 2 · ·  — 1 3 ·  — — 1 2  — — — 1",[1,6,11],"Only the middle pair has matching letters.",[0,5,10,15]),
+      frame("1 2 4 ·  — 1 3 4  — — 1 2  — — — 1",[2,7],"Each length-three interval counts four selections after removing its overlap.",[1,5,6,10,11]),
+      frame("1 2 4 9  — 1 3 4  — — 1 2  — — — 1",[3],"The matching ends give four plus four plus one.",[2,7]),
+    ],
+  },
   "disjoint-segment-sum":{
     title:"Exact segment totals by prefix length",rows:["End 1","Best 1","End 2","Best 2"],columns:["1","2","3","4","5","6"],
     frames:[

@@ -202,6 +202,7 @@ import { busTransfers } from "./busTransfers.ts";
 import { lineBreaks } from "./lineBreaks.ts";
 import { disjointSegments } from "./disjointSegments.ts";
 import { corePeeling } from "./corePeeling.ts";
+import { palindromeCount } from "./palindromeCount.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -321,4 +322,5 @@ export const publishedTopics = [
   ...lineBreaks,
   ...disjointSegments,
   ...corePeeling,
+  ...palindromeCount,
 ];
