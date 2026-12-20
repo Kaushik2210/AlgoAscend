@@ -203,6 +203,7 @@ import { lineBreaks } from "./lineBreaks.ts";
 import { disjointSegments } from "./disjointSegments.ts";
 import { corePeeling } from "./corePeeling.ts";
 import { palindromeCount } from "./palindromeCount.ts";
+import { directedRoots } from "./directedRoots.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -323,4 +324,5 @@ export const publishedTopics = [
   ...disjointSegments,
   ...corePeeling,
   ...palindromeCount,
+  ...directedRoots,
 ];

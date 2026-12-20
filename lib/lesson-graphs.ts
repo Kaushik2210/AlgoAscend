@@ -39,6 +39,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "directed-tree-roots":{
+    labels:four,points:[[39,100],[153,100],[287,39],[287,161]],directed:true,metric:"Reversals",
+    edges:[["0","1"],["2","1"],["1","3"]],
+    frames:[
+      step("From town 0, only the dashed arrow needs to flip.",["0"],[0,2],{values:["1","·","·","·"],rejected:[1]}),
+      step("Start at 1. Both incoming roads now need to turn around.",["1"],[2],{values:["1","2","·","·"],rejected:[0,1]}),
+      step("Start at 2. Its road to 1 already works.",["2"],[1,2],{values:["1","2","1","·"],rejected:[0]}),
+      step("From 3 every arrow needs reversing. Read all four totals in vertex order.",["3"],[],{values:["1","2","1","3"],rejected:[0,1,2]}),
+    ],
+  },
   "k-core-peeling":{
     labels:["0","1","2","3","4"],points:[[39,39],[39,161],[136,100],[220,100],[303,100]],metric:"Degree",
     edges:[["0","1"],["1","2"],["2","0"],["2","3"],["3","4"]],

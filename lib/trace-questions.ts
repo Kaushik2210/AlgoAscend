@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "directed-tree-roots":ask(2,"Move the depot from 1 to 2. How many reversals are needed now?",["2","3","1"],"1","The arrow from 2 to 1 will point away from the new depot.","Starting at 2 saves one reversal. Only the original arrow from 0 to 1 still needs to flip."),
   "palindromic-index-sets":ask(3,"Both length-three counts are 4. How many selections does abba have?",["8","9","12"],"9","The two a letters wrap each shared palindrome and also form a pair by themselves.","Subtract the overlapping 3 and add 4 ways to use both ends. The net change is +1, so 4 + 4 + 1 = 9."),
   "k-core-peeling":ask(2,"After 3 leaves, how many neighbors does vertex 2 keep?",["1","2","3"],"2","Ignore the vanished link to 3. Count the links from 2 back into the triangle.","The neighbors 0 and 1 both remain. Two meets the threshold exactly, so the cascade stops."),
   "disjoint-segment-sum":ask(4,"The final value is 4. What total can you reach by extending End 2?",["9","12","13"],"12","Only a segment ending at position 5 can be extended. Read End 2, not the earlier best.","End 2 at position 5 is 8. Extending gives 8 + 4 = 12. The earlier 9 skipped position 5 and cannot be extended directly."),
