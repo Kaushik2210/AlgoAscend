@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "solid-rectangles":ask(3,"At the second cell of row 3, the heights are 3 and 2. How many rectangles end here?",["2","4","6"],"4","There are two possible widths. Find the shorter height across each span.","Width one allows two heights. Width two also allows two heights because its minimum is two. Add them to get four."),
   "increasing-swap-cost":ask(3,"Only a switch works for (4, 7). What is the cheapest total if you flip this last pair for one?",["14","1","13"],"1","To finish with a flip under a crossed transition, look at the previous Keep row.","The previous Keep cost is zero. Add one for (7, 4), which is strictly larger than (5, 3) in both columns."),
   "tree-distance-pairs":ask(3,"How many new distance-two pairs does the branch containing 3 and 4 add?",["2","4","3"],"3","Match 3 with the two old depth-one towns. Which town is zero roads from the root?","Town 3 pairs with 1 and 2. Town 4 pairs with 0. These three additions bring the total to four."),
   "forbidden-turns":ask(3,"From state (2,1), how many total moves reach town 3?",["2","3","Impossible"],"3","Check the last two towns against the banned triple. One open exit remains.","The new triple 2 → 1 → 3 is legal. Two moves reach the junction and one more reaches the goal."),

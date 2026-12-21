@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "solid-rectangles":{
+    title:"Rectangles ending at each cell and running total",rows:["R1","R2","R3"],columns:["1","2","3","Total"],
+    frames:[
+      frame("1 0 1 2  · · · ·  · · · ·",[0,2,3],"Row 101 gives two isolated rectangles."),
+      frame("1 0 1 2  2 2 0 6  · · · ·",[7],"Add the second row’s four rectangles to the first two.",[3,4,5,6]),
+      frame("1 0 1 2  2 2 0 6  3 · · ·",[8],"Three vertical ones give three rectangles of width one here."),
+      frame("1 0 1 2  2 2 0 6  3 4 0 13",[11],"The middle cell adds four. With the other three, the last row contributes seven.",[7,8,9,10]),
+    ],
+  },
   "increasing-swap-cost":{
     title:"Minimum prefix cost by last orientation",rows:["Keep","Swap"],columns:["1","2","3","4"],
     frames:[
