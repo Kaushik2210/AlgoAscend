@@ -220,6 +220,7 @@ import { equalTowers } from "./equalTowers.ts";
 import { treeEccentricities } from "./treeEccentricities.ts";
 import { playlistCooldown } from "./playlistCooldown.ts";
 import { complementBfs } from "./complementBfs.ts";
+import { matrixChainCount } from "./matrixChainCount.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -357,4 +358,5 @@ export const publishedTopics = [
   ...treeEccentricities,
   ...playlistCooldown,
   ...complementBfs,
+  ...matrixChainCount,
 ];

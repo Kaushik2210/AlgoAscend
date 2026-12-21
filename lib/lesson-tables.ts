@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "optimal-chain-count":{
+    title:"Optimal cost and ways by chain length",rows:["1","2","3","4"],columns:["Cost","Ways"],
+    frames:[
+      frame("0 1  · ·  · ·  · ·",[0,1],"One matrix needs no multiplication."),
+      frame("0 1  8 1  · ·  · ·",[2,3],"Each two-matrix chain has one split.",[0,1]),
+      frame("0 1  8 1  16 2  · ·",[4,5],"Both three-matrix plans tie at sixteen.",[0,1,2,3]),
+      frame("0 1  8 1  16 2  24 5",[7,6],"The three final splits contribute two, one and two plans.",[0,1,2,3,4,5]),
+    ],
+  },
   "playlist-cooldown":{
     title:"Playlists by length and distinct songs",rows:["0","1","2","3","4"],columns:["0","1","2","3"],
     frames:[
