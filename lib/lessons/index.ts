@@ -215,6 +215,7 @@ import { alternatingCover } from "./alternatingCover.ts";
 import { inversionDistribution } from "./inversionDistribution.ts";
 import { subdividedRoads } from "./subdividedRoads.ts";
 import { finiteRoutes } from "./finiteRoutes.ts";
+import { nonemptyDot } from "./nonemptyDot.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -347,4 +348,5 @@ export const publishedTopics = [
   ...inversionDistribution,
   ...subdividedRoads,
   ...finiteRoutes,
+  ...nonemptyDot,
 ];

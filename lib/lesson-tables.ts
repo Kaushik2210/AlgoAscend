@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "nonempty-dot-product":{
+    title:"Best nonempty score by prefix ending value",rows:["2","1","−2"],columns:["3","0","−6"],
+    frames:[
+      frame("6 · ·  · · ·  · · ·",[0],"The first pair earns six."),
+      frame("6 6 6  · · ·  · · ·",[1,2],"Skip the last two columns to keep the first pair.",[0]),
+      frame("6 6 6  6 6 6  · · ·",[4,5],"The middle pair adds zero. The diagonal score stays six.",[0,1,2]),
+      frame("6 6 6  6 6 6  6 6 18",[8],"Two negatives contribute twelve on top of the middle six.",[4,5,7]),
+    ],
+  },
   "inversion-distribution":{
     title:"Permutations by size and inversion count",rows:["n=1","n=2","n=3","n=4"],columns:["0","1","2"],
     frames:[
