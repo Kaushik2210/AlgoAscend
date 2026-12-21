@@ -223,6 +223,7 @@ import { complementBfs } from "./complementBfs.ts";
 import { matrixChainCount } from "./matrixChainCount.ts";
 import { forbiddenTurns } from "./forbiddenTurns.ts";
 import { treeDistancePairs } from "./treeDistancePairs.ts";
+import { increasingSwapCost } from "./increasingSwapCost.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -363,4 +364,5 @@ export const publishedTopics = [
   ...matrixChainCount,
   ...forbiddenTurns,
   ...treeDistancePairs,
+  ...increasingSwapCost,
 ];

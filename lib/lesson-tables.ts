@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "increasing-swap-cost":{
+    title:"Minimum prefix cost by last orientation",rows:["Keep","Swap"],columns:["1","2","3","4"],
+    frames:[
+      frame("0 · · ·  5 · · ·",[0,4],"Both first orientations work. Keeping is free."),
+      frame("0 0 · ·  5 6 · ·",[1,5],"Both comparisons pass. The free prefix wins for either ending.",[0,4]),
+      frame("0 0 0 ·  5 6 13 ·",[2,6],"A tie blocks crossing. Keep each orientation unchanged.",[1,5]),
+      frame("0 0 0 13  5 6 13 1",[7,3],"Only crossing works. Flip the last pair for one.",[2,6]),
+    ],
+  },
   "optimal-chain-count":{
     title:"Optimal cost and ways by chain length",rows:["1","2","3","4"],columns:["Cost","Ways"],
     frames:[
