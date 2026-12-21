@@ -214,6 +214,7 @@ import { overprinting } from "./overprinting.ts";
 import { alternatingCover } from "./alternatingCover.ts";
 import { inversionDistribution } from "./inversionDistribution.ts";
 import { subdividedRoads } from "./subdividedRoads.ts";
+import { finiteRoutes } from "./finiteRoutes.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -345,4 +346,5 @@ export const publishedTopics = [
   ...alternatingCover,
   ...inversionDistribution,
   ...subdividedRoads,
+  ...finiteRoutes,
 ];

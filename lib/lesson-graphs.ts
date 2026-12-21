@@ -40,6 +40,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "finite-route-count":{
+    labels:["0","1","2","3","4","5"],points:[[36,100],[122,35],[208,100],[125,165],[231,165],[304,100]],directed:true,metric:"Ways",
+    edges:[["0","1"],["1","2"],["0","2"],["2","5"],["0","3"],["3","4"],["4","3"]],
+    frames:[
+      step("All towns are reachable, including the loop below.",["3","4"],[4,5,6],{metric:"From 0",values:["Y","Y","Y","Y","Y","Y"]}),
+      step("Search backward from 5. The loop fails this second test.",["0","1","2","5"],[0,1,2,3],{reverse:true,metric:"To 5",values:["Y","Y","Y","N","N","Y"],rejected:[4,5,6]}),
+      step("Two prefixes reach town 2. The dashed loop stays outside the count.",["2"],[0,1,2],{values:["1","1","2","—","—","·"],rejected:[4,5,6]}),
+      step("Both arrivals continue over the last road. The count is finite.",["5"],[3],{values:["1","1","2","—","—","2"],rejected:[4,5,6]}),
+    ],
+  },
   "subdivided-roads":{
     labels:three,points:[[170,36],[43,155],[297,155]],metric:"Distance",
     edges:[["0","1",1],["0","2",0],["1","2",3]],
