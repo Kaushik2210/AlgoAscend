@@ -40,6 +40,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "tree-eccentricities":{
+    labels:["0","1","2","3","4"],points:[[36,100],[121,100],[207,100],[300,38],[300,162]],metric:"Distance from 0",
+    edges:[["0","1"],["1","2"],["2","3"],["2","4"]],
+    frames:[
+      step("Both tips are three roads away. Choose 3 to break the tie.",["3","4"],[0,1,2],{values:["0","1","2","3","3"]}),
+      step("From 3 the opposite endpoint is 0. Town 4 is two roads away.",["0","3"],[2,1,0],{metric:"Distance from 3",values:["3","2","1","0","2"]}),
+      step("From 0 it takes three roads to reach 4. Compare its previous two.",["4"],[0,1,3],{values:["0","1","2","3","3"]}),
+      step("The two middle vertices share the smallest worst distance.",["1","2"],[1],{metric:"Eccentricity",values:["3","2","2","3","3"]}),
+    ],
+  },
   "finite-route-count":{
     labels:["0","1","2","3","4","5"],points:[[36,100],[122,35],[208,100],[125,165],[231,165],[304,100]],directed:true,metric:"Ways",
     edges:[["0","1"],["1","2"],["0","2"],["2","5"],["0","3"],["3","4"],["4","3"]],

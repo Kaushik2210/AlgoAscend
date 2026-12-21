@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "tree-eccentricities":ask(3,"Town 4 is two roads from 3 and three from 0. What is its eccentricity?",["2","3","5"],"3","Choose the farther endpoint. A delivery heads to a single destination.","The maximum of two and three is three. No other town can be farther than both endpoints."),
   "equal-towers":ask(3,"With a gap of 5 and shorter height 0, what common height can block 5 produce?",["0","10","5"],"5","Close the gap by adding the last block to the lower side. Report just one tower’s height.","At gap five, the towers are zero and five. Add five to the empty side. Their shared height is five."),
   "nonempty-dot-product":ask(3,"What score can you get by pairing the final −2 with −6?",["12","6","18"],"18","Multiply the last values, then check the diagonal cell for a useful earlier score.","The last product is positive 12. Pair it after the diagonal six for 18."),
   "finite-route-count":ask(3,"After excluding the loop, how many walks finish at town 5?",["1","Infinite","2"],"2","The final road carries every prefix at 2. The lower loop has no exit to 5.","Two prefixes reach 2, then both take the same last road. Neither can pass through the loop."),
