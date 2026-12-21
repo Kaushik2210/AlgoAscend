@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "playlist-cooldown":{
+    title:"Playlists by length and distinct songs",rows:["0","1","2","3","4"],columns:["0","1","2","3"],
+    frames:[
+      frame("1 0 0 0  0 3 0 0  · · · ·  · · · ·  · · · ·",[5],"Each first song creates a different playlist.",[0]),
+      frame("1 0 0 0  0 3 0 0  0 0 6 0  · · · ·  · · · ·",[10],"Each first song permits two different second songs.",[5]),
+      frame("1 0 0 0  0 3 0 0  0 0 6 0  0 0 6 6  · · · ·",[14,15],"The third position admits one replay and one new track.",[10]),
+      frame("1 0 0 0  0 3 0 0  0 0 6 0  0 0 6 6  0 0 6 18",[19],"Six first appearances and twelve replays complete the list.",[14,15]),
+    ],
+  },
   "equal-towers":{
     title:"Shorter height by gap after each block",rows:["+2","+3","+5"],columns:["0","1","2","3","4","5"],
     frames:[
