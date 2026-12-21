@@ -213,6 +213,7 @@ import { shortestEdges } from "./shortestEdges.ts";
 import { overprinting } from "./overprinting.ts";
 import { alternatingCover } from "./alternatingCover.ts";
 import { inversionDistribution } from "./inversionDistribution.ts";
+import { subdividedRoads } from "./subdividedRoads.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -343,4 +344,5 @@ export const publishedTopics = [
   ...overprinting,
   ...alternatingCover,
   ...inversionDistribution,
+  ...subdividedRoads,
 ];

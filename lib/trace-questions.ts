@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "subdivided-roads":ask(3,"How many distinct stops on the bottom road can be reached?",["5","3","2"],"3","The two remaining budgets overlap. The edge label counts how many different stops exist.","From the right we can reach all three. The two from the left are already included, so only three stops count."),
   "inversion-distribution":ask(3,"How many permutations of size 4 have exactly two inversions?",["3","5","6"],"5","Each previous total of zero, one or two permits exactly one insertion position.","The old counts are 1, 2 and 2. Each arrangement uses one matching gap, giving five in total."),
   "alternating-vertex-cover":ask(3,"Which reached vertex belongs to the minimum cover?",["L0","R0","L1"],"R0","On the right choose reached vertices. On the left choose the complement.","R0 is the only reached right vertex. Add L2, the only unreached left vertex, to cover all links."),
   "interval-overprinting":ask(3,"How many strokes does abca need if both a positions share a stroke?",["4","2","3"],"3","Price the middle interval bc and add the stroke that covers both ends.","The two a letters share one stroke. Repainting b and c costs two more. Three distinct letters require at least three strokes."),

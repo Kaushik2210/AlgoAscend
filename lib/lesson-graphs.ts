@@ -40,6 +40,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "subdivided-roads":{
+    labels:three,points:[[170,36],[43,155],[297,155]],metric:"Distance",
+    edges:[["0","1",1],["0","2",0],["1","2",3]],
+    frames:[
+      step("Edge labels count stops. Each road takes one more move than its label.",["0"],[],{values:["0","·","·"]}),
+      step("All three towns and the single stop on the left are reachable.",["1","2"],[0,1],{values:["0","2","1"]}),
+      step("The bottom road can be explored from both ends. Compare the remaining moves.",["1","2"],[2],{metric:"Moves left",values:["4","2","3"]}),
+      step("All three bottom stops fit. The original distances are shown again.",["0","1","2"],[0,1,2],{values:["0","2","1"]}),
+    ],
+  },
   "alternating-vertex-cover":{
     labels:["L0","L1","L2","R0","R1"],points:[[62,35],[62,100],[62,165],[275,61],[275,159]],directed:true,
     edges:[["R0","L0"],["L1","R0"],["L2","R0"],["R1","L2"]],
