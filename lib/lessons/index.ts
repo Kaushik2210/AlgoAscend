@@ -228,6 +228,7 @@ import { solidRectangles } from "./solidRectangles.ts";
 import { incrementalApsp } from "./incrementalApsp.ts";
 import { permutationRanks } from "./permutationRanks.ts";
 import { treePathLoads } from "./treePathLoads.ts";
+import { delayedRemovals } from "./delayedRemovals.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -373,4 +374,5 @@ export const publishedTopics = [
   ...incrementalApsp,
   ...permutationRanks,
   ...treePathLoads,
+  ...delayedRemovals,
 ];

@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "delayed-removals":{
+    title:"Score the end or join a match",rows:["B","A+2","All"],columns:["End","Join","Best"],
+    frames:[
+      frame("· — ·  · — ·  6 · ·",[6],"Taking the final pair first leaves two single tiles."),
+      frame("1 — 1  · — ·  6 · ·",[0,2],"Remove the separator B for one point."),
+      frame("1 — 1  9 — 9  6 · ·",[3,5],"The first A receives two saved copies. Three squared is nine."),
+      frame("1 — 1  9 — 9  6 10 10",[8,7],"Join earns one plus nine. The better plan scores ten.",[2,5,6]),
+    ],
+  },
   "permutation-ranks":{
     title:"Counts by length and last rank",rows:["1","2","3","4"],columns:["1","2","3","4"],
     frames:[
