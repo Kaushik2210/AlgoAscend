@@ -231,6 +231,7 @@ import { treePathLoads } from "./treePathLoads.ts";
 import { delayedRemovals } from "./delayedRemovals.ts";
 import { forcedRoadMst } from "./forcedRoadMst.ts";
 import { outrunTheFire } from "./outrunTheFire.ts";
+import { rotatingDial } from "./rotatingDial.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -379,4 +380,5 @@ export const publishedTopics = [
   ...delayedRemovals,
   ...forcedRoadMst,
   ...outrunTheFire,
+  ...rotatingDial,
 ];

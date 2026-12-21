@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "rotating-dial":{
+    title:"Cost by prefix and dial position",rows:["0","B","BC","BCA"],columns:["A₀","B₁","B₆","C₅"],
+    frames:[
+      frame("0 — — —  — · · —  — — — ·  · — — —",[0],"Start at A with no presses. Subscripts show dial indices."),
+      frame("0 — — —  — 2 3 —  — — — ·  · — — —",[5,6],"B at 1 is cheaper now. Keep the alternative at 6.",[0]),
+      frame("0 — — —  — 2 3 —  — — — 5  · — — —",[11],"The second B reaches C for five instead of seven.",[5,6]),
+      frame("0 — — —  — 2 3 —  — — — 5  9 — — —",[12],"Wrap from 5 through 6 and 7 to 0, then press A.",[11]),
+    ],
+  },
   "delayed-removals":{
     title:"Score the end or join a match",rows:["B","A+2","All"],columns:["End","Join","Best"],
     frames:[
