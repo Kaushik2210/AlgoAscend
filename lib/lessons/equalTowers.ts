@@ -14,7 +14,7 @@ export const equalTowers = defineTopics([{
   trace:[
     ["Block 2 · gaps 0 and 2","Columns are height differences. Cells show the best shorter height. Skip 2 for two empty towers, or place it on one side for heights 0 and 2. Both shorter heights are zero."],
     ["Block 3 · the towers swap","Add 3 to the shorter side of heights 0 and 2. The new heights are 3 and 2. The gap becomes one and the shorter height increases by two. Placing 3 on the taller side instead gives gap five."],
-    ["Block 5 · look for a matching gap","The row for blocks 2 and 3 has a reachable gap of five. Pin the empty bottom-left cell. The final block can close that gap in one move. Only gaps zero through five are shown."],
+    ["Try block 5 · heights 7 and 3","Start from heights 2 and 3. Adding 5 to the shorter side gives 7 and 3. The highlighted cell records the new shorter height of 3 at gap 4. Now look back at the +3 row for a gap the same block could close exactly. Only gaps zero through five are shown."],
     ["Close the gap · height 5","Put 2 and 3 on one side and 5 on the other. The shorter height rises from zero to five. All ten units are used, so two equal towers cannot stand any higher."],
   ],
   misconception:"Adding x to the shorter tower can increase the smaller height by less than x. Once the gap closes, the other tower becomes the limit.",

@@ -13,7 +13,7 @@ export const lessonTables: Record<string,LessonTable> = {
     frames:[
       frame("0 — 0 — — —  · · · · · ·  · · · · · ·",[0,2],"A zero is reachable. A dash marks an impossible gap."),
       frame("0 — 0 — — —  0 2 0 0 — 0  · · · · · ·",[7,11],"Add 3 to either side of a gap of 2. The new gap is 1 or 5.",[2]),
-      frame("0 — 0 — — —  0 2 0 0 — 0  · 2 3 2 3 0",[11],"To reach equal heights, look for the gap that block 5 can close.",[7,8,9]),
+      frame("0 — 0 — — —  0 2 0 0 — 0  · 2 3 2 3 0",[16],"Use the gap of 1. Adding 5 to the lower tower leaves a gap of 4.",[7]),
       frame("0 — 0 — — —  0 2 0 0 — 0  5 2 3 2 3 0",[12],"A five-unit gap becomes zero. Each tower now stands five units high.",[6,11]),
     ],
   },

@@ -18,6 +18,14 @@ test("equal-towers walkthrough and judge agree with an independent solution",()=
   assert.equal(frames.length,lesson.workedTrace?.length);
   assert.ok(traceQuestions[id]);
   assert.equal(frames.at(-1)?.cells[12],"5");
+  // At the third step, putting 5 on the shorter side of (2, 3)
+  // produces (7, 3). The new gap is 4 and the shorter height is 3.
+  const width=lessonTables[id].columns.length;
+  assert.deepEqual(frames[2].sources,[width+1]);
+  assert.equal(frames[2].cells[width+1],"2");
+  assert.deepEqual(frames[2].focus,[2*width+4]);
+  assert.equal(frames[2].cells[2*width+4],"3");
+  assert.deepEqual(frames[3].sources,[width,width+5]);
   const cases=[problem.sample,...lessonCases[problem.id]];
   assert.ok(cases.length>=7);
   for(const {stdin,expected} of cases){
