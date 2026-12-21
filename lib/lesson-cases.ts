@@ -1,5 +1,13 @@
 // Supplementary judge fixtures, imported only by the server and tests.
 export const lessonCases: Record<string, {stdin: string; expected: string}[]> = {
+  "permutation-ranks-practice": [
+    {stdin:"<\n",expected:"1\n"},
+    {stdin:">\n",expected:"1\n"},
+    {stdin:"<<<<<\n",expected:"1\n"},
+    {stdin:"><\n",expected:"2\n"},
+    {stdin:"<<>>\n",expected:"6\n"},
+    {stdin:"><><><\n",expected:"272\n"},
+  ],
   "incremental-apsp-practice": [
     {stdin:"2 0 1\n1 0 1 0 1\n",expected:"-1\n"},
     {stdin:"2 1 2\n0 1 2\n0 1 5 0 1\n0 1 0 0 1\n",expected:"2\n0\n"},

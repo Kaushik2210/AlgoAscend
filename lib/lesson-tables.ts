@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "permutation-ranks":{
+    title:"Counts by length and last rank",rows:["1","2","3","4"],columns:["1","2","3","4"],
+    frames:[
+      frame("1 — — —  · · — —  · · · —  · · · ·",[0],"One runner has rank one."),
+      frame("1 — — —  0 1 — —  · · · —  · · · ·",[4,5],"A rise can only finish at two here.",[0]),
+      frame("1 — — —  0 1 — —  1 1 0 —  · · · ·",[8,9,10],"A fall accepts the old rank equal to the new rank.",[4,5]),
+      frame("1 — — —  0 1 — —  1 1 0 —  0 1 2 2",[14,12,13,15],"Rank three takes 1 + 1. All endings together give five.",[8,9]),
+    ],
+  },
   "solid-rectangles":{
     title:"Rectangles ending at each cell and running total",rows:["R1","R2","R3"],columns:["1","2","3","Total"],
     frames:[

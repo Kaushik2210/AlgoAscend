@@ -226,6 +226,7 @@ import { treeDistancePairs } from "./treeDistancePairs.ts";
 import { increasingSwapCost } from "./increasingSwapCost.ts";
 import { solidRectangles } from "./solidRectangles.ts";
 import { incrementalApsp } from "./incrementalApsp.ts";
+import { permutationRanks } from "./permutationRanks.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -369,4 +370,5 @@ export const publishedTopics = [
   ...increasingSwapCost,
   ...solidRectangles,
   ...incrementalApsp,
+  ...permutationRanks,
 ];
