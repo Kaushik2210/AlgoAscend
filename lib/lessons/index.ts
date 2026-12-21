@@ -227,6 +227,7 @@ import { increasingSwapCost } from "./increasingSwapCost.ts";
 import { solidRectangles } from "./solidRectangles.ts";
 import { incrementalApsp } from "./incrementalApsp.ts";
 import { permutationRanks } from "./permutationRanks.ts";
+import { treePathLoads } from "./treePathLoads.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -371,4 +372,5 @@ export const publishedTopics = [
   ...solidRectangles,
   ...incrementalApsp,
   ...permutationRanks,
+  ...treePathLoads,
 ];

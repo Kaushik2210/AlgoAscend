@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "tree-path-loads":ask(3,"Vertex 1 holds −1. Its children send two and one. How many trips use edge 0–1?",["1","3","2"],"2","Add both child balances to the signed mark at 1.","The subtree sum is −1 + 2 + 1 = 2. The internal trip never reaches 0."),
   "permutation-ranks":ask(3,"After the last rise, how many permutations end with rank three?",["1","2","5"],"2","Look at the two smaller ranks in the length-three row.","Rank one and rank two each contribute one. The row total includes other endings."),
   "incremental-apsp":ask(3,"The new cost to 2 is three. Its road to 3 costs two. What replaces eight?",["3","5","8"],"5","Include the exit road once and compare the sum with eight.","Three plus two gives five. The old lower route costs eight."),
   "solid-rectangles":ask(3,"At the second cell of row 3, the heights are 3 and 2. How many rectangles end here?",["2","4","6"],"4","There are two possible widths. Find the shorter height across each span.","Width one allows two heights. Width two also allows two heights because its minimum is two. Add them to get four."),

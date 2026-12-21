@@ -40,6 +40,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "tree-path-loads":{
+    labels:["0","1","2","3","4"],points:[[206,100],[119,100],[300,100],[38,38],[38,162]],metric:"Net mark",
+    edges:[["0","1"],["0","2"],["1","3"],["1","4"]],
+    frames:[
+      step("Meet at 0 and cancel both endpoint marks there.",["0"],[2,0,1],{values:["−2","0","1","1","0"]}),
+      step("This trip stays below 1. Its two marks cancel at 1.",["1"],[2,3],{values:["−2","−2","1","2","1"]}),
+      step("Vertex 1 is now an endpoint, so its mark rises by one.",["1","2"],[0,1],{values:["−4","−1","2","2","1"]}),
+      step("Each child shows its edge load. The root has zero balance.",["1"],[0],{metric:"Subtree sum",values:["0","2","2","2","1"]}),
+    ],
+  },
   "incremental-apsp":{
     labels:four,points:diamond,directed:true,metric:"Cost from 0",
     edges:[["0","1",2],["1","3",7],["0","2",6],["2","3",2],["1","2",1]],
