@@ -40,6 +40,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "tree-distance-pairs":{
+    labels:["0","1","2","3","4"],points:[[132,100],[39,38],[39,162],[218,100],[303,100]],metric:"Pairs counted here",
+    edges:[["0","1"],["0","2"],["0","3"],["3","4"]],
+    frames:[
+      step("Root at 0. We want paths of exactly two roads.",["0"],[],{values:["0","0","0","0","0"]}),
+      step("Joining the left leaves counts the pair 1 and 2.",["1","2"],[0,1],{values:["1","0","0","0","0"]}),
+      step("The new branch brings one town at depth one and one at depth two.",["3","4"],[2,3],{values:["1","0","0","0","0"]}),
+      step("All four pairs have their meeting point at the root.",["0"],[0,1,2,3],{values:["4","0","0","0","0"]}),
+    ],
+  },
   "forbidden-turns":{
     labels:four,points:diamond,directed:true,metric:"Arrival on shown walk",dashedLabel:"blocked from 0",
     edges:[["0","1"],["0","2"],["2","1"],["1","3"]],

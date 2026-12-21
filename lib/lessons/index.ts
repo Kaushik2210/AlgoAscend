@@ -222,6 +222,7 @@ import { playlistCooldown } from "./playlistCooldown.ts";
 import { complementBfs } from "./complementBfs.ts";
 import { matrixChainCount } from "./matrixChainCount.ts";
 import { forbiddenTurns } from "./forbiddenTurns.ts";
+import { treeDistancePairs } from "./treeDistancePairs.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -361,4 +362,5 @@ export const publishedTopics = [
   ...complementBfs,
   ...matrixChainCount,
   ...forbiddenTurns,
+  ...treeDistancePairs,
 ];
