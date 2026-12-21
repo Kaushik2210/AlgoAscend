@@ -40,6 +40,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "forced-road-mst":{
+    labels:four,points:square,dashedLabel:"removed",
+    edges:[["0","1",2],["1","2",4],["2","3",1],["3","0",7]],
+    frames:[
+      step("Two disjoint roads cost three in total.",["0","2"],[2,0]),
+      step("The bridge between groups sets the path maximum to four.",["1","2"],[0,1,2]),
+      step("Keep the new road. Pick one old road on the cycle to remove.",["3","0"],[3]),
+      step("Drop road 1–2. The remaining three cost ten.",["1","2"],[0,2,3],{rejected:[1]}),
+    ],
+  },
   "tree-path-loads":{
     labels:["0","1","2","3","4"],points:[[206,100],[119,100],[300,100],[38,38],[38,162]],metric:"Net mark",
     edges:[["0","1"],["0","2"],["1","3"],["1","4"]],

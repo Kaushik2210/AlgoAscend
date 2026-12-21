@@ -229,6 +229,7 @@ import { incrementalApsp } from "./incrementalApsp.ts";
 import { permutationRanks } from "./permutationRanks.ts";
 import { treePathLoads } from "./treePathLoads.ts";
 import { delayedRemovals } from "./delayedRemovals.ts";
+import { forcedRoadMst } from "./forcedRoadMst.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -375,4 +376,5 @@ export const publishedTopics = [
   ...permutationRanks,
   ...treePathLoads,
   ...delayedRemovals,
+  ...forcedRoadMst,
 ];

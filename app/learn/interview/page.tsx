@@ -6,6 +6,7 @@ import { lessons } from "@/lib/curriculum";
 export const metadata = { title: "Interview rehearsal" };
 
 const topics: Record<string,string> = {
+  "forced-road-mst":"Graphs",
   "solid-rectangles":"Dynamic programming",
   "increasing-swap-cost":"Dynamic programming",
   "tree-distance-pairs":"Graphs",

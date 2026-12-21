@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "forced-road-mst":ask(3,"The old tree costs seven. Add the required seven and drop the largest old path edge. What remains?",["7","10","14"],"10","Subtract the largest of two, four and one from fourteen.","Four is the largest replaceable cost. The remaining roads cost two, one and seven."),
   "delayed-removals":ask(3,"After clearing B and joining the saved pair to the first A, what is the best total?",["9","10","6"],"10","The separator earns a point before the three A tiles leave.","One for B plus nine for AAA beats the immediate six."),
   "tree-path-loads":ask(3,"Vertex 1 holds −1. Its children send two and one. How many trips use edge 0–1?",["1","3","2"],"2","Add both child balances to the signed mark at 1.","The subtree sum is −1 + 2 + 1 = 2. The internal trip never reaches 0."),
   "permutation-ranks":ask(3,"After the last rise, how many permutations end with rank three?",["1","2","5"],"2","Look at the two smaller ranks in the length-three row.","Rank one and rank two each contribute one. The row total includes other endings."),
