@@ -1,6 +1,7 @@
 .wrap {margin-top:18px;min-width:0;container-type:inline-size}
 .wrap h3 {font-size:17px;letter-spacing:-.02em;line-height:1.35}
-.scroll {overflow-x:auto;scrollbar-width:thin;padding:4px 0;scroll-padding-inline:6px}
+/* Keep absolutely positioned screen-reader labels inside the table scroller. */
+.scroll {position:relative;overflow-x:auto;scrollbar-width:thin;padding:4px 0;scroll-padding-inline:6px}
 .scroll table {border-spacing:5px;width:100%;font:600 14px var(--font-geist-mono);text-align:center}
 .scroll th {font-weight:500;font-size:13px;line-height:1.35;color:var(--muted);padding:4px;white-space:nowrap}
 .scroll th[scope="row"],.scroll thead td {width:1%;text-align:left;position:sticky;left:0;z-index:1;background:var(--surface)}

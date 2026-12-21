@@ -1,6 +1,22 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+test("unavailable DP cells stay inside the table scroll area on narrow screens",async ({page})=>{
+  await page.setViewportSize({width:320,height:820});
+  await page.goto("/learn/equal-towers#trace");
+  const table=page.getByRole("table",{name:"Shorter height by gap after each block"});
+  await expect(table.getByRole("cell",{name:"Not applicable",exact:true})).toHaveCount(4);
+  await page.evaluate(()=>document.fonts.ready);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
+  const last=table.getByRole("button",{name:/Row \+3, column 5/});
+  await last.press("Enter");
+  await expect(last).toHaveAttribute("aria-pressed","true");
+  await expect.poll(()=>table.evaluate(t=>t.parentElement!.scrollLeft)).toBeGreaterThan(0);
+  await page.getByRole("button",{name:"Go to step 2",exact:true}).click();
+  await expect(last).toHaveText("0");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
+});
+
 test("tabbing backwards reveals a DP cell hidden behind the sticky row heading",async ({page})=>{
   await page.setViewportSize({width:375,height:850});
   await page.goto("/learn/palindrome-cut-budget#trace");
