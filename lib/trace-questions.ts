@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "equal-towers":ask(3,"With a gap of 5 and shorter height 0, what common height can block 5 produce?",["0","10","5"],"5","Close the gap by adding the last block to the lower side. Report just one tower’s height.","At gap five, the towers are zero and five. Add five to the empty side. Their shared height is five."),
   "nonempty-dot-product":ask(3,"What score can you get by pairing the final −2 with −6?",["12","6","18"],"18","Multiply the last values, then check the diagonal cell for a useful earlier score.","The last product is positive 12. Pair it after the diagonal six for 18."),
   "finite-route-count":ask(3,"After excluding the loop, how many walks finish at town 5?",["1","Infinite","2"],"2","The final road carries every prefix at 2. The lower loop has no exit to 5.","Two prefixes reach 2, then both take the same last road. Neither can pass through the loop."),
   "subdivided-roads":ask(3,"How many distinct stops on the bottom road can be reached?",["5","3","2"],"3","The two remaining budgets overlap. The edge label counts how many different stops exist.","From the right we can reach all three. The two from the left are already included, so only three stops count."),

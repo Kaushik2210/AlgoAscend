@@ -216,6 +216,7 @@ import { inversionDistribution } from "./inversionDistribution.ts";
 import { subdividedRoads } from "./subdividedRoads.ts";
 import { finiteRoutes } from "./finiteRoutes.ts";
 import { nonemptyDot } from "./nonemptyDot.ts";
+import { equalTowers } from "./equalTowers.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -349,4 +350,5 @@ export const publishedTopics = [
   ...subdividedRoads,
   ...finiteRoutes,
   ...nonemptyDot,
+  ...equalTowers,
 ];

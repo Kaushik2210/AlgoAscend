@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "equal-towers":{
+    title:"Shorter height by gap after each block",rows:["+2","+3","+5"],columns:["0","1","2","3","4","5"],
+    frames:[
+      frame("0 — 0 — — —  · · · · · ·  · · · · · ·",[0,2],"A zero is reachable. A dash marks an impossible gap."),
+      frame("0 — 0 — — —  0 2 0 0 — 0  · · · · · ·",[7,11],"Add 3 to either side of a gap of 2. The new gap is 1 or 5.",[2]),
+      frame("0 — 0 — — —  0 2 0 0 — 0  · 2 3 2 3 0",[11],"To reach equal heights, look for the gap that block 5 can close.",[7,8,9]),
+      frame("0 — 0 — — —  0 2 0 0 — 0  5 2 3 2 3 0",[12],"A five-unit gap becomes zero. Each tower now stands five units high.",[6,11]),
+    ],
+  },
   "nonempty-dot-product":{
     title:"Best nonempty score by prefix ending value",rows:["2","1","−2"],columns:["3","0","−6"],
     frames:[
