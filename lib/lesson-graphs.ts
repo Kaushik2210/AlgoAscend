@@ -40,6 +40,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "forbidden-turns":{
+    labels:four,points:diamond,directed:true,metric:"Arrival on shown walk",dashedLabel:"blocked from 0",
+    edges:[["0","1"],["0","2"],["2","1"],["1","3"]],
+    frames:[
+      step("Start without a previous town. Only the turn 0 → 1 → 3 is banned.",["0"],[],{values:["0","·","·","·"]}),
+      step("Arriving from 0 blocks the exit from 1 to 3.",["1","2"],[0,1],{values:["0","1","1","·"],rejected:[3]}),
+      step("Arrive at 1 via 2 instead. The exit is open again.",["1"],[1,2],{values:["0","2","1","·"]}),
+      step("The longer approach reaches the goal in three moves.",["3"],[1,2,3],{values:["0","2","1","3"]}),
+    ],
+  },
   "complement-bfs":{
     labels:four,points:[[57,38],[283,162],[283,38],[57,162]],metric:"Distance",dashedLabel:"closed",
     edges:[["0","1"],["0","3"],["2","3"],["0","2"],["2","1"],["1","3"]],

@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "forbidden-turns":ask(3,"From state (2,1), how many total moves reach town 3?",["2","3","Impossible"],"3","Check the last two towns against the banned triple. One open exit remains.","The new triple 2 → 1 → 3 is legal. Two moves reach the junction and one more reaches the goal."),
   "optimal-chain-count":ask(3,"For four equal square matrices, how many cheapest groupings are there?",["3","5","4"],"5","Split after A, B or C. Each side of length three contributes two possible plans.","The products of the child counts are 1 × 2, 1 × 1 and 2 × 1. The total is five."),
   "complement-bfs":ask(3,"What distance will town 3 receive when scanning from 1?",["1","2","3"],"3","Check the solid road from 1 to 3. Add one to the distance already shown at 1.","Town 1 is two moves away. The open bottom road adds one, so town 3 receives distance three."),
   "playlist-cooldown":ask(3,"How many four-slot playlists include all three songs with cooldown one?",["12","18","24"],"18","Each two-song prefix has one missing track. Each complete prefix has two replay options.","The two source cells hold six each. Weight them by one and two to get 6 + 12 = 18."),
