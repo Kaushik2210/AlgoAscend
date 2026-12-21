@@ -225,6 +225,7 @@ import { forbiddenTurns } from "./forbiddenTurns.ts";
 import { treeDistancePairs } from "./treeDistancePairs.ts";
 import { increasingSwapCost } from "./increasingSwapCost.ts";
 import { solidRectangles } from "./solidRectangles.ts";
+import { incrementalApsp } from "./incrementalApsp.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -367,4 +368,5 @@ export const publishedTopics = [
   ...treeDistancePairs,
   ...increasingSwapCost,
   ...solidRectangles,
+  ...incrementalApsp,
 ];

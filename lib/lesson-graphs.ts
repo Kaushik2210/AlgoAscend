@@ -40,6 +40,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "incremental-apsp":{
+    labels:four,points:diamond,directed:true,metric:"Cost from 0",
+    edges:[["0","1",2],["1","3",7],["0","2",6],["2","3",2],["1","2",1]],
+    frames:[
+      step("The lower route wins before the opening.",["3"],[2,3],{count:4,values:["0","2","6","8"]}),
+      step("The new road lowers the cost to 2 from six to three.",["2"],[0,4],{values:["0","2","3","8"]}),
+      step("Append the old suffix to the new prefix. Compare with eight.",["2","3"],[3],{values:["0","2","3","8"]}),
+      step("Five beats eight. Both ends of the trip are outside the new road.",["3"],[0,4,3],{values:["0","2","3","5"]}),
+    ],
+  },
   "tree-distance-pairs":{
     labels:["0","1","2","3","4"],points:[[132,100],[39,38],[39,162],[218,100],[303,100]],metric:"Pairs counted here",
     edges:[["0","1"],["0","2"],["0","3"],["3","4"]],

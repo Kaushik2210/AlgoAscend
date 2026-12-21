@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "incremental-apsp":ask(3,"The new cost to 2 is three. Its road to 3 costs two. What replaces eight?",["3","5","8"],"5","Include the exit road once and compare the sum with eight.","Three plus two gives five. The old lower route costs eight."),
   "solid-rectangles":ask(3,"At the second cell of row 3, the heights are 3 and 2. How many rectangles end here?",["2","4","6"],"4","There are two possible widths. Find the shorter height across each span.","Width one allows two heights. Width two also allows two heights because its minimum is two. Add them to get four."),
   "increasing-swap-cost":ask(3,"Only a switch works for (4, 7). What is the cheapest total if you flip this last pair for one?",["14","1","13"],"1","To finish with a flip under a crossed transition, look at the previous Keep row.","The previous Keep cost is zero. Add one for (7, 4), which is strictly larger than (5, 3) in both columns."),
   "tree-distance-pairs":ask(3,"How many new distance-two pairs does the branch containing 3 and 4 add?",["2","4","3"],"3","Match 3 with the two old depth-one towns. Which town is zero roads from the root?","Town 3 pairs with 1 and 2. Town 4 pairs with 0. These three additions bring the total to four."),
