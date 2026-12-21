@@ -40,6 +40,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "complement-bfs":{
+    labels:four,points:[[57,38],[283,162],[283,38],[57,162]],metric:"Distance",dashedLabel:"closed",
+    edges:[["0","1"],["0","3"],["2","3"],["0","2"],["2","1"],["1","3"]],
+    frames:[
+      step("Three dashed closures leave only the solid route available.",["0"],[],{values:["0","·","·","·"],rejected:[0,1,2]}),
+      step("Town 2 is the only open neighbor of 0.",["2"],[3],{values:["0","·","1","·"],rejected:[0,1,2]}),
+      step("Town 1 was closed from 0 but is open from 2.",["1"],[4],{values:["0","2","1","·"],rejected:[0,1,2]}),
+      step("The bottom road finally reaches 3 in three moves.",["3"],[3,4,5],{values:["0","2","1","3"],rejected:[0,1,2]}),
+    ],
+  },
   "tree-eccentricities":{
     labels:["0","1","2","3","4"],points:[[36,100],[121,100],[207,100],[300,38],[300,162]],metric:"Distance from 0",
     edges:[["0","1"],["1","2"],["2","3"],["2","4"]],

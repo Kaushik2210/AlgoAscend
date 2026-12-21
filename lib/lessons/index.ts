@@ -219,6 +219,7 @@ import { nonemptyDot } from "./nonemptyDot.ts";
 import { equalTowers } from "./equalTowers.ts";
 import { treeEccentricities } from "./treeEccentricities.ts";
 import { playlistCooldown } from "./playlistCooldown.ts";
+import { complementBfs } from "./complementBfs.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -355,4 +356,5 @@ export const publishedTopics = [
   ...equalTowers,
   ...treeEccentricities,
   ...playlistCooldown,
+  ...complementBfs,
 ];

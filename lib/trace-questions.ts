@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "complement-bfs":ask(3,"What distance will town 3 receive when scanning from 1?",["1","2","3"],"3","Check the solid road from 1 to 3. Add one to the distance already shown at 1.","Town 1 is two moves away. The open bottom road adds one, so town 3 receives distance three."),
   "playlist-cooldown":ask(3,"How many four-slot playlists include all three songs with cooldown one?",["12","18","24"],"18","Each two-song prefix has one missing track. Each complete prefix has two replay options.","The two source cells hold six each. Weight them by one and two to get 6 + 12 = 18."),
   "tree-eccentricities":ask(3,"Town 4 is two roads from 3 and three from 0. What is its eccentricity?",["2","3","5"],"3","Choose the farther endpoint. A delivery heads to a single destination.","The maximum of two and three is three. No other town can be farther than both endpoints."),
   "equal-towers":ask(3,"With a gap of 5 and shorter height 0, what common height can block 5 produce?",["0","10","5"],"5","Close the gap by adding the last block to the lower side. Report just one tower’s height.","At gap five, the towers are zero and five. Add five to the empty side. Their shared height is five."),
