@@ -40,6 +40,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "outrun-the-fire":{
+    labels:["0","1","2","3","4"],points:fork,metric:"Fire time",dashedLabel:"unsafe move",
+    edges:[["0","1"],["1","3"],["1","4","S"],["0","2"],["2","4"]],
+    frames:[
+      step("Fire starts at 3. The road marked S stops fire.",["3"],[],{values:["·","·","·","0","·"]}),
+      step("Fire must go through 0 and 2 to reach town 4.",["1","4"],[1,0,3,4],{values:["2","1","3","0","4"]}),
+      step("The traveler ties the fire at 1. Move to 2 instead.",["2"],[3],{metric:"Traveler time",values:["0","·","1","·","·"],rejected:[0]}),
+      step("Reach town 4 two minutes before fire arrives.",["4"],[3,4],{metric:"Traveler time",values:["0","·","1","·","2"],rejected:[0]}),
+    ],
+  },
   "forced-road-mst":{
     labels:four,points:square,dashedLabel:"removed",
     edges:[["0","1",2],["1","2",4],["2","3",1],["3","0",7]],

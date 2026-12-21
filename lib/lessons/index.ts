@@ -230,6 +230,7 @@ import { permutationRanks } from "./permutationRanks.ts";
 import { treePathLoads } from "./treePathLoads.ts";
 import { delayedRemovals } from "./delayedRemovals.ts";
 import { forcedRoadMst } from "./forcedRoadMst.ts";
+import { outrunTheFire } from "./outrunTheFire.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -377,4 +378,5 @@ export const publishedTopics = [
   ...treePathLoads,
   ...delayedRemovals,
   ...forcedRoadMst,
+  ...outrunTheFire,
 ];

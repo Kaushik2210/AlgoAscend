@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "outrun-the-fire":ask(3,"At minute one you are at 2. Town 4 burns at minute four. What is the earliest safe finish?",["2","4","Never"],"2","The final road takes one minute. Compare arrival with the deadline.","One more move reaches 4 at minute two, strictly before minute four."),
   "forced-road-mst":ask(3,"The old tree costs seven. Add the required seven and drop the largest old path edge. What remains?",["7","10","14"],"10","Subtract the largest of two, four and one from fourteen.","Four is the largest replaceable cost. The remaining roads cost two, one and seven."),
   "delayed-removals":ask(3,"After clearing B and joining the saved pair to the first A, what is the best total?",["9","10","6"],"10","The separator earns a point before the three A tiles leave.","One for B plus nine for AAA beats the immediate six."),
   "tree-path-loads":ask(3,"Vertex 1 holds −1. Its children send two and one. How many trips use edge 0–1?",["1","3","2"],"2","Add both child balances to the signed mark at 1.","The subtree sum is −1 + 2 + 1 = 2. The internal trip never reaches 0."),
