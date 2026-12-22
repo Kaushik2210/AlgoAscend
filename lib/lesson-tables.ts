@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "end-multipliers":{
+    title:"Best score by round and left picks",rows:["0","1","2","3"],columns:["0","1","2","3"],
+    frames:[
+      frame("0 — — —  · · — —  · · · —  · · · ·",[0],"No picks means no score."),
+      frame("0 — — —  6 -4 — —  · · · —  · · · ·",[4,5],"The first multiplier doubles either endpoint.",[0]),
+      frame("0 — — —  6 -4 — —  3 12 -19 —  · · · ·",[9,8,10],"Right then left turns a negative factor into six extra points.",[4,5]),
+      frame("0 — — —  6 -4 — —  3 12 -19 —  23 16 32 -15",[14],"Take the left 5 after scoring twelve. The other route to this cell gives −7.",[9,10]),
+    ],
+  },
   "rotating-dial":{
     title:"Cost by prefix and dial position",rows:["0","B","BC","BCA"],columns:["A₀","B₁","B₆","C₅"],
     frames:[

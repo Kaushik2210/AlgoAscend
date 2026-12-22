@@ -232,6 +232,7 @@ import { delayedRemovals } from "./delayedRemovals.ts";
 import { forcedRoadMst } from "./forcedRoadMst.ts";
 import { outrunTheFire } from "./outrunTheFire.ts";
 import { rotatingDial } from "./rotatingDial.ts";
+import { endMultipliers } from "./endMultipliers.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -381,4 +382,5 @@ export const publishedTopics = [
   ...forcedRoadMst,
   ...outrunTheFire,
   ...rotatingDial,
+  ...endMultipliers,
 ];
