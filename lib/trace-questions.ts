@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "retrograde-games":ask(3,"From 0 you can give away a win or enter the closed loop. What is the best outcome?",["W","D","L"],"D","Check whether either player can force an exit from the loop.","Moving to 3 keeps play inside the loop forever. This guarantees a draw."),
   "end-multipliers":ask(3,"The one-left state has twelve points and exposes 5 and 1. What total follows a left pick with factor four?",["16","20","32"],"32","Multiply the left value by four and add it to twelve.","The pick earns twenty. Adding the previous twelve gives 32."),
   "rotating-dial":ask(3,"The cost at C is five. On an eight-key dial, how much in total to finish at A at index 0?",["8","9","11"],"9","Count three turns from 5 to 0 around the shorter side, then one press.","Five plus three rotations and a press gives nine."),
   "outrun-the-fire":ask(3,"At minute one you are at 2. Town 4 burns at minute four. What is the earliest safe finish?",["2","4","Never"],"2","The final road takes one minute. Compare arrival with the deadline.","One more move reaches 4 at minute two, strictly before minute four."),

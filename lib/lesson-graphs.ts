@@ -40,6 +40,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "retrograde-games":{
+    labels:["0","1","2","3","4"],points:fork,directed:true,metric:"Outcome",
+    edges:[["0","1"],["1","2"],["0","3"],["3","4",undefined,"both"]],
+    frames:[
+      step("Start at 2. No move means a loss.",["2"],[],{values:["?","?","L","?","?"]}),
+      step("One move into a loss proves that 1 wins.",["1"],[1],{values:["?","W","L","?","?"]}),
+      step("Only one of the two exits from 0 hands over a proven win.",["0"],[2],{values:["?","W","L","?","?"]}),
+      step("The two-way loop preserves a draw. Vertex 0 can choose it.",["0","3","4"],[2,3],{values:["D","W","L","D","D"]}),
+    ],
+  },
   "outrun-the-fire":{
     labels:["0","1","2","3","4"],points:fork,metric:"Fire time",dashedLabel:"unsafe move",
     edges:[["0","1"],["1","3"],["1","4","S"],["0","2"],["2","4"]],
