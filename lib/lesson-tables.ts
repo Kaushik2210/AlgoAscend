@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "switch-columns":{
+    title:"Minimum sum by row and last column",rows:["1","2","3","4"],columns:["A","B","C"],
+    frames:[
+      frame("2 2 7  · · ·  · · ·  · · ·",[0,1],"Two columns share the lowest first price."),
+      frame("2 2 7  3 8 4  · · ·  · · ·",[3,4,5],"Each column can use a two at another index.",[0,1]),
+      frame("2 2 7  3 8 4  6 6 4  · · ·",[6,7,8],"Column A must use the previous four. C can use three.",[3,5]),
+      frame("2 2 7  3 8 4  6 6 4  7 5 11",[10,11,9],"B pays four plus one. C pays six plus five.",[6,8]),
+    ],
+  },
   "equal-buckets":{
     title:"Open fill by high and low mask bits",rows:["00","01","10","11"],columns:["00","01","10","11"],
     frames:[

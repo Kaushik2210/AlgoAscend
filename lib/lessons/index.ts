@@ -239,6 +239,7 @@ import { downhillRoutes } from "./downhillRoutes.ts";
 import { equalBuckets } from "./equalBuckets.ts";
 import { maximumLayers } from "./maximumLayers.ts";
 import { prizeWalk } from "./prizeWalk.ts";
+import { switchColumns } from "./switchColumns.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -395,4 +396,5 @@ export const publishedTopics = [
   ...equalBuckets,
   ...maximumLayers,
   ...prizeWalk,
+  ...switchColumns,
 ];
