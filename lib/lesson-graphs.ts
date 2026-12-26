@@ -32,6 +32,8 @@ const square: Point[] = [[59,41],[281,41],[281,159],[59,159]];
 const line: Point[] = [[38,100],[126,100],[214,100],[302,100]];
 const tail: Point[] = [[40,155],[139,39],[233,155],[300,39]];
 const fork: Point[] = [[38,100],[155,38],[155,162],[285,38],[285,162]];
+// Consecutive labels follow the upper branch first, then the lower branch.
+const pairedBranches: Point[] = [fork[0],fork[1],fork[3],fork[2],fork[4]];
 const three = ["0","1","2"];
 const four = ["0","1","2","3"];
 
@@ -71,7 +73,7 @@ export const lessonGraphs: Record<string, LessonGraph> = {
     ],
   },
   "retrograde-games":{
-    labels:["0","1","2","3","4"],points:fork,directed:true,metric:"Outcome",
+    labels:["0","1","2","3","4"],points:pairedBranches,directed:true,metric:"Outcome",
     edges:[["0","1"],["1","2"],["0","3"],["3","4",undefined,"both"]],
     frames:[
       step("Start at 2. No move means a loss.",["2"],[],{values:["?","?","L","?","?"]}),
@@ -435,7 +437,7 @@ export const lessonGraphs: Record<string, LessonGraph> = {
     ],
   },
   "safe-workflow-states":{
-    labels:["0","1","2","3","4"], points:[fork[0],fork[1],fork[3],fork[2],fork[4]], directed:true, metric:"Pending exits",
+    labels:["0","1","2","3","4"], points:pairedBranches, directed:true, metric:"Pending exits",
     edges:[["0","1"],["1","2",undefined,"both"],["0","3"],["3","4"]],
     frames:[
       step("Only 4 has no outgoing edges. It is safe immediately.",["4"],[],{values:["2","1","1","1","0"]}),

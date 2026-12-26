@@ -6,6 +6,13 @@ import {lessonCases} from "../lib/lesson-cases.ts";
 import {lessonGraphs} from "../lib/lesson-graphs.ts";
 import {traceQuestions} from "../lib/trace-questions.ts";
 
+test("the winning branch stays above the draw loop",()=>{
+  const {labels,points}=lessonGraphs["retrograde-games"];
+  const y=(id:string)=>points[labels.indexOf(id)][1];
+  assert.ok(Math.max(y("1"),y("2"))<y("0"));
+  assert.ok(Math.min(y("3"),y("4"))>y("0"));
+});
+
 test("retrograde-games walkthrough and judge agree with an independent solution",()=>{
   const id="retrograde-games";
   const lesson=lessons.find(item=>item.id===id);
