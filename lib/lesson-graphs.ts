@@ -40,6 +40,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "maximum-layers":{
+    labels:["0","1","2","3","4"],points:[[132,100],[39,38],[39,162],[218,100],[303,100]],metric:"Layer",
+    edges:[["0","1"],["0","2"],["0","3"],["3","4"]],
+    frames:[
+      step("Root 0 uses three layers.",["0"],[2,3],{values:["1","2","2","2","3"]}),
+      step("Try 1 as the root. Its neighbor 0 has layer two.",["1","0"],[0],{values:["2","1","·","·","·"]}),
+      step("Vertices 2 and 3 share layer three.",["2","3"],[1,2],{values:["2","1","3","3","·"]}),
+      step("The three-edge path from 1 to 4 uses four layers.",["4"],[0,2,3],{values:["2","1","3","3","4"]}),
+    ],
+  },
   "downhill-routes":{
     labels:four,points:diamond,metric:"Cost to 3",
     edges:[["0","1",1],["0","2",6],["1","2",2],["1","3",5],["2","3",1]],

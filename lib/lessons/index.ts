@@ -237,6 +237,7 @@ import { retrogradeGames } from "./retrogradeGames.ts";
 import { distinctPalindromes } from "./distinctPalindromes.ts";
 import { downhillRoutes } from "./downhillRoutes.ts";
 import { equalBuckets } from "./equalBuckets.ts";
+import { maximumLayers } from "./maximumLayers.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -391,4 +392,5 @@ export const publishedTopics = [
   ...distinctPalindromes,
   ...downhillRoutes,
   ...equalBuckets,
+  ...maximumLayers,
 ];
