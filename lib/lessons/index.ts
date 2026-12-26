@@ -236,6 +236,7 @@ import { endMultipliers } from "./endMultipliers.ts";
 import { retrogradeGames } from "./retrogradeGames.ts";
 import { distinctPalindromes } from "./distinctPalindromes.ts";
 import { downhillRoutes } from "./downhillRoutes.ts";
+import { equalBuckets } from "./equalBuckets.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -389,4 +390,5 @@ export const publishedTopics = [
   ...retrogradeGames,
   ...distinctPalindromes,
   ...downhillRoutes,
+  ...equalBuckets,
 ];

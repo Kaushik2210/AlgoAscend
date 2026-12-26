@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "equal-buckets":{
+    title:"Open fill by high and low mask bits",rows:["00","01","10","11"],columns:["00","01","10","11"],
+    frames:[
+      frame("0 · · ·  · · · ·  · · · ·  · · · ·",[0],"Join row and column bits. Start at 0000."),
+      frame("0 1 2 3  3 0 X ·  · · · ·  · · · ·",[5,6],"0101 seals the first group. X means impossible.",[1]),
+      frame("0 1 2 3  3 0 X 2  2 3 0 1  X 2 3 ·",[7],"Add the unused 2 to the completed group state.",[5]),
+      frame("0 1 2 3  3 0 X 2  2 3 0 1  X 2 3 0",[15],"The last item seals the second group.",[7]),
+    ],
+  },
   "distinct-palindromes":{
     title:"Distinct spellings by outer letter",rows:["C","CC","BCC","BCCB"],columns:["B","C","Total"],
     frames:[

@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "equal-buckets":ask(3,"At mask 0111 the open fill is two. What fill does the final 2 leave at mask 1111?",["4","0","X"],"0","Reaching capacity seals the group immediately.","Two plus two fills the box exactly. The remainder after sealing is zero."),
   "downhill-routes":ask(3,"Town 0 can go to 1 or 2. Their counts are two and one. How many routes start at 0?",["1","2","3"],"3","Group the routes by their first road, including the expensive road to 2.","Two routes start with 0–1. A third starts with 0–2, which also reduces the estimate."),
   "distinct-palindromes":ask(3,"For BCCB, how many different words start with B?",["2","4","6"],"4","Include B and BB, then wrap each palindrome available inside CC.","B and BB contribute two. The two middle spellings give BCB and BCCB."),
   "retrograde-games":ask(3,"From 0 you can give away a win or enter the closed loop. What is the best outcome?",["W","D","L"],"D","Check whether either player can force an exit from the loop.","Moving to 3 keeps play inside the loop forever. This guarantees a draw."),
