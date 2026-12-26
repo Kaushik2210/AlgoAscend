@@ -238,6 +238,7 @@ import { distinctPalindromes } from "./distinctPalindromes.ts";
 import { downhillRoutes } from "./downhillRoutes.ts";
 import { equalBuckets } from "./equalBuckets.ts";
 import { maximumLayers } from "./maximumLayers.ts";
+import { prizeWalk } from "./prizeWalk.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -393,4 +394,5 @@ export const publishedTopics = [
   ...downhillRoutes,
   ...equalBuckets,
   ...maximumLayers,
+  ...prizeWalk,
 ];

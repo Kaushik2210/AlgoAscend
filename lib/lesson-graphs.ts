@@ -40,6 +40,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "prize-walk":{
+    labels:four,points:[[126,100],[214,100],[302,100],[38,100]],metric:"Prize collected",
+    edges:[["0","1",2],["1","2",1],["0","3",3]],
+    frames:[
+      step("Collect five at the starting town.",["0"],[],{values:["5","0","0","0"]}),
+      step("Going left to 3 and back earns fifteen.",["3"],[2],{values:["5","0","0","10"]}),
+      step("Try the right branch. Three minutes remain for the return.",["2"],[0,1],{values:["5","4","8","0"]}),
+      step("Return through 1 to 0. Repeated visits add zero.",["0"],[1,0],{values:["5","4","8","0"]}),
+    ],
+  },
   "maximum-layers":{
     labels:["0","1","2","3","4"],points:[[132,100],[39,38],[39,162],[218,100],[303,100]],metric:"Layer",
     edges:[["0","1"],["0","2"],["0","3"],["3","4"]],

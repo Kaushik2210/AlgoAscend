@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "prize-walk":ask(3,"Return from 2 through 1 to 0 in the remaining three minutes. What total do you keep?",["15","17","26"],"17","Check which towns have already paid a prize before the return trip.","Five plus four plus eight gives seventeen. Returning through two visited towns adds nothing."),
   "maximum-layers":ask(3,"With 1 as the root, which layer does the last vertex 4 occupy?",["2","3","4"],"4","Follow the edge from 3 to its unseen neighbor. Add one to the current layer.","Vertex 3 has layer three. Its unseen neighbor takes layer four, improving the old maximum."),
   "equal-buckets":ask(3,"At mask 0111 the open fill is two. What fill does the final 2 leave at mask 1111?",["4","0","X"],"0","Reaching capacity seals the group immediately.","Two plus two fills the box exactly. The remainder after sealing is zero."),
   "downhill-routes":ask(3,"Town 0 can go to 1 or 2. Their counts are two and one. How many routes start at 0?",["1","2","3"],"3","Group the routes by their first road, including the expensive road to 2.","Two routes start with 0–1. A third starts with 0–2, which also reduces the estimate."),
