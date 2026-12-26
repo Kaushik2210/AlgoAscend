@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "scrambled-strings":{
+    title:"Match each piece to its reverse",rows:["A","BC","ABC"],columns:["Keep","Swap","Any"],
+    frames:[
+      frame("Y — Y  · · ·  · · ·",[0,2],"A matches A. A single letter cannot be split."),
+      frame("Y — Y  N Y Y  · · ·",[3,4,5],"BC can become CB by swapping the two letters."),
+      frame("Y — Y  N Y Y  N · ·",[6],"Keeping the first cut fails. Check the swapped order next."),
+      frame("Y — Y  N Y Y  N Y Y",[8,7],"Both pieces match. Put CB before A to obtain CBA.",[2,5]),
+    ],
+  },
   "switch-columns":{
     title:"Minimum sum by row and last column",rows:["1","2","3","4"],columns:["A","B","C"],
     frames:[

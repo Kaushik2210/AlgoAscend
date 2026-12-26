@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "scrambled-strings":ask(3,"A matches A and BC can make CB. Can the split A | BC produce CBA?",["No","Yes","Only as CAB"],"Yes","Place the transformed right piece before the one-letter left piece.","Swapping the two pieces puts CB before A, giving exactly CBA."),
   "switch-columns":ask(3,"Row 4 has prices 3, 1 and 5. What is the cheapest total ending at B?",["7","5","11"],"5","Compare row three at A and C, then add the price of B.","C supplies four and B costs one. The minimum total is five."),
   "prize-walk":ask(3,"Return from 2 through 1 to 0 in the remaining three minutes. What total do you keep?",["15","17","26"],"17","Check which towns have already paid a prize before the return trip.","Five plus four plus eight gives seventeen. Returning through two visited towns adds nothing."),
   "maximum-layers":ask(3,"With 1 as the root, which layer does the last vertex 4 occupy?",["2","3","4"],"4","Follow the edge from 3 to its unseen neighbor. Add one to the current layer.","Vertex 3 has layer three. Its unseen neighbor takes layer four, improving the old maximum."),
