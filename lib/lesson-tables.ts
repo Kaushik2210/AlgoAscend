@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "distinct-palindromes":{
+    title:"Distinct spellings by outer letter",rows:["C","CC","BCC","BCCB"],columns:["B","C","Total"],
+    frames:[
+      frame("0 1 1  · · ·  · · ·  · · ·",[1,2],"One C gives one word."),
+      frame("0 1 1  0 2 2  · · ·  · · ·",[4,5],"Two C positions spell C and CC."),
+      frame("0 1 1  0 2 2  1 2 3  · · ·",[6,7,8],"A single B adds one. Save the CC total for the next step.",[4]),
+      frame("0 1 1  0 2 2  1 2 3  4 2 6",[11,9,10],"Wrap both CC spellings in B, then count B and BB too.",[5,7]),
+    ],
+  },
   "end-multipliers":{
     title:"Best score by round and left picks",rows:["0","1","2","3"],columns:["0","1","2","3"],
     frames:[

@@ -234,6 +234,7 @@ import { outrunTheFire } from "./outrunTheFire.ts";
 import { rotatingDial } from "./rotatingDial.ts";
 import { endMultipliers } from "./endMultipliers.ts";
 import { retrogradeGames } from "./retrogradeGames.ts";
+import { distinctPalindromes } from "./distinctPalindromes.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -385,4 +386,5 @@ export const publishedTopics = [
   ...rotatingDial,
   ...endMultipliers,
   ...retrogradeGames,
+  ...distinctPalindromes,
 ];
