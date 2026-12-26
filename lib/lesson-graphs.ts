@@ -40,6 +40,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "downhill-routes":{
+    labels:four,points:diamond,metric:"Cost to 3",
+    edges:[["0","1",1],["0","2",6],["1","2",2],["1","3",5],["2","3",1]],
+    frames:[
+      step("Measure the cheapest remaining distance to 3.",["3"],[0,2,4],{values:["4","3","1","0"]}),
+      step("Count one way at 3 and inherit it at 2.",["2","3"],[4],{metric:"Route count",values:["·","·","1","1"]}),
+      step("Both exits from 1 toward 2 and 3 reduce the remaining distance.",["1"],[2,3],{metric:"Route count",values:["·","2","1","1"]}),
+      step("Two routes via 1 and one via 2 give three.",["0"],[0,1],{metric:"Route count",values:["3","2","1","1"]}),
+    ],
+  },
   "retrograde-games":{
     labels:["0","1","2","3","4"],points:fork,directed:true,metric:"Outcome",
     edges:[["0","1"],["1","2"],["0","3"],["3","4",undefined,"both"]],

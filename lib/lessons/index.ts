@@ -235,6 +235,7 @@ import { rotatingDial } from "./rotatingDial.ts";
 import { endMultipliers } from "./endMultipliers.ts";
 import { retrogradeGames } from "./retrogradeGames.ts";
 import { distinctPalindromes } from "./distinctPalindromes.ts";
+import { downhillRoutes } from "./downhillRoutes.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -387,4 +388,5 @@ export const publishedTopics = [
   ...endMultipliers,
   ...retrogradeGames,
   ...distinctPalindromes,
+  ...downhillRoutes,
 ];

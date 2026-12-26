@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "downhill-routes":ask(3,"Town 0 can go to 1 or 2. Their counts are two and one. How many routes start at 0?",["1","2","3"],"3","Group the routes by their first road, including the expensive road to 2.","Two routes start with 0–1. A third starts with 0–2, which also reduces the estimate."),
   "distinct-palindromes":ask(3,"For BCCB, how many different words start with B?",["2","4","6"],"4","Include B and BB, then wrap each palindrome available inside CC.","B and BB contribute two. The two middle spellings give BCB and BCCB."),
   "retrograde-games":ask(3,"From 0 you can give away a win or enter the closed loop. What is the best outcome?",["W","D","L"],"D","Check whether either player can force an exit from the loop.","Moving to 3 keeps play inside the loop forever. This guarantees a draw."),
   "end-multipliers":ask(3,"The one-left state has twelve points and exposes 5 and 1. What total follows a left pick with factor four?",["16","20","32"],"32","Multiply the left value by four and add it to twelve.","The pick earns twenty. Adding the previous twelve gives 32."),
