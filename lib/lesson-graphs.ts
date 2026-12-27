@@ -42,6 +42,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "unbounded-distances":{
+    labels:["0","1","2","3","4"],points:[[36,100],[126,100],[212,36],[212,164],[305,164]],directed:true,metric:"Cost from 0",
+    edges:[["0","1",2],["1","2",1],["2","3",1],["3","1",-4],["3","4",1]],
+    frames:[
+      step("The first walk to 4 costs five.",["4"],[0,1,2,4],{values:["0","2","3","4","5"]}),
+      step("The return edge lowers the cost at 1 by two.",["1"],[1,2,3],{values:["0","0","3","4","5"]}),
+      step("The loop has no lower bound. Inspect the road out of 3.",["1","2","3"],[1,2,3],{values:["0","−∞","−∞","−∞","5"]}),
+      step("The exit also becomes unbounded. Town 0 stays finite.",["4"],[4],{values:["0","−∞","−∞","−∞","−∞"]}),
+    ],
+  },
   "jump-tolls":{
     labels:four,points:[[38,100],[137,100],[276,37],[276,163]],directed:true,metric:"Bill at last arrival",
     edges:[["0","1",2],["1","2",3],["2","3",1],["3","1",4]],

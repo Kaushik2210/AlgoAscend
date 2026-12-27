@@ -243,6 +243,7 @@ import { switchColumns } from "./switchColumns.ts";
 import { scrambledStrings } from "./scrambledStrings.ts";
 import { jumpTolls } from "./jumpTolls.ts";
 import { rowMaskGardens } from "./rowMaskGardens.ts";
+import { unboundedDistances } from "./unboundedDistances.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -403,4 +404,5 @@ export const publishedTopics = [
   ...scrambledStrings,
   ...jumpTolls,
   ...rowMaskGardens,
+  ...unboundedDistances,
 ];
