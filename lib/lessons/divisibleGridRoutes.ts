@@ -12,8 +12,8 @@ export const divisibleGridRoutes = defineTopics([{
   time:"O(nmk) for n rows, m columns and k possible remainders",
   space:"O(mk) for one row of vectors",
   trace:[
-    ["Top right · sum five","Use k = 3. The top row is 1, 2, 2 and the bottom row is 3, 1, 2. The table shows selected cells in zero-based coordinates. The top-right path sums to five, leaving remainder two."],
-    ["Bottom left · sum four","The move down from the starting 1 adds three, giving four. Place one path in remainder one. The top-middle cell has sum three and remainder zero."],
+    ["Top row · sums 1, 3, 5","Use k = 3. The grid rows are 1, 2, 2 and 3, 1, 2. Each table row names a grid cell by its zero-based row and column. Moving right along the top gives sums 1, 3 and 5. Follow the highlighted counts across remainder columns 1, 0 and 2."],
+    ["Bottom left · sum four","The move down from the starting 1 adds three, giving four. Place one path in remainder one. Compare that count with the path to the top middle, which has remainder zero."],
     ["Bottom middle · two paths","Add its value one to the top-middle and bottom-left sums. The two totals are four and five, with remainders one and two. The last cell will receive these and the top-right path."],
     ["Destination · one divisible route","Adding two sends remainder one to zero and remainder two to one. The three route sums are six, seven and seven. Only the first qualifies. Pin the bottom-left table entry of the final row to inspect its count."],
   ],

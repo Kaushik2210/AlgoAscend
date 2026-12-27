@@ -18,6 +18,23 @@ test("divisible-grid-routes walkthrough and judge agree with an independent solu
   assert.equal(frames.length,lesson.workedTrace?.length);
   assert.ok(traceQuestions[id]);
   assert.deepEqual(frames.at(-1)?.cells.slice(-3),["1","2","0"]);
+  const table=lessonTables[id];
+  const [height,width,mod,...values]=problem.sample.stdin.trim().split(/\s+/).map(Number);
+  const counts=Array.from({length:height*width},()=>Array<number>(mod).fill(0));
+  function visit(row:number,col:number,sum:number){
+    if(row===height||col===width)return;
+    const index=row*width+col;
+    sum+=values[index];
+    counts[index][sum%mod]++;
+    visit(row+1,col,sum);
+    visit(row,col+1,sum);
+  }
+  visit(0,0,0);
+  assert.deepEqual(table.rows,counts.map((_,i)=>Math.floor(i/width)+","+i%width));
+  assert.deepEqual(table.columns,Array.from({length:mod},(_,r)=>String(r)));
+  assert.deepEqual(frames.at(-1)?.cells,counts.flat().map(String));
+  // The middle cell of the second row needs contributions from above and left.
+  assert.deepEqual(frames[2].sources,[3,10]);
   const cases=[problem.sample,...lessonCases[problem.id]];
   assert.ok(cases.length>=7);
   for(const {stdin,expected} of cases){

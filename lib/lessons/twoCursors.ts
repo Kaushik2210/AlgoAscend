@@ -14,7 +14,7 @@ export const twoCursors = defineTopics([{
   trace:[
     ["Type 1 · choose a cursor","Start on 0 and 9. Moving from 0 costs one and leaves 9 idle. Starting from 9 costs eight and leaves 0 idle. The table shows all possible idle positions for this example. A dash marks an impossible state."],
     ["Type 8 · park on 1","From the cheaper prefix, 9 moves one step to 8. The cursor on 1 now waits. The total is two. Keeping 9 idle instead would cost eight so far."],
-    ["Type 1 · switch for free","The idle cursor is already on 1. Use it and leave the other cursor on 8. The cost stays at two. Pin the row for 181 and compare the idle columns."],
+    ["Type 1 · switch for free","The idle cursor is already on 1. Use it and leave the other cursor on 8. The cost stays at two. Select the cell in row 181, column 8 to see how it contributes to the final step."],
     ["Type 9 · take the last step","Move the cursor on 8 one step to 9, leaving 1 idle. The total is three. Keeping 8 idle would require moving from 1 to 9, for a total of ten."],
   ],
   misconception:"Moving the closest cursor can waste a useful position. For 450, using the left cursor for 4 and 5 costs five, then returning it to 0 costs another five. Using the right cursor for 4 and 5 costs six in total and leaves 0 ready.",
