@@ -1,5 +1,13 @@
 // Supplementary judge fixtures, imported only by the server and tests.
 export const lessonCases: Record<string, {stdin: string; expected: string}[]> = {
+  "jump-tolls-practice": [
+    {stdin:"1 2\n0 7\n0 0\n0 3\n",expected:"0 0\n0 21\n"},
+    {stdin:"1 1\n0 1000\n0 1000000000000\n",expected:"0 1000000000000000\n"},
+    {stdin:"2 1\n1 3\n0 7\n1 5\n",expected:"0 27\n"},
+    {stdin:"3 1\n1 0\n2 0\n1 0\n0 8\n",expected:"2 0\n"},
+    {stdin:"3 2\n2 9\n1 5\n1 3\n0 2\n2 1\n",expected:"1 12\n1 3\n"},
+    {stdin:"2 1\n1 4\n0 2\n0 999999999999\n",expected:"1 2999999999998\n"},
+  ],
   "scrambled-strings-practice": [
     {stdin:"A\nA\n",expected:"YES\n"},
     {stdin:"A\nB\n",expected:"NO\n"},

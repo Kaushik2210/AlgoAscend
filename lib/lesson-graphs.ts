@@ -42,6 +42,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "jump-tolls":{
+    labels:four,points:[[38,100],[137,100],[276,37],[276,163]],directed:true,metric:"Bill at last arrival",
+    edges:[["0","1",2],["1","2",3],["2","3",1],["3","1",4]],
+    frames:[
+      step("Five moves split into a single hop and a block of four.",["0"],[],{values:["0","·","·","·"]}),
+      step("Pay the first toll and start the long block at 1.",["1"],[0],{values:["0","2","·","·"]}),
+      step("The first two hops of the block end at 3.",["3"],[1,2],{values:["0","2","5","6"]}),
+      step("Returning to 2 updates its arrival bill from five to thirteen.",["2"],[3,1],{values:["0","10","13","6"]}),
+    ],
+  },
   "prize-walk":{
     labels:four,points:[[126,100],[214,100],[302,100],[38,100]],metric:"Prize collected",
     edges:[["0","1",2],["1","2",1],["0","3",3]],

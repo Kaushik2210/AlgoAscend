@@ -241,6 +241,7 @@ import { maximumLayers } from "./maximumLayers.ts";
 import { prizeWalk } from "./prizeWalk.ts";
 import { switchColumns } from "./switchColumns.ts";
 import { scrambledStrings } from "./scrambledStrings.ts";
+import { jumpTolls } from "./jumpTolls.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -399,4 +400,5 @@ export const publishedTopics = [
   ...prizeWalk,
   ...switchColumns,
   ...scrambledStrings,
+  ...jumpTolls,
 ];
