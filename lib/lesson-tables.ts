@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "merge-k-piles":{
+    title:"Merge charges by interval",rows:["0–2","1–3","2–4","0–4"],columns:["Sum","Prior","Cost"],
+    frames:[
+      frame("· · ·  · · ·  · · ·  17 · ·",[9],"The last merge must include all seventeen units."),
+      frame("9 0 9  8 0 8  · · ·  17 · ·",[2,5],"The middle triple saves one over the first triple.",[0,3]),
+      frame("9 0 9  8 0 8  9 0 9  17 · ·",[8],"The rightmost triple costs nine too.",[6]),
+      frame("9 0 9  8 0 8  9 0 9  17 8 25",[11,10],"The best earlier charge is eight. Add the final seventeen.",[5,9]),
+    ],
+  },
   "row-mask-gardens":{
     title:"Layouts by row and final mask",rows:["0","1","2","3"],columns:["00","01","10"],
     frames:[

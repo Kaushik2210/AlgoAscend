@@ -244,6 +244,7 @@ import { scrambledStrings } from "./scrambledStrings.ts";
 import { jumpTolls } from "./jumpTolls.ts";
 import { rowMaskGardens } from "./rowMaskGardens.ts";
 import { unboundedDistances } from "./unboundedDistances.ts";
+import { mergeKPiles } from "./mergeKPiles.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -405,4 +406,5 @@ export const publishedTopics = [
   ...jumpTolls,
   ...rowMaskGardens,
   ...unboundedDistances,
+  ...mergeKPiles,
 ];
