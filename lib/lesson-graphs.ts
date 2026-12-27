@@ -42,6 +42,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "tree-pickup":{
+    labels:["0","1","2","3","4","5","6"],points:[[36,65],[90,104],[144,65],[196,104],[250,65],[304,104],[144,164]],metric:"Remaining degree",dashedLabel:"trimmed",
+    edges:[["0","1"],["1","2"],["2","3"],["3","4"],["4","5"],["2","6"]],
+    frames:[
+      step("Parcels are at the two ends of the long path.",["0","5"],[0,1,2,3,4],{values:["1","2","3","2","2","1","1"]}),
+      step("Trim the empty spur to 6 before using any radius.",["6"],[],{values:["1","2","2","2","2","1","0"],rejected:[5]}),
+      step("The new leaves 1 and 4 wait for the second layer.",["1","4"],[1,2,3],{values:["0","1","2","2","1","0","0"],rejected:[0,4,5]}),
+      step("One road remains. Walk it in both directions.",["2","3"],[2],{values:["0","0","1","1","0","0","0"],rejected:[0,1,3,4,5]}),
+    ],
+  },
   "unbounded-distances":{
     labels:["0","1","2","3","4"],points:[[36,100],[126,100],[212,36],[212,164],[305,164]],directed:true,metric:"Cost from 0",
     edges:[["0","1",2],["1","2",1],["2","3",1],["3","1",-4],["3","4",1]],

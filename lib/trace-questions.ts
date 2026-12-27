@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "tree-pickup":ask(3,"After removing the next layer, how far must the courier walk and return?",["0","2","6"],"2","Remove the two outer solid roads. Each remaining road must be crossed twice.","Only 2–3 remains. One step out and one back cover both parcels."),
   "merge-k-piles":ask(3,"What total follows the cheapest first triple and the final merge?",["17","25","26"],"25","The final seventeen is fixed. Choose the smallest prior cost.","The middle triple costs eight. Its weight is included again when all three remaining piles merge."),
   "unbounded-distances":ask(3,"After propagating the marks, what happens to town 4?",["Finite","Unreachable","Unbounded"],"Unbounded","Can you repeat the loop before taking the exit from 3?","Each lap saves two. The fixed one-unit exit can follow as many laps as needed."),
   "row-mask-gardens":ask(3,"How many layouts can end with a left plant (01) in row three?",["2","3","5"],"3","Exclude the previous 01 column. The other two masks have no left plant.","The empty mask contributes two histories and the right mask contributes one."),
