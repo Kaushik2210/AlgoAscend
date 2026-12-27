@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "two-cursors":{
+    title:"Movement by prefix and idle digit",rows:["1","18","181","1819"],columns:["0","1","8","9"],
+    frames:[
+      frame("8 — — 1  · · · ·  · · · ·  · · · ·",[0,3],"One press leaves either 0 or 9 idle. The cheaper option costs one."),
+      frame("8 — — 1  15 2 — 8  · · · ·  · · · ·",[5],"Moving 9 to 8 leaves 1 idle at a total cost of two.",[3]),
+      frame("8 — — 1  15 2 — 8  22 9 2 15  · · · ·",[10],"Reusing the cursor at 1 costs nothing and parks the other cursor at 8.",[5]),
+      frame("8 — — 1  15 2 — 8  22 9 2 15  30 3 10 23",[13],"One more step from 8 to 9 gives the minimum cost of three.",[10]),
+    ],
+  },
   "divisible-grid-routes":{
     title:"Path counts by cell and remainder",rows:["0,2","1,0","1,1","1,2"],columns:["0","1","2"],
     frames:[

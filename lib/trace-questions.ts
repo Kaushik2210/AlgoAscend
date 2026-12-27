@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "two-cursors":ask(3,"After typing 181 for two moves with 8 idle, what is the cheapest total for 1819?",["2","3","10"],"3","Compare the distances to 9 from 1 and 8.","Move the cursor at 8 one step. Adding one to the previous two gives three."),
   "divisible-grid-routes":ask(3,"The destination adds two. How many incoming paths finish at remainder zero modulo three?",["2","1","3"],"1","Look for incoming remainder one at the top right and bottom middle.","Only one incoming path has remainder one. Adding two wraps that path to zero."),
   "cancel-broadcast":ask(3,"Which sender should cancel to keep the most listeners from hearing the message?",["0","2","3"],"3","Find a group that will have no active sender left.","Canceling 3 silences two people. Either top sender alone still reaches the whole chain."),
   "tree-pickup":ask(3,"After removing the next layer, how far must the courier walk and return?",["0","2","6"],"2","Remove the two outer solid roads. Each remaining road must be crossed twice.","Only 2–3 remains. One step out and one back cover both parcels."),

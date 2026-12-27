@@ -248,6 +248,7 @@ import { mergeKPiles } from "./mergeKPiles.ts";
 import { treePickup } from "./treePickup.ts";
 import { cancelBroadcast } from "./cancelBroadcast.ts";
 import { divisibleGridRoutes } from "./divisibleGridRoutes.ts";
+import { twoCursors } from "./twoCursors.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -413,4 +414,5 @@ export const publishedTopics = [
   ...treePickup,
   ...cancelBroadcast,
   ...divisibleGridRoutes,
+  ...twoCursors,
 ];
