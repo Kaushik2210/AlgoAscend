@@ -246,6 +246,7 @@ import { rowMaskGardens } from "./rowMaskGardens.ts";
 import { unboundedDistances } from "./unboundedDistances.ts";
 import { mergeKPiles } from "./mergeKPiles.ts";
 import { treePickup } from "./treePickup.ts";
+import { cancelBroadcast } from "./cancelBroadcast.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -409,4 +410,5 @@ export const publishedTopics = [
   ...unboundedDistances,
   ...mergeKPiles,
   ...treePickup,
+  ...cancelBroadcast,
 ];

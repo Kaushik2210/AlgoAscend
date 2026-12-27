@@ -42,6 +42,16 @@ function step(note:string, focus:string[], via:number[], extra:Partial<Omit<Grap
 }
 
 export const lessonGraphs: Record<string, LessonGraph> = {
+  "cancel-broadcast":{
+    labels:["0","1","2","3","4"],points:[[47,45],[170,45],[293,45],[105,155],[235,155]],metric:"Initial sender",
+    edges:[["0","1"],["1","2"],["3","4"]],
+    frames:[
+      step("Three people start the announcement.",["0","2","3"],[],{values:["1","0","1","1","0"]}),
+      step("The groups have three and two listeners.",["0","3"],[0,1,2],{metric:"Group size",values:["3","3","3","2","2"]}),
+      step("Only the lower pair has a single sender.",["3","4"],[2],{metric:"Senders in group",values:["2","2","2","1","1"]}),
+      step("Cancel 3. Only the top group hears the message.",["3"],[0,1],{metric:"Receives message",values:["1","1","1","0","0"]}),
+    ],
+  },
   "tree-pickup":{
     labels:["0","1","2","3","4","5","6"],points:[[36,65],[90,104],[144,65],[196,104],[250,65],[304,104],[144,164]],metric:"Remaining degree",dashedLabel:"trimmed",
     edges:[["0","1"],["1","2"],["2","3"],["3","4"],["4","5"],["2","6"]],
