@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ArrowRight, BookOpenCheck, ChartNoAxesCombined, CheckCircle2, ChevronDown, ChevronRight, Circle, CircleDot, CodeXml, Compass, Map, MessagesSquare, RotateCcw, Search, Settings2, UserRound } from "lucide-react";
 import { goals, languageNames, lessons, recommendNext, stages } from "@/lib/curriculum";
@@ -20,7 +20,11 @@ const shortcuts = [
   {href:"/account", label:"Learning account", icon:UserRound},
 ];
 
+// Hydration is a one-time change from the server snapshot. No events to subscribe to.
+const subscribeToHydration = () => () => {};
+
 export function Roadmap({accountsEnabled}: {accountsEnabled: boolean}) {
+  const filtersReady = useSyncExternalStore(subscribeToHydration, () => true, () => false);
   const guest = useGuest();
   const next = recommendNext(guest.experience, guest.goal, guest.completed);
   const [query, setQuery] = useState("");
@@ -67,9 +71,9 @@ export function Roadmap({accountsEnabled}: {accountsEnabled: boolean}) {
       <div className={styles.filters}>
         <label><span className="sr-only">Search lessons</span>
           <Search size={18} aria-hidden="true"/>
-          <input ref={search} type="search" value={query} placeholder="Search lessons or topics" onChange={event => setQuery(event.target.value)}/>
+          <input ref={search} type="search" disabled={!filtersReady} value={query} placeholder="Search lessons or topics" onChange={event => setQuery(event.target.value)}/>
         </label>
-        <select aria-label="Lesson progress" value={progress} onChange={event => setProgress(event.target.value)}>
+        <select aria-label="Lesson progress" disabled={!filtersReady} value={progress} onChange={event => setProgress(event.target.value)}>
           <option value="all">All progress</option>
           <option value="unfinished">Unfinished</option>
           <option value="started">In progress</option>

@@ -1,5 +1,29 @@
 import { expect, test } from "@playwright/test";
 
+test("catalog filters only accept input once they can update the lesson list", async ({page}) => {
+  let resume!: () => void;
+  const scriptsReady = new Promise<void>(resolve => { resume = resolve; });
+  await page.route("**/_next/static/**/*.js*", async route => {
+    await scriptsReady;
+    await route.continue();
+  });
+  const catalog = page.getByRole("region", {name:"Lesson catalog"});
+  const search = catalog.getByRole("searchbox", {name:"Search lessons"});
+  const progress = catalog.getByLabel("Lesson progress", {exact:true});
+  try {
+    await page.goto("/learn", {waitUntil:"commit"});
+    await expect(progress).toBeDisabled();
+    await expect(search).toBeDisabled();
+  } finally {
+    resume();
+  }
+  await progress.selectOption("started");
+  await expect(catalog.getByRole("status")).toContainText("No lessons");
+  await progress.selectOption("all");
+  await search.fill("retrograde-games");
+  await expect(catalog.getByRole("status")).toHaveText("1 lesson");
+});
+
 test("roadmap combines lesson discovery, progress and direct practice on mobile", async ({page}) => {
   await page.setViewportSize({width:375,height:850});
   await page.goto("/learn");
