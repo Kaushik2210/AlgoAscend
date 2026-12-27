@@ -247,6 +247,7 @@ import { unboundedDistances } from "./unboundedDistances.ts";
 import { mergeKPiles } from "./mergeKPiles.ts";
 import { treePickup } from "./treePickup.ts";
 import { cancelBroadcast } from "./cancelBroadcast.ts";
+import { divisibleGridRoutes } from "./divisibleGridRoutes.ts";
 
 export const publishedTopics = [
   ...graphRepresentations, ...fundamentals, ...structures, ...optimization, ...applications, ...corePatterns,
@@ -411,4 +412,5 @@ export const publishedTopics = [
   ...mergeKPiles,
   ...treePickup,
   ...cancelBroadcast,
+  ...divisibleGridRoutes,
 ];

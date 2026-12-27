@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "divisible-grid-routes":{
+    title:"Path counts by cell and remainder",rows:["0,2","1,0","1,1","1,2"],columns:["0","1","2"],
+    frames:[
+      frame("0 0 1  · · ·  · · ·  · · ·",[2],"The only top-right path leaves remainder two."),
+      frame("0 0 1  0 1 0  · · ·  · · ·",[4],"Four leaves remainder one at the bottom left."),
+      frame("0 0 1  0 1 0  0 1 1  · · ·",[7,8],"Two paths reach the bottom middle with different remainders.",[4]),
+      frame("0 0 1  0 1 0  0 1 1  1 2 0",[9,10],"Adding two shifts one path to zero and two paths to one.",[2,7,8]),
+    ],
+  },
   "merge-k-piles":{
     title:"Merge charges by interval",rows:["0–2","1–3","2–4","0–4"],columns:["Sum","Prior","Cost"],
     frames:[

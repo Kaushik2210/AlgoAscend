@@ -1,5 +1,13 @@
 // Supplementary judge fixtures, imported only by the server and tests.
 export const lessonCases: Record<string, {stdin: string; expected: string}[]> = {
+  "divisible-grid-routes-practice": [
+    {stdin:"1 1 5\n0\n",expected:"1\n"},
+    {stdin:"1 1 3\n5\n",expected:"0\n"},
+    {stdin:"1 4 3\n1 2 3 3\n",expected:"1\n"},
+    {stdin:"2 2 2\n1 2\n3 1\n",expected:"1\n"},
+    {stdin:"3 3 1\n1 2 3\n4 5 6\n7 8 9\n",expected:"6\n"},
+    {stdin:"2 3 4\n0 0 0\n0 0 0\n",expected:"3\n"},
+  ],
   "cancel-broadcast-practice": [
     {stdin:"1 0 1\n0\n",expected:"0\n"},
     {stdin:"4 0 3\n3 1 2\n",expected:"1\n"},
