@@ -8,6 +8,15 @@ function frame(values:string, focus:number[], note:string, sources:number[] = []
 }
 
 export const lessonTables: Record<string,LessonTable> = {
+  "row-mask-gardens":{
+    title:"Layouts by row and final mask",rows:["0","1","2","3"],columns:["00","01","10"],
+    frames:[
+      frame("1 0 0  · · ·  · · ·  · · ·",[0],"Start with one empty layout."),
+      frame("1 0 0  1 0 1  · · ·  · · ·",[3,4,5],"Only the right cell is open. Its mask is 10.",[0]),
+      frame("1 0 0  1 0 1  2 2 1  · · ·",[6,7,8],"Five histories reach the end of row two.",[3,5]),
+      frame("1 0 0  1 0 1  2 2 1  5 3 0",[10],"A left plant can follow 00 or 10. Together they give three.",[6,8]),
+    ],
+  },
   "scrambled-strings":{
     title:"Match each piece to its reverse",rows:["A","BC","ABC"],columns:["Keep","Swap","Any"],
     frames:[

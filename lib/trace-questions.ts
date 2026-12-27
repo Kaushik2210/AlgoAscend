@@ -13,6 +13,7 @@ function ask(step:number,prompt:string,options:TraceQuestion["options"],answer:s
 }
 
 export const traceQuestions:Record<string,TraceQuestion> = {
+  "row-mask-gardens":ask(3,"How many layouts can end with a left plant (01) in row three?",["2","3","5"],"3","Exclude the previous 01 column. The other two masks have no left plant.","The empty mask contributes two histories and the right mask contributes one."),
   "jump-tolls":ask(3,"The bill is six at 3. What will it be after the two moves back to 2?",["10","13","14"],"13","Read the toll from 3 to 1 and then from 1 to 2.","Four plus three adds seven to the current six. The destination is 2."),
   "scrambled-strings":ask(3,"A matches A and BC can make CB. Can the split A | BC produce CBA?",["No","Yes","Only as CAB"],"Yes","Place the transformed right piece before the one-letter left piece.","Swapping the two pieces puts CB before A, giving exactly CBA."),
   "switch-columns":ask(3,"Row 4 has prices 3, 1 and 5. What is the cheapest total ending at B?",["7","5","11"],"5","Compare row three at A and C, then add the price of B.","C supplies four and B costs one. The minimum total is five."),
